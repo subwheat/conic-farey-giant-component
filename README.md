@@ -1,6 +1,6 @@
 # Giant-component thresholds for Farey-type graphs on a conic family of rationals
 
-Julien Tournier — preprint draft v0.3, December 2026 (private; one external reading done, two more planned).
+Julien Tournier — preprint draft v0.3.1, December 2026 (private; one external reading done, two more planned).
 
 Fractions `a/c` with `c = a + b`, `gcd(a, b) = 1`, `c` odd, `5 ∤ abc`, and first trace
 `c² − 2(b − a)² = ±S u²`, joined when `|ac' − a'c| ≤ K`. The paper proves the density and joint

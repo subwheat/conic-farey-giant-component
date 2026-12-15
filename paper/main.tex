@@ -35,7 +35,7 @@
 
 \title{Giant-component thresholds for Farey-type graphs\\ on a conic family of rationals}
 \author{Julien Tournier\\ \small Independent Researcher, France\\ \small \texttt{julien@ecomail.fr}\\ \small ORCID: \href{https://orcid.org/0009-0004-6298-7303}{0009-0004-6298-7303}}
-\date{December 2026\\[2pt] \small Preprint draft v0.3 (not for circulation)}
+\date{December 2026\\[2pt] \small Preprint draft v0.3.1 (not for circulation)}
 
 \begin{document}
 \maketitle
@@ -47,7 +47,7 @@ points of height at most $X$ on a family of conics. Join two of them when $|ac'-
 Farey-type adjacency. We prove that the family has $N_S(X)\sim\nu_SX$ members with an explicit joint
 limit law in position and height. An elementary argument shows that for every $K=o(X)$ all but
 $o(N_S)$ non-isolated vertices lie in one component, within distance two of any fixed member (the graph
-itself is not connected). For
+itself is not connected when $K=O(X/\log X)$). For
 $K=\lambda X/\log X$ the degree of a uniform vertex converges to an explicit mixed Poisson law, and the
 proportion of vertices in the largest component converges to $F_\sigma(\nu_S\lambda)$. Hence the
 smallest threshold $K_r$ connecting a proportion $r$ satisfies $N_SK_r\log X/X^2\to F_\sigma^{-1}(r)$.
@@ -122,8 +122,12 @@ departure $x_0$ (independent of $X$) and $\varepsilon>0$. There are $X_0=X_0(\va
 and, for $X\ge X_0$, a set of at least $(1-\varepsilon)N_S(X)$ departures whose non-isolated members are
 all at graph distance at most two from $x_0$.
 \end{theorem}
-The graph $G_K$ itself is not connected, and the statement is empty when $K=o(X/\log X)$, since then
-$V(K)=o(N_S)$ (Theorem~\ref{thm:main}); it has content from $K\asymp X/\log X$ on.
+The graph $G_K$ itself is not connected when $K\le\lambda X/\log X$ with $\lambda$ fixed: by
+Theorem~\ref{thm:main} a proportion $1-F_\sigma(\nu_S\lambda)>0$ of the departures is isolated. On the
+fibre $7$ the last isolated vertex disappears only at $K/X=0.392$, $0.485$, $0.472$, $0.491$, $0.483$
+for $X=3\cdot10^3,10^4,3\cdot10^4,10^5,3\cdot10^5$; it lies near $x=\frac12$ with $c$ close to $X$.
+The statement of Theorem~\ref{thm:conn} is empty when $K=o(X/\log X)$, since then $V(K)=o(N_S)$
+(Theorem~\ref{thm:main}); it has content from $K\asymp X/\log X$ on.
 
 Theorem~\ref{thm:conn} uses only the parametrisation and Theorem~\ref{thm:count}. The threshold
 needs the following Poisson law. Let
@@ -328,7 +332,7 @@ $N_S(X)=\nu_SX+O(\sqrt X\log X)$, and for every rectangle $\mathcal R=[x_1,x_2]\
 \]
 \end{proposition}
 
-\begin{figure}[ht]\centering
+\begin{figure}[tbp]\centering
 \includegraphics[width=\textwidth]{fig/fig_fibre.pdf}
 \caption{(a) The fibre of $7$ at $X=3000$ in the coordinates $(x,y)=(a/c,c/X)$, with the edges of
 $G_K$ at $K=K_{1/4}(3000)=63$. The largest component (blue) gathers a quarter of the departures; the
@@ -526,7 +530,7 @@ Poisson of parameter $2\nu_S\lambda f_\sigma(x)/y$. In particular
 $V(K)/N_S(X)=\Pr(\deg\ge1)\to F_\sigma(\nu_S\lambda)$.
 \end{theorem}
 
-\begin{figure}[ht]\centering
+\begin{figure}[tbp]\centering
 \includegraphics[width=\textwidth]{fig/fig_degree.pdf}
 \caption{Degree of a uniform departure of trace $7$ in $G_K$ at $X=10^5$, computed over all pairs, for
 $K=\lfloor\lambda X/\log X\rfloor$ with $\lambda=\lambda_{1/4}$ and $\lambda_{1/2}$, against the mixed
@@ -570,7 +574,7 @@ For $0<r<1$,
 \]
 \end{theorem}
 
-\begin{figure}[ht]\centering
+\begin{figure}[tbp]\centering
 \includegraphics[width=\textwidth]{fig/fig_sweep.pdf}
 \caption{Proportion $C(K)/N$ of departures in the largest component of $G_K$, as $K$ grows, in the
 normalisation $z=\nu_SK\log X/X$ of Theorem~\ref{thm:threshold}, for $X=10^4,10^5,10^6$; the
@@ -748,7 +752,7 @@ labels, $K_{\min}(X,X)=5S$ if $S\equiv\pm1\bmod5$ and $3S$ otherwise; in particu
 for infinitely many $S$. A trace $S$ occurs if and only if every prime factor of $S$ is $\equiv\pm1\bmod8$.
 \end{corollary}
 
-\begin{figure}[ht]\centering
+\begin{figure}[tbp]\centering
 \includegraphics[width=0.72\textwidth]{fig/fig_classes.pdf}
 \caption{Largest minimal determinant between two labels, divided by $S$, for the $42$ admissible
 first traces $S<400$ (criterion of Theorem~\ref{thm:classes} only): $19$ traces attain the bound $5S$
@@ -828,7 +832,7 @@ The thresholds themselves approach their limits slowly: at $X=3\cdot10^7$ (atlas
 threshold is still $31\%$ above $\lambda_{1/4}$, and for $S=41$ it is above twice the limit at
 $3\cdot10^6$ (Figure~\ref{fig:rate}). No rate, uniform or not in $S$, is proved here.
 
-\begin{figure}[ht]\centering
+\begin{figure}[tbp]\centering
 \includegraphics[width=0.78\textwidth]{fig/fig_rate.pdf}
 \caption{Ratio of the measured threshold $K_{1/4}(X)\log X/X$ to its limit $\lambda_{1/4}=F_\sigma^{-1}(\frac14)/\nu_S$
 for the six traces of Table~\ref{tab:fibres}, $3\cdot10^4\le X\le3\cdot10^6$. Open circles: the two
@@ -921,7 +925,7 @@ $X$&$K$&$\eta$&$\tau_{\max}$&edges&$\max c'X/K^2$&all adjacent to $1/3$&$V$&$V-|
 \begin{tabular}{@{}lll@{}}\toprule
 Statement&Uses&Status\\\midrule
 Prop.~\ref{prop:param}, \ref{prop:count} (family, density)&Lemma~\ref{lem:lattice}&proved\\
-Lemma~\ref{lem:poisson} (weighted Poisson)&Lemma~\ref{lem:lattice}&proved; adapts \cite{He}\\
+Lemma~\ref{lem:poisson} (weighted Poisson)&Lemma~\ref{lem:lattice}&proved; contains the case $k=0$ of \cite{He}\\
 Prop.~\ref{prop:conn} (one component)&Prop.~\ref{prop:count}&proved, no Poisson\\
 Thm.~\ref{thm:degree}, \ref{thm:threshold} (degree, threshold)&Prop.~\ref{prop:count}, \ref{prop:conn}, Lemma~\ref{lem:poisson}&proved; marginal law only\\
 Cor.~\ref{cor:sqrt2}, \ref{cor:30} ($\sqrt2$, $30^\circ$)&Thm.~\ref{thm:degree}, Prop.~\ref{prop:conn}&proved, $\sigma=+$\\
@@ -954,7 +958,8 @@ were recomputed independently by Claude with the scripts of this bundle. Conject
 its numbers come from the atlas note ``La mémoire du voisin''; its constants were recomputed by an
 independent quadrature, but its proof was not certified.
 \item One external adversarial reading (with its own code) of version~0.1 has been made; it found no
-error in the main chain and led to the corrections of this version. Two further independent checks are
+error in the main chain of proofs, and led to corrections of several statements (range of the
+computations, the role of Hensley's theorem, the equality case $5S$) made in this version. Two further independent checks are
 planned before any public release. A literature search was
 made with arXiv-based tools only (no MathSciNet or zbMATH).
 \end{itemize}

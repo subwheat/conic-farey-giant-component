@@ -232,7 +232,7 @@ def fig_rate():
         for (X, v, at), xv in zip(R, xs):
             ax.plot(xv, v, "o", ms=3.5, color=COL[S], mfc="white" if at else COL[S])
     ax.axhline(1, color="black", lw=0.8, ls="--")
-    ax.text(4.45, 1.03, "limit (Theorem B)", fontsize=8)
+    ax.text(4.45, 1.03, "limit (Theorem 4.3)", fontsize=8)
     ax.set_xlabel(r"$\log_{10}X$"); ax.set_ylabel(r"$K_{1/4}(X)\log X\,/\,(\lambda_{1/4}X)$")
     ax.set_ylim(0.9, 3.45)
     ax.legend(frameon=False, ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.22))
