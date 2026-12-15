@@ -25,3 +25,12 @@ import ConicFarey
 #print axioms ConicFarey.abs_tsum_weight_sub_le
 #print axioms ConicFarey.classConst_eq
 #print axioms ConicFarey.abs_card_primClassSector_sub_le
+#print axioms ConicFarey.exists_basis
+#print axioms ConicFarey.toOld_toNew
+#print axioms ConicFarey.toNew_toOld
+#print axioms ConicFarey.cross_toNew
+#print axioms ConicFarey.slope_toNew
+#print axioms ConicFarey.abs_slope_le_iff
+#print axioms ConicFarey.gcd_toNew
+#print axioms ConicFarey.class_toNew_iff
+#print axioms ConicFarey.card_primitive_class_toOld
