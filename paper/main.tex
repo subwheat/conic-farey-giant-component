@@ -1,0 +1,906 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\repourl}{https://github.com/subwheat/conic-farey-connectivity}
+\newcommand{\atlasurl}{https://github.com/subwheat/atlas-nogo}
+\input{gen/numbers.tex}
+
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+
+\title{Connectivity thresholds for Farey-type graphs\\ on a conic family of rationals}
+\author{Julien Tournier\\ \small Independent Researcher, France\\ \small \texttt{julien@ecomail.fr}\\ \small ORCID: \href{https://orcid.org/0009-0004-6298-7303}{0009-0004-6298-7303}}
+\date{December 2026\\[2pt] \small Draft v0.1 (not for circulation)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Fix a squarefree $S$ and consider the fractions $a/c$ with $c=a+b$, $0<a<b$, $\gcd(a,b)=1$, $c$ odd and
+$5\nmid abc$ whose \emph{first trace} is $S$: with $d=b-a$, $c^2-2d^2=\pm Su^2$. These are the rational
+points of height at most $X$ on a family of conics. Join two of them when $|ac'-a'c|\le K$, a
+Farey-type adjacency. We prove that the family has $N_S(X)\sim\nu_SX$ members with an explicit joint
+limit law in position and height. Connectivity is elementary: for every $K=o(X)$, all but $o(N_S)$
+non-isolated vertices lie in one component, within distance two of any fixed member. For
+$K=\lambda X/\log X$ the degree of a uniform vertex converges to an explicit mixed Poisson law, and the
+proportion of vertices in the largest component converges to $F_\sigma(\nu_S\lambda)$. Hence the
+smallest threshold $K_r$ connecting a proportion $r$ satisfies $N_SK_r\log X/X^2\to F_\sigma^{-1}(r)$.
+The Poisson law is a congruence-weighted form of Hensley's law for large partial quotients of
+rationals. For positive traces we deduce that the threshold for the cost $|d^2c'^2-d'^2c^2|/(cc')$ is
+asymptotically $\sqrt2$ times the first one, and that membership changes across the angle $30^\circ$.
+We also give an exact criterion for the determinants that can occur between two residue classes of
+departures, with $2^{1+\omega(S)}$ classes and minimal determinant at most $5S$. Exact computations up
+to $X=3\cdot10^7$ agree with the limits but converge slowly; we state the second-order behaviour and a
+rank law under further logistic folds as conjectures.
+\end{abstract}
+\noindent\textbf{Keywords.} Farey graph; random geometric graph; connectivity threshold; continued
+fractions; large partial quotients; Poisson approximation; rational points on conics; $abc$ triples.
+
+\noindent\textbf{2020 Mathematics Subject Classification.} Primary 11J70; Secondary 05C80, 11D09,
+11K50, 60F05.
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+
+\subsection{The family}
+A \emph{departure} is a fraction $x=a/c$ with
+\[
+ c=a+b,\qquad 0<a<b,\qquad \gcd(a,b)=1,\qquad c\ \text{odd},\qquad 5\nmid abc .
+\]
+Put $d=b-a$ and $\tau=d/c\in(0,1)$, so that $x=(1-\tau)/2$. Then $c,d$ are odd and coprime, and the
+integer $c^2-2d^2$ is $\equiv 7\bmod 8$. Write
+\begin{equation}\label{eq:trace}
+ c^2-2d^2=\sigma S u^2,\qquad S\ge1\ \text{squarefree},\ \sigma\in\{\pm1\},\ u\ge1 .
+\end{equation}
+We call $(S,\sigma)$ the \emph{first trace} of $x$; $\sigma$ is determined by $S$ through
+$\sigma S\equiv7\bmod 8$, so we simply speak of the trace $S$. (The name comes from the logistic map
+$x\mapsto4x(1-x)=1-\tau^2$: the triple $(a,b,c)$ is an $abc$ triple, and \eqref{eq:trace} is the
+squarefree part of the first ``fold''; see \S\ref{sec:conj}.) For fixed $S$ the departures of trace $S$
+are the primitive integral points of the conic $c^2-2d^2=\sigma Su^2$ in the projective coordinates
+$(c:d:u)$ subject to congruence conditions, and they form an infinite set (Proposition~\ref{prop:param}).
+Let
+\[
+ \cF_S(X)=\{\text{departures of trace }S\text{ with }c\le X\},\qquad N_S(X)=\#\cF_S(X).
+\]
+For two departures we use the Farey determinant
+\[
+ K_1(x,x')=|ac'-a'c|=\tfrac12|dc'-d'c|\ \in\Z_{\ge1}.
+\]
+For $K\ge1$ let $G_K=G_K(S,X)$ be the graph on $\cF_S(X)$ with an edge when $K_1\le K$. Write $V(K)$ for
+the number of non-isolated vertices and $C(K)$ for the size of the largest component. For $0<r<1$ the
+\emph{threshold} is $K_r(X)=\min\{K:\ C(K)\ge rN_S(X)\}$. The two traversal algorithms of
+\S\ref{sec:comp} compute these numbers exactly.
+
+\subsection{Results}
+Put $\xi=(1-1/\sqrt2)/2$, $I_+=(\xi,\tfrac12)$, $I_-=(0,\xi)$, $B(x)=\sqrt{|1-2(1-2x)^2|}$ and
+\[
+ J_\sigma=\int_{I_\sigma}\frac{\dd x}{B(x)},\qquad J_+=\frac{\pi}{4\sqrt2},\qquad
+ J_-=\frac{\log(1+\sqrt2)}{2\sqrt2},\qquad f_\sigma(x)=\frac{1}{J_\sigma B(x)}\quad(x\in I_\sigma).
+\]
+A departure of trace $S$ has $x\in I_\sigma$, since $\tau<1/\sqrt2$ if $\sigma=+$ and $\tau>1/\sqrt2$ if
+$\sigma=-$.
+
+\begin{theorem}[Counting; Proposition~\ref{prop:count}]\label{thm:count}
+There is an explicit $\nu_S>0$ \eqref{eq:nu} with $N_S(X)=\nu_SX+O_S(\sqrt X\log X)$. If $x$ is
+uniform in $\cF_S(X)$ and $y=c/X$, then $(x,y)$ converges in law to $f_\sigma(x)\dd x\dd y$ on
+$I_\sigma\times(0,1)$.
+\end{theorem}
+
+\begin{theorem}[Connectivity; Proposition~\ref{prop:conn}]\label{thm:conn}
+For every function $K=K(X)$ with $K=o(X)$, $\bigl(V(K)-C(K)\bigr)/N_S(X)\to0$. More precisely, for every
+$\varepsilon>0$ there is a set of at least $(1-\varepsilon)N_S(X)$ departures whose non-isolated members
+are all at graph distance at most two from any prescribed departure, once $X$ is large.
+\end{theorem}
+
+Theorem~\ref{thm:conn} uses only the parametrisation and Theorem~\ref{thm:count}. The threshold
+needs the following Poisson law. Let
+\[
+ E_2(t)=\int_0^1e^{-t/y}\dd y,\qquad
+ F_\sigma(z)=\int_{I_\sigma}f_\sigma(x)\Bigl(1-E_2\bigl(2zf_\sigma(x)\bigr)\Bigr)\dd x .
+\]
+$F_\sigma$ is continuous and strictly increasing from $0$ to $1$ on $[0,\infty)$.
+
+\begin{theorem}[Degree law and threshold; Theorems~\ref{thm:degree}, \ref{thm:threshold}]\label{thm:main}
+Fix $\lambda>0$ and put $K=\lfloor\lambda X/\log X\rfloor$. The degree in $G_K$ of a uniform departure
+converges in law to the mixed Poisson distribution of parameter $2\nu_S\lambda f_\sigma(x)/y$, with
+$(x,y)$ distributed as in Theorem~\ref{thm:count}. Moreover
+\[
+ \frac{V(K)}{N_S(X)}\to F_\sigma(\nu_S\lambda),\qquad \frac{C(K)}{N_S(X)}\to F_\sigma(\nu_S\lambda),
+\]
+and for $0<r<1$,
+\[
+ \frac{N_S(X)\,K_r(X)\log X}{X^2}\longrightarrow F_\sigma^{-1}(r).
+\]
+\end{theorem}
+
+At $r=\tfrac14$ the limits are $F_+^{-1}(\tfrac14)=\Finvplus\ldots$ and
+$F_-^{-1}(\tfrac14)=\Finvminus\ldots$. For $S=7$ one has $\nu_7=\sqrt{14}/(12\pi)$ and
+\[
+ K_{1/4}(X)\sim\lambdaq\ldots\cdot\frac{X}{\log X}.
+\]
+The key input (Lemma~\ref{lem:poisson}) is a Poisson law for the number of ``contacts''
+$|\theta-P/Q|\le a\,w(Q,P)/(LQ^2)$ of a random rational $\theta$ of height $\asymp\sqrt X$, with a weight
+$w$ depending on $(Q,P)$ modulo a fixed integer. By Legendre's theorem a contact is a convergent of
+$\theta$ followed by a large partial quotient; for $w\equiv1$ the parameter $6a/\pi^2$ is exactly
+Hensley's parameter $12/(\alpha\pi^2)$ with $\alpha=2/a$ \cite{He}. The lemma is a congruence-weighted
+adaptation of that law; we give a complete proof.
+
+\begin{corollary}[Positive traces; \S\ref{sec:positive}]\label{cor:intro}
+Let $\sigma=+$ and let $D(x,x')=|d^2c'^2-d'^2c^2|/(cc')=2K_1(\tau+\tau')$ be the cost after one
+logistic fold, normalised by the original heights. Then for every $0<r<1$ the threshold $Q_D(r)$ of the
+$D$-graph satisfies $Q_D(r)\sim\sqrt2\,K_r$. If $\mathcal C_1,\mathcal C_D$ are the two largest
+components at their thresholds, then $|\mathcal C_1\triangle\mathcal C_D|/N_S\to2(r-I_r)$ with an explicit
+$I_r$; up to $o(N_S)$ exceptions the departures that enter have $8d^2<c^2$ (angle below $30^\circ$) and
+those that leave have $8d^2>c^2$. For $S=7$ and $r=\tfrac14$, $I_r/r=\Ioverr\ldots\%$.
+\end{corollary}
+
+\begin{theorem}[Classes at the first fold; Theorem~\ref{thm:classes}]\label{thm:classes-intro}
+Label a departure of trace $S$ by $e=cu\bmod4$ and $\rho_p=c/d\bmod p$ for $p\mid S$. For two labels and
+$K\ge1$, there are two departures with these labels and $K_1=K$ if and only if an explicit finite
+list of congruence conditions on the factorisations $K=g|mn|$ holds. There are exactly
+$2^{1+\omega(S)}$ labels, and the minimal determinant between two labels is at most $5S$, with
+equality for infinitely many $S$.
+\end{theorem}
+
+\subsection{What is not proved}
+The convergence in Theorem~\ref{thm:main} is slow: at $X=3\cdot10^7$, $K_{1/4}\log X/X=0.1344$
+for the limit $0.1030$ (Table~\ref{tab:thresholds}). A correction of relative order $\log\log X/\log X$
+is plausible but not proved (Conjecture~\ref{conj:rate}). The behaviour of the nearest neighbour under
+further folds of the logistic map is described by a conjectural rank law (Conjecture~\ref{conj:rank}),
+which would follow from a joint Poisson law for several folds together with an equidistribution theorem
+of Lei Yang \cite{Ya}; we do not prove it here. The arithmetic of the \emph{second} fold (minimal
+determinants between departures of equal second trace) is left to a separate note.
+
+\subsection{Related work}
+The connectivity threshold of random geometric graphs is governed by the disappearance of the last
+isolated vertex \cite{Pe97,PY24}; Theorem~\ref{thm:main} has the same structure, with the
+uniform Poisson process replaced by an arithmetic family and the Euclidean distance replaced by the
+Farey determinant, whose natural scale is $X/\log X$ rather than a power of $X$. The distribution of
+the largest partial quotient of a random rational goes back to Hensley \cite{He} (for real numbers,
+Galambos \cite{Ga}); see also \cite{ABH} for fixed denominators. The continued fractions of rationals
+have been studied by dynamical methods \cite{BD,DS}; these works concern stable laws and
+equidistribution and do not, as far as we can see, contain the weighted Poisson law of
+Lemma~\ref{lem:poisson}. Counting points on conics uniformly is classical; we only need the elementary
+count of Proposition~\ref{prop:count} (compare \cite{So}). We have not found the graph $G_K$ on a conic
+family, its threshold constant or the $\sqrt2$ and $30^\circ$ statements in the literature; our search
+did not include MathSciNet or zbMATH, so a published antecedent may have been missed.
+
+\subsection{Organisation}
+\S\ref{sec:family} parametrises the family and counts it. \S\ref{sec:poisson} proves the Poisson
+lemma. \S\ref{sec:threshold} proves connectivity and the threshold law. \S\ref{sec:positive} treats
+positive traces and the fibre $S=7$. \S\ref{sec:classes} proves the class criterion.
+\S\ref{sec:conj} reports exact computations and states the conjectures. \S\ref{sec:comp} describes the
+algorithms. Appendix~\ref{app:prov} records the provenance of the results, the dependency of each
+statement and the use of AI. Code and data: \url{\repourl}.
+
+%======================================================================
+\section{Parametrisation and counting}\label{sec:family}
+
+Throughout, $S$ is fixed and all implied constants may depend on $S$. Let $R=\Z[\sqrt2]$, write
+$\bar z$ for the conjugate and $\Nm(z)=z\bar z$. We identify a departure with $Z=c+d\sqrt2\in R$. Fix
+one departure $Z_0=c_0+d_0\sqrt2$ of trace $S$ (it exists, see Remark~\ref{rem:exists}) and put
+$\Delta=\Nm(Z_0)=\sigma Su_0^2$.
+
+For a primitive vector $v=(q,p)\in\Z^2$ with $q>0$ and $|\theta|<1/\sqrt2$, where $\theta=p/q$, put
+\begin{equation}\label{eq:CD}
+ C+D\sqrt2=Z_0\,(q+p\sqrt2)^2,\qquad U=q^2-2p^2>0,\qquad h=\gcd(C,D).
+\end{equation}
+Explicitly $C=c_0(q^2+2p^2)+4d_0qp$ and $D=d_0(q^2+2p^2)+2c_0qp$, so $C=q^2C_0(\theta)$, $D=q^2D_0(\theta)$
+with $C_0(\theta)=c_0(1+2\theta^2)+4d_0\theta$ and $D_0(\theta)=d_0(1+2\theta^2)+2c_0\theta$. One checks
+\begin{equation}\label{eq:CDid}
+ C_0^2-2D_0^2=\Delta(1-2\theta^2)^2,\qquad
+ \frac{\dd}{\dd\theta}\frac{D_0}{C_0}=\frac{2\Delta(1-2\theta^2)}{C_0^2}.
+\end{equation}
+
+\begin{lemma}\label{lem:h}
+For primitive $(q,p)$: $h\mid2|\Delta|$, and $u:=u_0U/h$ is an integer.
+\end{lemma}
+\begin{proof}
+Multiplication by $Z_0$ has matrix $\bigl(\begin{smallmatrix}c_0&2d_0\\ d_0&c_0\end{smallmatrix}\bigr)$
+of determinant $\Delta$, so its adjugate shows that $h$ divides $\Delta\cdot\gcd(q^2+2p^2,2qp)$. An odd
+prime dividing $q^2+2p^2$ and $qp$ divides both $q$ and $p$; and $q^2+2p^2,2qp$ are not both divisible by
+$4$ when $(q,p)$ is primitive. Hence $\gcd(q^2+2p^2,2qp)\mid2$. Next,
+$h^2\mid C^2-2D^2=\Delta U^2=\sigma Su_0^2U^2$; since $S$ is squarefree, $\ell^k\,\|\,h$ implies
+$2k\le1+2v_\ell(u_0U)$, i.e.\ $k\le v_\ell(u_0U)$.
+\end{proof}
+
+Let $\Theta\subset(-1/\sqrt2,1/\sqrt2)$ be the set of $\theta$ with $0<D_0(\theta)<C_0(\theta)$, and call
+a primitive $(q,p)$ \emph{admitted} if $\theta\in\Theta$ and $(c,d)=(C,D)/h$ satisfies: $c,d$ odd and
+$5\nmid c(c-d)(c+d)$.
+
+\begin{proposition}[Parametrisation]\label{prop:param}
+The map $(q,p)\mapsto(c,d,u)=(C,D,u_0U)/h$ is a bijection from admitted primitive vectors with $q>0$
+onto departures of trace $S$. The map $\theta\mapsto x=(1-D_0/C_0)/2$ is a real-analytic increasing or
+decreasing bijection from the open interval $\Theta$ onto $I_\sigma$, $C_0$ is bounded below by a positive
+constant on the closure of $\Theta$, and
+\begin{equation}\label{eq:jac}
+ \frac{\dd\theta}{C_0(\theta)}=\frac{\dd x}{\sqrt{|\Delta|}\,B(x)} .
+\end{equation}
+Admission depends only on $\theta\in\Theta$ and on $(q,p)\bmod M$, $M=20|\Delta|$.
+\end{proposition}
+
+\begin{proof}
+\emph{Bijection.} Given a departure $Z$ of trace $S$, put $W=(Z/Z_0)(u_0/u)$. Then $\Nm(W)=1$; $W>0$
+because $Z,Z_0>0$, and $\bar W>0$ because $\bar Z$ and $\bar Z_0$ both have the sign $\sigma$. Since
+$\bar W=1/W$, the number $\eta=(W-1)/(W+1)$ satisfies $\bar\eta=-\eta$, so $\eta=\theta\sqrt2$ with
+$\theta\in\Q$, and $|\eta|<1$ gives $|\theta|<1/\sqrt2$. Then $W=(1+\theta\sqrt2)/(1-\theta\sqrt2)
+=(q+p\sqrt2)^2/U$ for the reduced form $\theta=p/q$, $q>0$. Thus $Z=\frac{u}{u_0U}(C+D\sqrt2)$ and, $Z$
+being primitive, $Z=(C+D\sqrt2)/h$, $u=u_0U/h$. The pair $(q,p)$ is determined by $W$, hence by $Z$.
+Conversely an admitted $(q,p)$ produces a primitive $Z$ with $0<d<c$, $c,d$ odd, the condition at $5$, and
+$\Nm(Z)=\sigma Su^2$ (Lemma~\ref{lem:h}); these are exactly the conditions defining a departure of trace
+$S$ (with $a=(c-d)/2$, $b=(c+d)/2$).
+
+\emph{The interval.} As $\theta$ runs over $(-1/\sqrt2,1/\sqrt2)$, $W$ runs bijectively and
+analytically over $(0,\infty)$, and the ray of $Z_0W$ determines $\tau=D/C$. For a real
+$\tau$ with $\sigma(1-2\tau^2)>0$ there is exactly one totally positive $W$ of norm $1$ in
+$\R^2$ (embedding coordinates) with $Z_0W\in\R_{>0}(1+\tau\sqrt2,1-\tau\sqrt2)$, and $0<\tau<1$ is
+exactly the condition $0<D_0<C_0$. Hence $\theta\mapsto\tau$ is an analytic bijection from $\Theta$ onto
+$(0,1/\sqrt2)$ if $\sigma=+$ and onto $(1/\sqrt2,1)$ if $\sigma=-$; in particular $\Theta$ is an open
+interval and $x=(1-\tau)/2$ maps it onto $I_\sigma$, monotonically by \eqref{eq:CDid}. On the closure of
+$\Theta$ we have $C_0\ge D_0\ge0$; if $C_0=D_0=0$ then \eqref{eq:CDid} forces $\theta=\pm1/\sqrt2$, where
+$C_0=2(c_0\pm\sqrt2d_0)\ne0$. So $C_0$ is positive, hence bounded below, on the compact closure.
+
+\emph{Jacobian.} By \eqref{eq:CDid}, $1-2\tau^2=\Delta(1-2\theta^2)^2/C_0^2$, so
+$B(x)=\sqrt{|\Delta|}(1-2\theta^2)/C_0$, while $|x'(\theta)|=|\Delta|(1-2\theta^2)/C_0^2$. Dividing gives
+\eqref{eq:jac}.
+
+\emph{Congruences.} $h=\gcd(C,D,2|\Delta|)$ by Lemma~\ref{lem:h}, so $h$ depends on $(q,p)\bmod2|\Delta|$.
+Since $10h\mid M$, the residues of $c=C/h$ and $d=D/h$ modulo $10$ depend only on $(q,p)\bmod M$.
+\end{proof}
+
+\begin{remark}\label{rem:exists}
+A departure of trace $S$ exists if and only if every prime factor of $S$ is $\equiv\pm1\bmod8$
+(Corollary~\ref{cor:classes}). For $S=7$ we take $Z_0=3+\sqrt2$ (the departure $1/3$).
+\end{remark}
+
+For a primitive class $\kappa$ modulo $M$ (no prime of $M$ divides both coordinates) let $w(\kappa)=h$ if
+$\kappa$ is admitted and $w(\kappa)=0$ otherwise, and put
+\begin{equation}\label{eq:nu}
+ W_*=\frac6{\pi^2}\cdot\frac{1}{\#\{\kappa\}}\sum_\kappa w(\kappa),\qquad
+ \nu_S=\frac{W_*J_\sigma}{2\sqrt{|\Delta|}} .
+\end{equation}
+
+\begin{lemma}[Lattice count]\label{lem:lattice}
+Let $\Omega\subset\R^2$ be a bounded region contained in a disc of radius $T\ge2$ about the origin, whose
+boundary consists of $O(1)$ arcs of lines and conics, and let $\kappa$ be a primitive class modulo $M$.
+The number of primitive integer vectors in $\Omega$ of class $\kappa$ is
+\[
+ \frac{6}{\pi^2}\,\frac{\operatorname{area}(\Omega)}{\#\{\text{primitive classes mod }M\}}
+ +O\bigl(T\log T\bigr),
+\]
+where the implied constant depends only on $M$ and on the number of arcs. The same holds for the image of
+such an $\Omega$ under any element of $\mathrm{SL}_2(\Z)$.
+\end{lemma}
+\begin{proof}
+Every line meets the boundary in $O(1)$ points, and this persists after dilations and after an
+element of $\mathrm{SL}_2(\Z)$. Vectors of class $\kappa$ have no common factor divisible by a prime of $M$, so by
+Möbius inversion over common divisors $k$ prime to $M$ (only $k\le T$ contribute) the count is
+$\sum_{k\le T,(k,M)=1}\mu(k)\,\#\{w\in\Z^2\cap k^{-1}\Omega:\ w\equiv k^{-1}\kappa\bmod M\}$. By Davenport's
+lemma \cite{Da}, each inner count is $\operatorname{area}(\Omega)/(kM)^2+O(T/k+1)$. Summing gives the main term $\operatorname{area}(\Omega)M^{-2}\prod_{\ell\nmid M}(1-\ell^{-2})$ with error
+$O(T\log T)$. Since $\#\{\text{primitive classes}\}=M^2\prod_{\ell\mid M}(1-\ell^{-2})$, the main term is as
+stated. An element of $\mathrm{SL}_2(\Z)$ preserves area and primitivity and permutes the primitive
+classes modulo $M$.
+\end{proof}
+
+\begin{proposition}[Counting]\label{prop:count}
+$N_S(X)=\nu_SX+O(\sqrt X\log X)$, and for every rectangle $\mathcal R=[x_1,x_2]\times[y_1,y_2]\subset
+\overline{I_\sigma}\times[0,1]$,
+\[
+ \#\{x\in\cF_S(X):\ (x,c/X)\in\mathcal R\}=\nu_SX\iint_{\mathcal R}f_\sigma(x)\dd x\dd y+O(\sqrt X\log X).
+\]
+\end{proposition}
+\begin{proof}
+By Proposition~\ref{prop:param}, departures with $(x,y)\in\mathcal R$ correspond, class by class, to
+primitive $(q,p)$ of class $\kappa$ in
+$\Omega_\kappa=\{(q,p):\ q>0,\ \theta\in\Theta_{\mathcal R},\ y_1hX\le q^2C_0(\theta)\le y_2hX\}$, where
+$h=w(\kappa)$ and $\Theta_{\mathcal R}\subset\Theta$ is the interval corresponding to $[x_1,x_2]$. This is
+$\sqrt X$ times a fixed bounded region whose boundary consists of two segments and two arcs of the
+conics $c_0(q^2+2p^2)+4d_0qp=\mathrm{const}$ (bounded because $C_0$ is bounded below on $\Theta$). By Lemma~\ref{lem:lattice} and $q\dd q\dd\theta=\frac{hX}{2C_0(\theta)}\dd y\dd\theta$,
+\[
+\begin{aligned}
+ \#&=\sum_\kappa\frac{6}{\pi^2}\frac{w(\kappa)}{\#\{\kappa\}}\cdot\frac{X}{2}\int_{\Theta_{\mathcal R}}\frac{(y_2-y_1)\dd\theta}{C_0(\theta)}
+ +O(\sqrt X\log X)\\
+ &=\frac{W_*X(y_2-y_1)}{2\sqrt{|\Delta|}}\int_{x_1}^{x_2}\frac{\dd x}{B(x)}+O(\sqrt X\log X),
+\end{aligned}
+\]
+using \eqref{eq:jac}. With $f_\sigma=1/(J_\sigma B)$ this is the claim; $\mathcal R=I_\sigma\times(0,1]$
+gives $N_S(X)$.
+\end{proof}
+
+For $S=7$: $h=2^{[2\mid q]}\,7^{[7\mid q+3p]}$, the admitted directions modulo $5$ are
+$p/q\in\{0,1,3,\infty\}$, and
+\[
+ W_*=\frac6{\pi^2}\Bigl(1+\frac13\Bigr)\Bigl(1+\frac68\Bigr)\frac46=\frac{28}{3\pi^2},\qquad
+ \nu_7=\frac{\sqrt{14}}{12\pi}=\nuseven\ldots
+\]
+The script \texttt{constants.py} recomputes $W_*$ for six traces by averaging over all classes modulo
+$M$ (Table~\ref{tab:fibres}).
+
+%======================================================================
+\section{Contacts and large partial quotients}\label{sec:poisson}
+
+Let $M\ge1$ and let $w\ge0$ be a function on the primitive classes modulo $M$, not identically zero; put
+$\bar w=\max w$, $w_0=\min\{w(\kappa):w(\kappa)>0\}$ and
+$W_*=\frac6{\pi^2}\,\#\{\kappa\}^{-1}\sum_\kappa w(\kappa)$. For a primitive $(Q,P)$ with $Q\ge1$, put
+$s=P/Q$ and
+\[
+ r_s=\frac{a\,w(Q,P)}{L\,Q^2}\qquad(a>0,\ L\ge1).
+\]
+Given $\theta\in\Q$ we say that $s$ is a \emph{contact} of $\theta$ if $s\ne\theta$ and $|\theta-s|\le r_s$.
+
+\begin{lemma}[Weighted Poisson law]\label{lem:poisson}
+Fix $M,w$ as above, $a>0$, $0<b<b'$, a bounded interval $J$ of positive length and a primitive class
+$\kappa_0$ modulo $M$. Let $R\to\infty$ and $L=2\log R$. Let $(q,p)$ be uniform among the primitive
+vectors of class $\kappa_0$ with $bR\le q<b'R$ and $\theta=p/q\in J$, and let $Z$ be the number of
+contacts of $\theta$. Then for every $k\ge0$
+\[
+ \E\binom Zk\longrightarrow\frac{(aW_*)^k}{k!},
+\]
+so that $Z$ converges in law to the Poisson distribution of parameter $aW_*$. The convergence is
+monotone in $a$ in the sense that $Z$ is non-decreasing in $a$.
+\end{lemma}
+
+\begin{proof}
+All constants below may depend on $M,w,a,b,b',J,k$; $L$ is large.
+
+\emph{Step 1 (separation).} If $s_1=P_1/Q_1$ and $s_2=P_2/Q_2$ are distinct contacts with $Q_1\le Q_2$,
+then $1/(Q_1Q_2)\le|s_1-s_2|\le r_{s_1}+r_{s_2}\le2a\bar w/(LQ_1^2)$, so
+\begin{equation}\label{eq:sep}
+ Q_2/Q_1\ge L/(2a\bar w).
+\end{equation}
+Similarly $1/(qQ)\le|\theta-s|\le a\bar w/(LQ^2)$ gives $Q\le a\bar wq/L\le a\bar wb'R/L$ for every
+contact. Hence for $L>4a\bar w$ two contacts never lie in the same dyadic block $[H,2H)$, $H=2^j$, and
+$\binom Zk$ is the number of increasing sequences of blocks $H_1<\dots<H_k$ with one contact in each.
+Only blocks with $H\le a\bar wb'R/L$ occur; there are $L/(2\log2)+O(\log L)$ of them.
+
+\emph{Step 2 (a priori bound).} Fix blocks $H_1<\dots<H_k$ and let $E(H_1,\dots,H_k)$ be the expected
+number of $k$-tuples of contacts $s_i=P_i/Q_i$ with $Q_i\in[H_i,2H_i)$. For such a tuple,
+$|s_{i+1}-s_i|\le r_{s_i}+r_{s_{i+1}}\le\delta_i:=2a\bar w/(LH_i^2)$. Given $(Q,P)=(Q_i,P_i)$, the vectors
+$(Q',P')$ with $Q'\in[H',2H')$ ($H'=H_{i+1}$) and $|P'/Q'-P/Q|\le\delta_i$ satisfy
+$0<|P'Q-PQ'|\le E:=8a\bar wH'/(LH)$; for each of the at most $2E$ admissible values $e$ of $P'Q-PQ'$, the
+solutions form a coset of $\Z(Q,P)$, so at most $3H'/H$ of them have $Q'\in[H',2H')$ (note $H'/H\ge1$).
+This gives at most $6EH'/H\ll(H'/H)^2/L$ choices for $s_{i+1}$. The same bound with $H'$ replaced by $R$
+counts the targets $(q,p)$ near $s_k$. There are $O(H_1^2)$ choices for $s_1$ within distance $1$ of $J$,
+and $\asymp R^2$ targets in all. Hence
+\begin{equation}\label{eq:apriori}
+ E(H_1,\dots,H_k)\ll\frac{H_1^2}{R^2}\prod_{i<k}\frac{(H_{i+1}/H_i)^2}{L}\cdot\frac{(R/H_k)^2}{L}=L^{-k}.
+\end{equation}
+
+\emph{Step 3 (spread sequences).} Call $(H_1,\dots,H_k)$ \emph{spread} if $H_1\ge L^4$,
+$H_k\le R/L^4$ and $H_{i+1}/H_i\ge L^4$ for all $i$. The number of non-spread sequences is
+$O(L^{k-1}\log L)$, since one of the $k+1$ gaps is confined to $O(\log L)$ values. By
+\eqref{eq:apriori} their total contribution to $\E\binom Zk$ is $O(\log L/L)$. The number of spread
+sequences is $(1+o(1))(L/(2\log2))^k/k!$.
+
+\emph{Step 4 (equidistribution in thin sectors).} Let $(Q,P)$ be primitive, $s=P/Q$, and let $U$ be an
+interval of length $|U|$ around $s$ with $|U|\asymp1/(LQ^2)$. Let $Y\ge Q$ and put $T=Y/Q$. Complete $(Q,P)$
+to a basis $\{(Q,P),(Q_0,P_0)\}$ of $\Z^2$ with $|Q_0|\le Q$. Writing
+$(q',p')=m(Q,P)+n(Q_0,P_0)$ we have $p'/q'-s=\pm n/(Qq')$ and $q'=mQ+nQ_0$; the region
+$\{Y\le q'<2Y,\ p'/q'\in U\}$ becomes a convex quadrilateral in the $(m,n)$-plane with $m\asymp T$,
+$|n|\ll T/L$, of area $\asymp T^2/L$ and diameter $O(T)$; it is the image under an element of
+$\mathrm{SL}_2(\Z)$ of a region bounded by four segments. By Lemma~\ref{lem:lattice}, for every
+primitive class $\kappa'$ the number of primitive points of class $\kappa'$ in this region is
+\[
+ \frac{6}{\pi^2\#\{\kappa\}}\operatorname{area}\{Y\le q'<2Y,\ p'/q'\in U\}\,\bigl(1+O(L\log T/T)\bigr),
+\]
+and the error is $o(1)$, uniformly, as soon as $T\ge L^4$. By partial summation in $q'$ (each truncation
+$\{Y\le q'<Y_1\}$ is again bounded by four segments), the same relative error holds for the sum of the weights
+$1/q'^2$. Since $\iint q'^{-2}\dd p'\dd q'$ over the region equals $|U|\log2$, summing $w$ over classes
+gives
+\begin{equation}\label{eq:blocksum}
+ \sum_{\substack{(Q',P')\ \text{primitive},\ Y\le Q'<2Y\\ P'/Q'\in U}}2r_{P'/Q'}
+ =\bigl(1+o(1)\bigr)\,|U|\,\frac{2aW_*\log2}{L}.
+\end{equation}
+The same argument, with a fixed interval in place of $U$ and $T=Y\ge L^4$, applies to the first block,
+and, with the class $\kappa_0$ alone, to the targets: the proportion of targets in a subinterval
+$U\subset J$ with $|U|\asymp1/(LH^2)$, $H\le R/L^4$, is $(1+o(1))|U|/|J|$.
+
+\emph{Step 5 (spread sequences, asymptotics).} Fix a spread sequence and a tuple of contacts in it. Since
+$r_{s_{i+1}}/r_{s_i}\le(\bar w/w_0)(2H_i/H_{i+1})^2\le L^{-7}$, the windows
+$U_i=[s_i-r_{s_i},s_i+r_{s_i}]$ are nested up to small errors:
+$\theta\in U_1\cap\dots\cap U_k$ implies $s_{i+1}\in U_i^+$ for $i<k$ and $\theta\in U_k$, and conversely
+$s_{i+1}\in U_i^-$ for $i<k$ and $\theta\in U_k$ imply $\theta\in U_1\cap\dots\cap U_k$, where $U^\pm$ denotes
+the concentric interval with radius multiplied by $1\pm L^{-2}$. (For the converse,
+$|\theta-s_i|\le|s_{i+1}-s_i|+\sum_{j>i}2r_{s_j}\le(1-L^{-2})r_{s_i}+3r_{s_{i+1}}\le r_{s_i}$.) In the same
+way the condition $\theta\in J$ is sandwiched between $s_1\in J^-$ and $s_1\in J^+$, where $J^\pm$ is
+$J$ enlarged or shrunk by $L^{-1}$ at both ends. Now count from the inside out: by Step 4 the proportion
+of targets in $U_k$ is $(1+o(1))2r_{s_k}/|J|$ (for the upper bound we drop $\theta\in J$; for the lower
+bound $s_1\in J^-$ guarantees $U_k\subset J$); then \eqref{eq:blocksum} with $Y=H_k$, $U=U_{k-1}^\pm$
+and $T=H_k/H_{k-1}\ge L^4$ replaces the sum over $s_k$ of $2r_{s_k}$ by
+$(1+o(1))\,2r_{s_{k-1}}\,2aW_*\log2/L$; and so on down to $s_1\in J^\pm$. All $o(1)$ are uniform over
+spread sequences. Therefore the contribution of each spread sequence is
+$(1+o(1))(2aW_*\log2/L)^k$, and by Step 3
+\[
+ \E\binom Zk=(1+o(1))\frac{1}{k!}\Bigl(\frac{L}{2\log2}\Bigr)^k\Bigl(\frac{2aW_*\log2}{L}\Bigr)^k+O\Bigl(\frac{\log L}{L}\Bigr)
+ \longrightarrow\frac{(aW_*)^k}{k!}.
+\]
+These are the binomial moments of the Poisson law of parameter $aW_*$, which is determined by its
+moments. Monotonicity in $a$ is clear.
+\end{proof}
+
+\begin{remark}[Large partial quotients]\label{rem:hensley}
+Since $a\bar w/L<\frac12$ for large $L$, every contact $s$ of $\theta$ satisfies
+$|\theta-s|<1/(2Q^2)$ and is therefore a convergent $p_n/q_n$ of $\theta$ (Legendre). As
+$|\theta-p_n/q_n|=1/(q_n^2(a_{n+1}+O(1)))$, a contact is, up to a factor $1+O(1/L)$ in the threshold, a
+convergent followed by a partial quotient $a_{n+1}\ge L/(a\,w(q_n,p_n))$. For $w\equiv1$ the lemma
+says that the number of partial quotients of $\theta$ exceeding $L/a=\alpha\log q$ (with
+$\alpha=2/a$, $\log q\sim L/2$) is asymptotically Poisson with parameter $6a/\pi^2=12/(\alpha\pi^2)$,
+which is Hensley's parameter \cite[Theorem~1]{He} for the largest partial quotient of a random rational.
+Lemma~\ref{lem:poisson} adds a weight read on the convergent modulo $M$ and a target restricted to a
+residue class.
+\end{remark}
+
+%======================================================================
+\section{Connectivity and the threshold}\label{sec:threshold}
+
+For two departures with parameters $\theta=p/q$, $s=P/Q$ and gcd factors $h,h'$, a direct expansion of
+\eqref{eq:CD} gives $DC'-D'C=\pm2\Delta(qQ-2pP)(pQ-qP)$, hence
+\begin{equation}\label{eq:K1}
+ K_1=\frac{|\Delta|}{hh'}\,|pQ-qP|\,|qQ-2pP|
+ =\frac{c\sqrt{|\Delta|}\,B(x)}{h'}\,Q^2\,|\theta-s|\,\frac{1-2\theta s}{1-2\theta^2},
+\end{equation}
+where the second form uses $q^2=ch/C_0(\theta)$ and $|\Delta|/C_0=\sqrt{|\Delta|}B(x)/(1-2\theta^2)$. Note
+$1-2\theta s>0$ for $|\theta|,|s|<1/\sqrt2$.
+
+For $\eta,\delta>0$ let $\mathcal G_{\eta,\delta}$ be the set of departures with $c\ge\eta X$ and $x$ at
+distance at least $\delta$ from the ends of $I_\sigma$; by Proposition~\ref{prop:count} the proportion
+of departures outside $\mathcal G_{\eta,\delta}$ is $\varepsilon(\eta,\delta)+O(X^{-1/2}\log X)$ with
+$\varepsilon(\eta,\delta)\to0$ as $\eta,\delta\to0$. On $\mathcal G_{\eta,\delta}$ the parameter $\theta$
+lies in a compact subinterval $\Theta_\delta$ of $\Theta$, so $1-\sqrt2|\theta|\ge\kappa_\delta>0$ and
+$B(x)\ge B_\delta>0$.
+
+\begin{proposition}[Connectivity]\label{prop:conn}
+Fix $\eta,\delta>0$. There is $A=A(S,\eta,\delta)$ such that for every $K\ge1$ and every edge of $G_K$
+from $x\in\mathcal G_{\eta,\delta}$ to $x'$, the height of $x'$ satisfies $c'\le AK^2/X$. Consequently,
+for any fixed departure $x_0=a_0/c_0$ and $K\le X/(Ac_0)$, every non-isolated vertex of
+$\mathcal G_{\eta,\delta}$ is at distance at most $2$ from $x_0$ in $G_K$, and if $K=o(X)$ then
+$(V(K)-C(K))/N_S(X)\to0$.
+\end{proposition}
+
+\begin{proof}
+In \eqref{eq:K1}, $c\ge\eta X$, $B(x)\ge B_\delta$, $h'\le2|\Delta|$, $1-2\theta^2\le1$ and
+$1-2\theta s\ge1-\sqrt2|\theta|\ge\kappa_\delta$, so $K\ge K_1\ge\kappa XQ^2|\theta-s|$ with
+$\kappa=\kappa(S,\eta,\delta)>0$. Since $|\theta-s|\ge1/(qQ)$, $Q\le Kq/(\kappa X)$, and
+$c'=Q^2C_0(s)/h'\ll Q^2\ll K^2q^2/X^2\ll K^2/X$ because $q^2=ch/C_0(\theta)\ll X$ and $C_0$ is bounded on
+$(-1/\sqrt2,1/\sqrt2)$. For the anchor, $|a_0c'-a'c_0|=c_0c'|x_0-x'|<c_0c'\le Ac_0K^2/X\le K$, so $x'$ is
+adjacent to $x_0$ (or equal to it). Hence the non-isolated vertices of $\mathcal G_{\eta,\delta}$ lie in the
+component of $x_0$, and
+$V(K)-C(K)\le N_S(X)-\#\mathcal G_{\eta,\delta}$. Let $X\to\infty$, then $\eta,\delta\to0$.
+\end{proof}
+
+\begin{theorem}[Degree law]\label{thm:degree}
+Let $\lambda>0$, $L=\log X$, $K=\lfloor\lambda X/L\rfloor$. For a uniform departure $x\in\cF_S(X)$ with
+$y=c/X$, the pair $\bigl((x,y),\deg_{G_K}(x)\bigr)$ converges in law to $\bigl((x,y),\mathcal P\bigr)$ where
+$(x,y)$ has density $f_\sigma(x)$ on $I_\sigma\times(0,1)$ and, conditionally on $(x,y)$, $\mathcal P$ is
+Poisson of parameter $2\nu_S\lambda f_\sigma(x)/y$. In particular
+$V(K)/N_S(X)=\Pr(\deg\ge1)\to F_\sigma(\nu_S\lambda)$.
+\end{theorem}
+
+\begin{proof}
+Restrict to $\mathcal G_{\eta,\delta}$. By \eqref{eq:K1}, an edge $K_1\le\lambda X/L$ from $x$ forces
+$|\theta-s|\le C\lambda/(LQ^2)$, hence $Q\ll q/L$ by separation, so $c'\ll X/L^2\le X$, and $s$ lies within
+$O(1/L)$ of $\theta\in\Theta_\delta$, hence in $\Theta$. Then
+$(1-2\theta^2)/(1-2\theta s)=1+O(1/L)$, and \eqref{eq:K1} shows that, for $X$ large, the neighbours of $x$
+are exactly the contacts of $\theta$, in the sense of \S\ref{sec:poisson}, with weight $w$ of
+\eqref{eq:nu} and with $a$ replaced by $a(1+O(1/L))$, where
+\[
+ a=a(x,y)=\frac{\lambda}{y\sqrt{|\Delta|}\,B(x)} .
+\]
+(Centres of weight $0$ are never contacts; admitted centres in $\Theta$ with $c'\le X$ are departures.)
+Cover $\{(q/\sqrt X,\theta)\}$ corresponding to $\mathcal G_{\eta,\delta}$ by finitely many small boxes
+$[b,b')\times J$ inside each primitive class $\kappa_0$ of admitted vectors. On a box, $a$ lies between its
+minimum and maximum, enlarged by $1\pm\varepsilon$; since $Z$ is monotone in $a$, Lemma~\ref{lem:poisson}
+with $R=\sqrt X$ sandwiches the law of the degree between Poisson laws whose parameters differ by a
+factor $1+O(\varepsilon)+O(\text{box size})$. A uniform departure of $\mathcal G_{\eta,\delta}$ is a
+mixture, with weights given by Proposition~\ref{prop:count}, of uniform admitted vectors in such boxes.
+Refining the boxes and letting $\varepsilon\to0$, then $\eta,\delta\to0$, gives the mixed Poisson law with
+parameter $aW_*=\lambda W_*/(y\sqrt{|\Delta|}B(x))=2\nu_S\lambda f_\sigma(x)/y$. Finally
+$\Pr(\deg\ge1)\to\iint f_\sigma(x)\bigl(1-e^{-2\nu_S\lambda f_\sigma(x)/y}\bigr)\dd x\dd y=F_\sigma(\nu_S\lambda)$.
+\end{proof}
+
+Note that $V(K)/N_S(X)$ is \emph{exactly} the probability that a uniform vertex is non-isolated, so no
+concentration argument is needed; only the marginal law of a single degree is used, never a joint law of
+several vertices.
+
+\begin{theorem}[Threshold]\label{thm:threshold}
+For fixed $\lambda>0$ and $K=\lfloor\lambda X/\log X\rfloor$, $C(K)/N_S(X)\to F_\sigma(\nu_S\lambda)$.
+For $0<r<1$,
+\[
+ \frac{K_r(X)\log X}{X}\longrightarrow\lambda_r:=\frac{F_\sigma^{-1}(r)}{\nu_S},\qquad
+ \frac{N_S(X)K_r(X)\log X}{X^2}\longrightarrow F_\sigma^{-1}(r).
+\]
+\end{theorem}
+
+\begin{proof}
+$C(K)\le\max(1,V(K))$, and Proposition~\ref{prop:conn} gives $C(K)\ge V(K)-o(N_S)$; combine with
+Theorem~\ref{thm:degree}. $F_\sigma$ is continuous by dominated convergence, strictly increasing because
+the integrand is, and tends to $0$ and $1$ at $0$ and $\infty$. Given $\lambda_1<\lambda_r<\lambda_2$,
+$C(\lambda_1X/L)<rN_S<C(\lambda_2X/L)$ for large $X$, and $C$ is non-decreasing in $K$; hence
+$\lambda_1X/L<K_r\le\lambda_2X/L$. The second limit follows from $N_S\sim\nu_SX$.
+\end{proof}
+
+%======================================================================
+\section{Positive traces and the fibre of 7}\label{sec:positive}
+
+Let $\sigma=+$ (that is $S\equiv7\bmod8$) and put $\phi=\arcsin(\sqrt2\,\tau)\in(0,\pi/2)$. On $I_+$,
+$\tau=1-2x\in(0,1/\sqrt2)$, $B(x)=\cos\phi$ and $\dd x/B(x)=\dd\phi/(2\sqrt2)$, so
+\[
+ f_+(x)\dd x=\frac2\pi\dd\phi,\qquad \frac{2\nu_S\lambda f_+(x)}{y}=\frac{\beta_S\lambda}{y\cos\phi},
+ \qquad\beta_S=\frac{8\sqrt2\,\nu_S}{\pi}.
+\]
+Thus in the limit $\phi$ is uniform on $(0,\pi/2)$, independent of $y$, and
+$F_+(\nu_S\lambda)=H_S(\lambda):=1-\frac2\pi\int_0^{\pi/2}E_2\bigl(\beta_S\lambda/\cos\phi\bigr)\dd\phi$.
+For $S=7$, $\beta_7=4\sqrt7/(3\pi^2)=\betaseven\ldots$, and $H_7(\lambda)=\frac14$ at
+$\lambda=\lambdaq\ldots$ ($\frac12$ at $\lambdah\ldots$).
+
+Let $D(x,x')=|d^2c'^2-d'^2c^2|/(cc')=cc'|\tau^2-\tau'^2|$. Since $dc'-d'c=\pm2K_1$, $D=2K_1(\tau+\tau')$.
+Let $G^D_\mu$ be the graph with edges $D\le\mu$, $V_D,C_D$ its counts and $Q_D(r)$ its threshold.
+
+\begin{corollary}[The factor $\sqrt2$]\label{cor:sqrt2}
+Let $\sigma=+$. For fixed $\mu>0$ and $\mu_X=\mu X/\log X$, $V_D(\mu_X)/N_S$ and $C_D(\mu_X)/N_S$ tend to
+$H_S(\mu/\sqrt2)$. Consequently $Q_D(r)\sim\sqrt2\,K_r$ for every $0<r<1$.
+\end{corollary}
+
+\begin{proof}
+On $\mathcal G_{\eta,\delta}$ we have $\tau\ge\tau_\delta>0$, so an edge $D\le\mu_X$ has
+$K_1\le\mu_X/(2\tau_\delta)=O(X/L)$; as in the proof of Theorem~\ref{thm:degree}, $c'\ll X/L^2$ and
+$|\tau-\tau'|=2K_1/(cc')=O(1/(Lc'))=O(1/L)$, so $D=(4\tau+O(1/L))K_1$ uniformly. Hence the $D$-degree of
+$x$ is its $K_1$-degree at threshold $\mu_X/(4\tau)\cdot(1+O(1/L))$, whose limit law is Poisson of
+parameter $\beta_S\mu/(4\tau y\cos\phi)=\beta_S\mu/(\sqrt2\,y\sin2\phi)$ (sandwich $\tau$ on small boxes as
+before). As $\phi$ is uniform on $(0,\pi/2)$, $2\phi$ is uniform on $(0,\pi)$ and $\sin2\phi$ has the law
+of $\cos\phi$; therefore $V_D/N_S\to H_S(\mu/\sqrt2)$. For connectivity, an edge $D\le\mu_X$ from
+$\mathcal G_{\eta,\delta}$ has $c'\le AK_1^2/X=O(X/L^2)$ by Proposition~\ref{prop:conn}, and
+$D(x_0,x')\le2\sqrt2\,K_1(x_0,x')<2\sqrt2c_0c'=o(X/L)$, so $x'$ is adjacent to a fixed $x_0$; thus
+$C_D\ge V_D-o(N_S)$. The threshold statement follows by inversion as in Theorem~\ref{thm:threshold}.
+\end{proof}
+
+\begin{corollary}[The $30^\circ$ frontier]\label{cor:30}
+Let $\sigma=+$, $0<r<1$, $A=\beta_S\lambda_r$ and $P(\vartheta)=1-E_2(A/\cos\vartheta)$. Let
+$\mathcal C_1$ and $\mathcal C_D$ be the largest components at the thresholds $K_r$ and $Q_D(r)$. Then
+\[
+ \frac{|\mathcal C_1\cap\mathcal C_D|}{N_S}\longrightarrow I_r=\frac{r+3B_r}{2},\qquad
+ r=\frac2\pi\int_0^{\pi/2}P,\quad B_r=\frac2\pi\int_0^{\pi/6}P,
+\]
+and, up to $o(N_S)$ exceptions, every departure in $\mathcal C_D\setminus\mathcal C_1$ has $\phi<\pi/6$
+(i.e.\ $8d^2<c^2$) and every departure in $\mathcal C_1\setminus\mathcal C_D$ has $\phi>\pi/6$. Since
+$P$ is increasing, $B_r<r/3$, so $|\mathcal C_1\triangle\mathcal C_D|/N_S\to2(r-I_r)>0$.
+\end{corollary}
+
+\begin{proof}
+By Propositions~\ref{prop:conn} and the proof of Corollary~\ref{cor:sqrt2}, both components coincide with
+the sets of active vertices up to $o(N_S)$. On $\mathcal G_{\eta,\delta}$, both activity tests concern the
+same random variable $m=\min_{x'}K_1(x,x')\cdot L/X$ (the minimum over neighbours), since
+$D=(4\tau+O(1/L))K_1$ uniformly: $x\in\mathcal C_1$ iff $m\le\lambda_r(1+o(1))$ and $x\in\mathcal C_D$ iff
+$m\le\sqrt2\lambda_r/(4\tau)\,(1+o(1))=\lambda_r/(2\sin\phi)\,(1+o(1))$. By Theorem~\ref{thm:degree},
+conditionally on $(y,\phi)$, $\Pr(m\le z)\to1-\exp(-\beta_Sz/(y\cos\phi))$, a continuous law, so the
+$1+o(1)$ factors only affect $o(N_S)$ vertices. The two tests are nested at fixed $\phi$: the $K_1$-test is
+the stricter one iff $2\sin\phi\le1$, i.e.\ $\phi\le\pi/6$. Integrating over $y$, the probability of the
+intersection is $P(\phi)$ for $\phi\le\pi/6$ and $P(|2\phi-\pi/2|)$ for $\phi>\pi/6$ (because
+$A/(2y\sin\phi\cos\phi)=A/(y\cos(2\phi-\pi/2))$). Averaging over $\phi$ and substituting
+$\vartheta=2\phi-\pi/2$ in the second range gives $\frac2\pi\bigl[\int_0^{\pi/6}P+\frac12\int_{-\pi/6}^{\pi/2}P(|\vartheta|)\dd\vartheta\bigr]=(r+3B_r)/2$.
+\end{proof}
+
+For $S=7$ and $r=\frac14$: $\lambda_{1/4}\sqrt2=\lambdaqD\ldots$, $B_{1/4}=\Bquarter\ldots$,
+$I_{1/4}=\Iquarter\ldots$ and $I_{1/4}/r=\Ioverr\ldots\%$. Numerically, $H_D(\mu)$ computed directly from the
+$\sin2\phi$ form agrees with $H_7(\mu/\sqrt2)$ to $\checkHD$.
+
+\begin{remark}
+For $\sigma=-$ the angle is replaced by $\psi=\operatorname{arcosh}(\sqrt2\tau)$, uniform on
+$(0,\log(1+\sqrt2))$, and the factor $4\tau$ is no longer distributed like the Poisson parameter; no
+analogue of Corollary~\ref{cor:sqrt2} is claimed. At $X=3\cdot10^6$, $Q_D/K_{1/4}$ is $1.507$ and $1.516$ for
+$S=23,31$ ($\sigma=+$) against $\sqrt2=1.414$; convergence is slow (Table~\ref{tab:thresholds}).
+\end{remark}
+
+%======================================================================
+\section{Determinants between classes at the first fold}\label{sec:classes}
+
+In this section $S$ is a trace and $\epsilon=\sigma$, $\delta=\epsilon S\equiv7\bmod8$. Every prime
+$p\mid S$ is odd, does not divide $cd$, and $2$ is a square modulo $p$ (since $c^2\equiv2d^2$). The
+\emph{label} of a departure is
+\[
+ \mathrm{lab}(x)=\bigl(e,(\rho_p)_{p\mid S}\bigr),\qquad e=cu\bmod4\in\{1,3\},\qquad
+ \rho_p=c/d\bmod p,\quad\rho_p^2\equiv2\bmod p .
+\]
+For two labels $X=(e,\rho)$, $Y=(e',\rho')$ put $g=\prod_{\rho_p=\rho'_p}p$ and $f=S/g$; for $p\mid f$,
+$\rho'_p=-\rho_p$.
+
+\begin{theorem}[Exact criterion]\label{thm:classes}
+Let $X,Y$ be labels and $K\ge1$. There exist departures $x,x'$ of trace $S$ with labels $X,Y$ and
+$K_1(x,x')=K$ if and only if there are an odd integer $m>0$ and an integer $n\ne0$ with:
+\begin{enumerate}
+\item $K=g|mn|$;
+\item $m^2>2n^2$ if $e=e'$, and $m^2<2n^2$ if $e\ne e'$;
+\item $m\equiv\rho_pn\bmod p$ for every $p\mid f$ (with the $\rho_p$ of $X$);
+\item $r=\gcd(m,n)$ is prime to $f$, and every prime factor of $r$ is $\equiv\pm1\bmod8$;
+\item if $S\equiv\pm1\bmod5$, then $5\mid mn$.
+\end{enumerate}
+For any such pair, $|cc'-2dd'|=g(m^2+2n^2)$ and $Suu'=g|m^2-2n^2|$. If the conditions hold, there are
+infinitely many such pairs, of unbounded heights.
+\end{theorem}
+
+\begin{proof}
+\emph{Arithmetic of $R$.} $R=\Z[\sqrt2]$ is Euclidean for $|\Nm|$. For an odd prime $p$ with
+$\rho^2\equiv2\bmod p$, $\pi=\gcd(p,\rho+\sqrt2)$ has $|\Nm\pi|=p$, and $\pi,\bar\pi$ are the two primes
+above $p$: $\pi$ divides exactly the elements that vanish under $\sqrt2\mapsto-\rho\bmod p$. A primitive
+element (coprime coefficients) is not divisible by $p$, so it is divisible by at most one of $\pi,\bar\pi$.
+Totally positive units are squares: a unit $\varepsilon>0$ with $\bar\varepsilon>0$ can be moved into
+$[1,3+2\sqrt2)$ by powers of $3+2\sqrt2=(1+\sqrt2)^2$, and then it equals $1$.
+
+\emph{Necessity.} Let $Z=c+d\sqrt2$, $Z'=c'+d'\sqrt2$. For $p\mid S$, $Z$ vanishes at $\sqrt2\mapsto-\rho_p$,
+so $Z$ carries the prime above $p$ singled out by $\rho_p$, to an odd power, and the other not at all; at
+primes not dividing $S$ the exponents in $\Nm(Z)=\delta u^2$ are even. In $Z\bar Z'$, for $p\mid g$ the
+two odd exponents sit on conjugate primes and become even after dividing by $p$; for $p\mid f$ they add on
+the same prime. Hence $\epsilon Z\bar Z'/g$ is a square times a unit; both its embeddings are positive
+($Z,Z'>0$, and $\bar Z,\bar Z'$ have sign $\epsilon$), so
+\begin{equation}\label{eq:square}
+ \epsilon Z\bar Z'=g\,(m+n\sqrt2)^2
+\end{equation}
+for some integers $m,n$. Comparing coefficients, $\epsilon(cc'-2dd')=g(m^2+2n^2)$ and
+$\epsilon(dc'-d'c)=2gmn$, so $K=g|mn|$, $n\ne0$; taking norms, $S^2u^2u'^2=g^2(m^2-2n^2)^2$, i.e.\
+$Suu'=g|m^2-2n^2|$. As $cc'-2dd'$ is odd, $m$ is odd; we take $m>0$. For $p\mid f$, both $Z$ and $\bar Z'$
+vanish at $\sqrt2\mapsto-\rho_p$ (as $\rho'_p=-\rho_p$), so $g(m-n\rho_p)^2\equiv0$, giving (3). For (4):
+$p\mid f$ implies $p\nmid dc'-d'c$ (orientations differ), so $p\nmid K$ and $p\nmid r$; a prime $\ell\mid r$
+divides $m^2-2n^2$, hence $uu'$, hence $\Nm(Z)$ or $\Nm(Z')$ with a primitive element, so $2$ is a square
+modulo $\ell$. For (2): modulo $4$, $cc'-2dd'\equiv-cc'$ and $Suu'\equiv-\epsilon uu'$ (as $\epsilon S\equiv-1$),
+so $h:=|cc'-2dd'|\equiv-\epsilon cc'$ and $M:=Suu'\equiv-\epsilon uu'$. Now $h-M=4gn^2$ if $m^2>2n^2$ and
+$2gm^2$ otherwise, so $m^2>2n^2$ iff $h\equiv M\bmod4$ iff $cc'\equiv uu'$ iff $cu\equiv c'u'\bmod4$.
+For (5): $5\nmid u$ (else $c^2\equiv2d^2\bmod5$), and $5\nmid c(c-d)(c+d)$ leaves
+$d/c\in\{0,\pm2\}\bmod5$, for which $1-2(d/c)^2\in\{1,3,3\}$. If $\delta$ is a square modulo $5$ this forces
+$5\mid d$ and $5\mid d'$, so $5\mid K$; as $5\nmid S$, $5\mid mn$.
+
+\emph{Sufficiency.} Let $Z_0$ be the product over $p\mid S$ of the prime $\pi_p$ vanishing at $-\rho_p$,
+adjusted by $1+\sqrt2$ and a sign so that $\Nm(Z_0)=\delta$ and $Z_0>0$. Put $W=m-n\sqrt2$ and split $W=W_1W_2$:
+for $p\mid f$, (3) and $p\nmid r$ say that $W$ vanishes at $+\rho_p$ only, and we leave these factors in
+$W_2$; for $p\mid g$, and for primes $p\mid r$ outside $S$ (which split by (4), for a chosen root), we move
+the full power of $\bar\pi_p$ into $W_1$. Then no rational prime divides both coefficients of $W_1$ or of
+$W_2$, and their norms are odd. Define
+\[
+ Z=Z_0\overline{W_1}^{\,2},\qquad Z'=Z_0W_2^2/f,\qquad u=|\Nm W_1|,\qquad u'=|\Nm W_2|/f .
+\]
+For $p\mid f$, $Z_0W_2^2$ contains $\pi_p$ once and $\bar\pi_p$ at least twice, so the division by $p$
+leaves an integral primitive element with the opposite orientation; for $p\mid g$ both elements carry only
+$\pi_p$ above $p$. So $Z,Z'$ are primitive with the prescribed $\rho$'s, of norms $\delta u^2,\delta u'^2$
+($\equiv7\bmod8$, hence with odd coefficients), and $\epsilon Z\bar Z'=g W^2$ up to the sign convention,
+which is \eqref{eq:square}. Multiplying both by $P^j$, $P=3+2\sqrt2$, preserves \eqref{eq:square} and the
+orientations, and for $j$ large gives $0<d<c$, $0<d'<c'$. Under $Z\mapsto PZ$, $c\mapsto3c+4d$, so both
+bits $e,e'$ flip together, and their equality is fixed by the sign of $m^2-2n^2$ through (2); the parity of
+$j$ sets $e$. Modulo $5$ the slope $d/c$ moves by $y\mapsto(2+3y)/(3+4y)$, with cycles
+$0\to-1\to1\to0$ and $\infty\to2\to-2\to\infty$; the first occurs for square norms, the second for non-square
+norms. In the second case each departure is admissible in two phases out of three, so a common phase
+exists. In the first case both slopes must vanish together; this holds because $Z'/Z=W^2/(f\,\Nm(W_1)^2)$ is
+a scalar modulo $5$ when $5\mid mn$ ($W^2=m^2+2n^2-2mn\sqrt2$). Choosing $j$ modulo $6$ accordingly and
+adding multiples of $6$ gives infinitely many pairs.
+\end{proof}
+
+\begin{corollary}\label{cor:classes}
+Every label occurs; there are exactly $2^{1+\omega(S)}$ labels; and for any two labels (equal or not)
+the smallest determinant between two distinct departures satisfies $K_{\min}(X,Y)\le5S$. A trace $S$
+occurs if and only if every prime factor of $S$ is $\equiv\pm1\bmod8$.
+\end{corollary}
+
+\begin{proof}
+Dividing $m,n$ by $r$ preserves (2)--(5) ($r$ is odd and prime to $5f$) and decreases $K$, so the minimum
+is attained with $r=1$. Let $R_0$ be the root of $2$ modulo $f$ assembled from the $\rho_p$ ($p\mid f$) by the
+Chinese remainder theorem ($5\nmid f$ since $2$ is not a square modulo $5$). If $e=e'$ and $f>1$, take
+$n=\pm1$ and $m=|m_0|$ for an odd representative $m_0$ of $R_0$ (or of $5\cdot(5^{-1}R_0)$ if
+$5\mid mn$ is required) with $|m_0|\le5f$; $m=1$ is impossible since $R_0^2\equiv2\not\equiv1$, so (2)
+holds. If $f=1$, take $(m,n)=(3,1)$ or $(5,1)$. If $e\ne e'$, take $m=1$ and $1\le n\le5f$ solving
+$R_0n\equiv1\bmod f$ (with $5\mid n$ if needed). In all cases $K=g|mn|\le5gf=5S$, and the sufficiency part of
+Theorem~\ref{thm:classes} produces departures with every pair of labels, hence every label. Conversely a
+departure of trace $S$ forces each $p\mid S$ to have $2$ as a square, i.e.\ $p\equiv\pm1\bmod8$; and
+when this holds, $Z_0$ above is a departure after multiplication by a suitable $P^j$.
+\end{proof}
+
+For $S=7$, with labels ordered $(1,3),(1,4),(3,3),(3,4)$ (bit $e$, then $c/d\bmod7$), the matrix of
+$K_{\min}$ is
+\[
+ \begin{pmatrix}21&3&7&2\\3&21&2&7\\7&2&21&3\\2&7&3&21\end{pmatrix},
+\]
+and between $(1,3)$ and $(3,4)$ the possible $K\le30$ are exactly $2,5,9,12,16,19,20,23,24,26,30$. The bound
+$5S$ is attained for $S=31$ (same label, $(m,n)=(5,1)$, $K=155$) and, among $S<400$, for the 19 traces
+listed by \texttt{classes.py}. Table~\ref{tab:classes} compares the criterion with a direct enumeration.
+
+\begin{table}[ht]\centering\small
+\caption{Theorem~\ref{thm:classes} against enumeration (departures along Pell orbits, odd depths
+$u\le301$, $16$ steps of the unit). ``Refused'': observed pairs that the criterion forbids. ``Unseen'':
+allowed (label pair, $K$) never met in the enumerated range.}\label{tab:classes}
+\begin{tabular}{@{}rrrrrrrrrr@{}}\toprule
+$S$&departures&labels&$K\le$&pairs&refused&allowed&unseen&$\max K_{\min}$&$5S$\\\midrule
+\input{gen/tab_classes.tex}\end{tabular}\end{table}
+
+The labels are those used in \S\ref{sec:conj}: for $S=7$, in the parametrisation of
+\S\ref{sec:family} with $Z_0=3+\sqrt2$, $e=3$ iff $q$ is odd and $\rho_7=4$ iff $7\mid q+3p$. Since the
+weight $h$ is $2$ exactly when $q$ is even (a third of the primitive classes at $2$) and has a factor $7$
+exactly when $7\mid q+3p$ (one projective direction out of eight), the weighted masses are $\frac23,\frac23$
+at $2$ and $\frac78,\frac78$ at $7$: by Proposition~\ref{prop:count} and the Chinese remainder theorem, the
+four labels carry asymptotically equal mass $\frac14$ in every rectangle of $(x,y)$.
+
+%======================================================================
+\section{Finite heights and conjectures}\label{sec:conj}
+
+\begin{table}[ht]\centering\small
+\caption{Exact thresholds on the fibre $S=7$ at $r=\frac14$. $C(K_r-1)$, $C(K_r)$: largest component just
+below and at the threshold; $V$: non-isolated vertices at the threshold; $Q_D$: threshold of the $D$-graph.
+Rows marked $\ast$ were computed with the atlas C++ code (two independent traversals) and are not re-run by
+this bundle.}\label{tab:thresholds}
+\begin{tabular}{@{}rrrrrrrrr@{}}\toprule
+$X$&$N_7$&$K_{1/4}$&$C(K-1)$&$C(K)$&$V(K)$&$K\log X/X$&$Q_D$&$Q_D/K$\\\midrule
+\input{gen/tab_thresholds.tex}\end{tabular}\end{table}
+
+\begin{table}[ht]\centering\small
+\caption{Six traces at $X=3\cdot10^6$, $r=\frac14$: $W_*$ and $\nu_S$ from \eqref{eq:nu}, $N/X$ measured,
+and the normalised threshold $NK\log X/X^2$ against its limit $F_\sigma^{-1}(\frac14)$. The traces other
+than $7$ were chosen after the work on $7$.}\label{tab:fibres}
+\begin{tabular}{@{}rrrrrrrrrr@{}}\toprule
+$S$&$\sigma$&$\Delta$&$W_*$&$\nu_S$&$N/X$&$N$&$K_{1/4}$&$NK\log X/X^2$&limit\\\midrule
+\input{gen/tab_fibres.tex}\end{tabular}\end{table}
+
+The densities agree with $\nu_S$ to the fourth decimal, and Proposition~\ref{prop:conn} is visible in the
+data: at every height of Table~\ref{tab:thresholds}, $C(K_{1/4})$ and $V(K_{1/4})$ differ by at most
+four. The thresholds themselves approach their limits slowly: at $X=3\cdot10^7$ the normalised
+threshold is still $31\%$ above $\lambda_{1/4}$, and for $S=41$ it is above twice the limit at
+$3\cdot10^6$. No rate, uniform or not in $S$, is proved here.
+
+\begin{conjecture}[Second order]\label{conj:rate}
+For fixed $S$ and $0<r<1$, $K_r(X)\log X/X=\lambda_r+\kappa_r\,\frac{\log\log X}{\log X}+o\Bigl(\frac{\log\log X}{\log X}\Bigr)$
+for some constant $\kappa_r$, positive for $r=\frac14$.
+\end{conjecture}
+
+The heuristic behind Conjecture~\ref{conj:rate} is the exclusion in Step~1 of Lemma~\ref{lem:poisson}: two
+contacts must be separated by a factor $\gg L$ in height, which removes about $\log_2L$ of the
+$\log_2\sqrt X$ dyadic blocks; at $X=3\cdot10^7$ this is $4.1$ blocks out of $12.4$. At fixed parameters
+$(a,\text{class})$ this leads to a correction $2(\mu^2-\mu)e^{-\mu}\log L/L$ to $\Pr(Z\ge1)$, $\mu=aW_*$; we have
+not controlled this correction uniformly in $a$ (which is unbounded as $y\to0$), and therefore do not
+claim it for $K_r$.
+
+\paragraph{Further folds.} Iterate $x_{j+1}=4x_j(1-x_j)$ from $x_0=a/c$ and define the cost at fold $j$
+by $D_j(x,x')=cc'\,|x_{j-1}-x'_{j-1}|$, so that $D_1=K_1$ and $D_2=D$. For $\sigma=+$ put
+$\vartheta=\arccos(\cos^2\phi)$; then $x_{2+m}=\sin^2(2^m\vartheta)$, so the $m$-th further fold has $2^m$
+inverse branches. For a departure, let $\mathrm{nn}_3(x)$ be its nearest neighbour for $D_3$ and let
+$R_m(x)$ be the rank of $\mathrm{nn}_3(x)$ among the neighbours of $x$ ordered by $D_{3+m}$.
+
+\begin{conjecture}[Rank law, $S=7$]\label{conj:rank}
+For each fixed $m\ge1$, $R_m$ (for a uniform departure of $\cF_7(X)$) converges in law as $X\to\infty$ to an
+explicit law $\mathcal L_m$ with mean $2^m$, obtained from independent Poisson processes on the $2^m$ inverse
+branches. In particular $\Pr(R_m=1)\to56.74\%,\ 32.13\%,\ 18.12\%$ for $m=1,2,3$. Moreover the median of
+$\mathcal L_m$ is $\sim\alpha_{50}2^m$ as $m\to\infty$, with $\alpha_{50}=0.602945\ldots$, and
+$\mathcal L_m(\le2\alpha_{50}2^m)\to71.20\%$.
+\end{conjecture}
+
+The atlas computations \cite{At} give, at $X=3\cdot10^6$, the measured values $51.52\%$, $25.96\%$ and
+$16.24\%$ for $\Pr(R_m=1)$, $m=1,2,3$; at $m=1$ the measured value moves \emph{away} from $56.74\%$ between
+$3\cdot10^3$ ($56.08\%$) and $3\cdot10^7$ ($51.38\%$). A fit of the two branch contributions suggests a
+minimum near $X\approx10^8$ and does not contradict the conjecture, but no accessible height decides it.
+The conjecture would follow from (i) a joint Poisson law, extending Lemma~\ref{lem:poisson}, for the contacts
+of one target in the windows of several folds, and (ii) equidistribution of expanding translates of an
+analytic curve in $(\mathrm{SL}_2(\R)/\mathrm{SL}_2(\Z))^2$, which is Lei Yang's theorem \cite[Theorem~1.6
+and Remark~1.7]{Ya}, applied to pairs of inverse branches. Its non-degeneracy condition reduces to the
+absence of a real homography between two branches; for the logistic folds this holds because
+$C^2+7U^2=16+24z+24z^2+48z^3+64z^4$ is not a square in $\R[z]$. Step (i) has been written for the map
+$\min(x,1-x)/\max(x,1-x)$ but not yet for the logistic map, whose partitions differ from it as soon as $m\ge2$;
+we therefore leave Conjecture~\ref{conj:rank} as a conjecture. Corollary~\ref{cor:30} measured: the part of
+$\mathcal C_1$ kept in $\mathcal C_D$ is $77.21\%$, $76.19\%$, $76.67\%$ at $X=3\cdot10^4,3\cdot10^5,3\cdot10^6$
+(limit $78.53\%$), and the side of the $30^\circ$ frontier is wrong for $1$, $6$ and $31$ departures
+respectively (file \texttt{data/thresholds\_S7.csv}).
+
+%======================================================================
+\section{Computations}\label{sec:comp}
+
+\paragraph{Generation.} \texttt{fibre.py} produces $\cF_S(X)$ in two independent ways: by direct
+enumeration over $(u,d)$, and by the parametrisation of Proposition~\ref{prop:param}. Both give identical
+sets for $S\in\{1,7,17,23,31,41\}$ at $X=3000$; the parametrisation is used above.
+
+\paragraph{Pruning.} \emph{If $x_i<x_j<x_k$ and $c_j\le\min(c_i,c_k)$, then $K_1(i,j)<K_1(i,k)$ and
+$K_1(j,k)<K_1(i,k)$.} Indeed $K_1(i,j)=c_ic_j(x_j-x_i)\le c_ic_k(x_j-x_i)<c_ic_k(x_k-x_i)$. By induction on
+$K_1$, the edge $(i,k)$ then changes neither activity nor components at any threshold. The same holds for
+$D=cc'|\tau^2-\tau'^2|$, since $\tau^2$ is monotone in $x$. \texttt{thresholds.py} keeps only the pairs with
+no intermediate point of height $\le\min(c_i,c_k)$ (found by scanning outwards from each vertex up to the
+first point not higher than it), sorts them, and runs union--find, letting edges of equal cost enter
+together. The thresholds coincide with an all-pairs computation at $X\le3\cdot10^4$.
+
+\paragraph{Checks.} \texttt{connectivity\_check.py} tests Proposition~\ref{prop:conn} on the fibre $7$:
+all pairs are examined and, for good vertices, $\max c'X/K^2$ is reported together with adjacency to $1/3$
+(Table~\ref{tab:connect}). Direct adjacency to $1/3$ fails only when $K$ approaches $X/4$, as expected
+from the proof. \texttt{constants.py} computes $J_\pm$, $W_*$, $\nu_S$, $F_\pm^{-1}$, $\lambda_r$, $B_r$ and
+$I_r$; \texttt{classes.py} produces Table~\ref{tab:classes} and checks $K_{\min}\le5S$ for all traces
+$S<400$. All tables of this paper are generated by \texttt{make\_numbers.py}; \texttt{make} rebuilds data,
+tables and PDF.
+
+\begin{table}[ht]\centering\small
+\caption{Proposition~\ref{prop:conn} on the fibre $7$: edges from vertices with $c\ge\eta X$ and
+$\tau\le\tau_{\max}$.}\label{tab:connect}
+\begin{tabular}{@{}rrrrrrrrr@{}}\toprule
+$X$&$K$&$\eta$&$\tau_{\max}$&edges&$\max c'X/K^2$&all adjacent to $1/3$&$V$&$V-|\mathcal C(1/3)|$\\\midrule
+\input{gen/tab_connect.tex}\end{tabular}\end{table}
+
+%======================================================================
+\appendix
+\section{Provenance, dependencies and use of AI}\label{app:prov}
+
+\paragraph{Dependencies.}
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}\toprule
+Statement&Uses&Status\\\midrule
+Prop.~\ref{prop:param}, \ref{prop:count} (family, density)&Lemma~\ref{lem:lattice}&proved\\
+Lemma~\ref{lem:poisson} (weighted Poisson)&Lemma~\ref{lem:lattice}&proved; adapts \cite{He}\\
+Prop.~\ref{prop:conn} (connectivity)&Prop.~\ref{prop:count}&proved, no Poisson\\
+Thm.~\ref{thm:degree}, \ref{thm:threshold} (degree, threshold)&Prop.~\ref{prop:count}, \ref{prop:conn}, Lemma~\ref{lem:poisson}&proved; marginal law only\\
+Cor.~\ref{cor:sqrt2}, \ref{cor:30} ($\sqrt2$, $30^\circ$)&Thm.~\ref{thm:degree}, Prop.~\ref{prop:conn}&proved, $\sigma=+$\\
+Thm.~\ref{thm:classes}, Cor.~\ref{cor:classes} (classes)&arithmetic of $\Z[\sqrt2]$&proved\\
+Conj.~\ref{conj:rate} (second order)&heuristic&open\\
+Conj.~\ref{conj:rank} (rank law)&joint Poisson law $+$ \cite{Ya}&open\\\bottomrule
+\end{tabular}\end{center}
+
+\paragraph{Provenance and use of AI.} This work grew out of an exploratory ``atlas'' of $abc$ questions
+\cite{At} carried out by the author with several AI systems, used as drafting and checking tools and set
+against one another. The author takes full responsibility for the content. In detail:
+\begin{itemize}
+\item The setting, the questions (``which threshold connects a quarter of the fibre?'', ``who stays in the
+group after the fold?'') and the choice of the fibre $7$ are the author's.
+\item The statements and first proofs of Propositions~\ref{prop:param}--\ref{prop:count},
+Lemma~\ref{lem:poisson}, Theorem~\ref{thm:threshold}, Corollaries~\ref{cor:sqrt2}--\ref{cor:30} and
+Theorem~\ref{thm:classes} come from working notes written with ChatGPT (OpenAI). They were read line by
+line by Claude (Anthropic), who rewrote the formula \eqref{eq:K1}, the Jacobian \eqref{eq:jac}, the moment
+computation and the a priori bound of Lemma~\ref{lem:poisson}, and the proof of the class criterion. The
+proof of Lemma~\ref{lem:poisson} given here expands steps that the notes left in condensed form (the
+weighted partial summation of Step~4).
+\item Proposition~\ref{prop:conn} in the form ``for every $K=o(X)$, without Poisson'', and the observation
+that the threshold uses only the marginal degree law, are due to Claude's reading; so is the comparison
+with Hensley's parameter in Remark~\ref{rem:hensley}.
+\item Numerical results: the atlas computations (C++ and Python, by ChatGPT) up to $X=3\cdot10^7$ were
+replayed; all thresholds up to $3\cdot10^6$, the densities, the constants and Table~\ref{tab:classes}
+were recomputed independently by Claude with the scripts of this bundle. Conjecture~\ref{conj:rank} and
+its numbers come from the atlas note ``La mémoire du voisin''; its constants were recomputed by an
+independent quadrature, but its proof was not certified.
+\item An independent external reading of these proofs has not yet been done. A literature search was
+made with arXiv-based tools only (no MathSciNet or zbMATH).
+\end{itemize}
+
+\begin{thebibliography}{99}
+\bibitem{ABH} C. Aistleitner, B. Borda, M. Hauke, On the distribution of partial quotients of reduced
+fractions with fixed denominator, preprint, arXiv:2210.14095.
+\bibitem{At} J. Tournier, \emph{Atlas des no-go} (working notes and code), \url{\atlasurl}, December 2026.
+\bibitem{BD} S. Bettin, S. Drappeau, Limit laws for rational continued fractions and value distribution of
+quantum modular forms, preprint, arXiv:1903.00457.
+\bibitem{Da} H. Davenport, On a principle of Lipschitz, J. London Math. Soc. 26 (1951), 179--183.
+\bibitem{DS} O. David, U. Shapira, Equidistribution of divergent orbits and continued fraction expansion of
+rationals, preprint, arXiv:1707.00427.
+\bibitem{Ga} J. Galambos, The distribution of the largest coefficient in continued fraction expansions,
+Quart. J. Math. Oxford (2) 23 (1972), 147--151.
+\bibitem{He} D. Hensley, The largest digit in the continued fraction expansion of a rational number,
+Pacific J. Math. 151 (1991), 237--255.
+\bibitem{Pe97} M. D. Penrose, The longest edge of the random minimal spanning tree, Ann. Appl. Probab. 7
+(1997), 340--361.
+\bibitem{PY24} M. D. Penrose, X. Yang, Fluctuations of the connectivity threshold and largest
+nearest-neighbour link, preprint, arXiv:2406.00647.
+\bibitem{So} E. Sofos, Uniformly counting rational points on conics, Acta Arith. 166 (2014), 1--24.
+\bibitem{Ya} L. Yang, Equidistribution of expanding translates of curves in homogeneous spaces with the
+action of $(\mathrm{SO}(n,1))^k$, preprint, arXiv:1706.01051.
+\end{thebibliography}
+\end{document}

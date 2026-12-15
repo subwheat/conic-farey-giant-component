@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Connectivity thresholds for Farey-type graphs on a conic family of rationals"
+version: "0.1"
+date-released: "2026-12-15"
+authors:
+  - family-names: Tournier
+    given-names: Julien
+    affiliation: "Independent Researcher, France"
+    orcid: "https://orcid.org/0009-0004-6298-7303"
+license: MIT
+repository-code: "https://github.com/subwheat/conic-farey-connectivity"
