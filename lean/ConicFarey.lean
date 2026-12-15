@@ -6,3 +6,5 @@ import ConicFarey.Primitive
 import ConicFarey.Sector
 import ConicFarey.Density
 import ConicFarey.MoebiusTwo
+import ConicFarey.ClassCount
+import ConicFarey.ClassDensity

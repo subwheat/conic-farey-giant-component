@@ -16,3 +16,8 @@ import ConicFarey
 #print axioms ConicFarey.tendsto_primitive_sector
 #print axioms ConicFarey.cMoeb_eq
 #print axioms ConicFarey.tendsto_primitive_sector_six
+#print axioms ConicFarey.abs_card_classSector_sub_le
+#print axioms ConicFarey.tendsto_dilate_sum
+#print axioms ConicFarey.card_primClassSector
+#print axioms ConicFarey.tendsto_primClassSector
+#print axioms ConicFarey.tendsto_primClassSector_six
