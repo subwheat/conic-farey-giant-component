@@ -9,4 +9,4 @@ authors:
     affiliation: "Independent Researcher, France"
     orcid: "https://orcid.org/0009-0004-6298-7303"
 license: MIT
-repository-code: "https://github.com/subwheat/conic-farey-connectivity"
+repository-code: "https://github.com/subwheat/conic-farey-giant-component"
