@@ -18,6 +18,7 @@ further folds are stated as conjectures.
 - `scripts/classes.py` — class criterion against enumeration; `K_min ≤ 5S`.
 - `scripts/connectivity_check.py` — numerical check of the connectivity proposition.
 - `scripts/make_numbers.py` — writes `paper/gen/*.tex`.
+- `scripts/figures.py` — writes `paper/fig/*.pdf` and the data behind them (`data/fig_*.csv`).
 - `data/` — outputs; `SHA256SUMS` — fingerprints.
 
 ## Reproduce

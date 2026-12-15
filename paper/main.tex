@@ -3,6 +3,7 @@
 \usepackage[margin=26mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{booktabs}
+\usepackage{graphicx}
 \usepackage[expansion=false]{microtype}
 \usepackage{hyperref}
 \hypersetup{hidelinks}
@@ -34,7 +35,7 @@
 
 \title{Connectivity thresholds for Farey-type graphs\\ on a conic family of rationals}
 \author{Julien Tournier\\ \small Independent Researcher, France\\ \small \texttt{julien@ecomail.fr}\\ \small ORCID: \href{https://orcid.org/0009-0004-6298-7303}{0009-0004-6298-7303}}
-\date{December 2026\\[2pt] \small Draft v0.1 (not for circulation)}
+\date{December 2026\\[2pt] \small Draft v0.2 (not for circulation)}
 
 \begin{document}
 \maketitle
@@ -315,6 +316,15 @@ $N_S(X)=\nu_SX+O(\sqrt X\log X)$, and for every rectangle $\mathcal R=[x_1,x_2]\
  \#\{x\in\cF_S(X):\ (x,c/X)\in\mathcal R\}=\nu_SX\iint_{\mathcal R}f_\sigma(x)\dd x\dd y+O(\sqrt X\log X).
 \]
 \end{proposition}
+
+\begin{figure}[ht]\centering
+\includegraphics[width=\textwidth]{fig/fig_fibre.pdf}
+\caption{(a) The fibre of $7$ at $X=3000$ in the coordinates $(x,y)=(a/c,c/X)$, with the edges of
+$G_K$ at $K=K_{1/4}(3000)=63$. The largest component (blue) gathers a quarter of the departures; the
+fan at $x=\frac13$ is the anchor $1/3$ of Proposition~\ref{prop:conn}. (b) Histogram of $x$ for the
+$99\,249$ departures of trace $7$ with $c\le10^6$, against the limit density $f_+$ of
+Proposition~\ref{prop:count}. Data: \texttt{data/fig\_fibre.csv}.}\label{fig:fibre}
+\end{figure}
 \begin{proof}
 By Proposition~\ref{prop:param}, departures with $(x,y)\in\mathcal R$ correspond, class by class, to
 primitive $(q,p)$ of class $\kappa$ in
@@ -502,6 +512,15 @@ Poisson of parameter $2\nu_S\lambda f_\sigma(x)/y$. In particular
 $V(K)/N_S(X)=\Pr(\deg\ge1)\to F_\sigma(\nu_S\lambda)$.
 \end{theorem}
 
+\begin{figure}[ht]\centering
+\includegraphics[width=\textwidth]{fig/fig_degree.pdf}
+\caption{Degree of a uniform departure of trace $7$ in $G_K$ at $X=10^5$, computed over all pairs, for
+$K=\lfloor\lambda X/\log X\rfloor$ with $\lambda=\lambda_{1/4}$ and $\lambda_{1/2}$, against the mixed
+Poisson limit of Theorem~\ref{thm:degree} (parameter $\beta_7\lambda/(y\cos\phi)$, $y$ and $2\phi/\pi$
+uniform). At this height isolated vertices are still in excess, in line with the slow approach of
+Figure~\ref{fig:rate}. Data: \texttt{data/fig\_degree.csv}.}\label{fig:degree}
+\end{figure}
+
 \begin{proof}
 Restrict to $\mathcal G_{\eta,\delta}$. By \eqref{eq:K1}, an edge $K_1\le\lambda X/L$ from $x$ forces
 $|\theta-s|\le C\lambda/(LQ^2)$, hence $Q\ll q/L$ by separation, so $c'\ll X/L^2\le X$, and $s$ lies within
@@ -536,6 +555,16 @@ For $0<r<1$,
  \frac{N_S(X)K_r(X)\log X}{X^2}\longrightarrow F_\sigma^{-1}(r).
 \]
 \end{theorem}
+
+\begin{figure}[ht]\centering
+\includegraphics[width=\textwidth]{fig/fig_sweep.pdf}
+\caption{Proportion $C(K)/N$ of departures in the largest component of $G_K$, as $K$ grows, in the
+normalisation $z=\nu_SK\log X/X$ of Theorem~\ref{thm:threshold}, for $X=10^4,10^5,10^6$; the
+dash-dotted curve is $V(K)/N$ at $X=10^6$, indistinguishable from $C(K)/N$
+(Proposition~\ref{prop:conn}). The black curve is the limit $F_\sigma$; dotted lines mark $r=\frac14$
+and $F_\sigma^{-1}(\frac14)$. (a) $\sigma=+$, $S=7$; (b) $\sigma=-$, $S=1$. Data:
+\texttt{data/fig\_sweep.csv}.}\label{fig:sweep}
+\end{figure}
 
 \begin{proof}
 $C(K)\le\max(1,V(K))$, and Proposition~\ref{prop:conn} gives $C(K)\ge V(K)-o(N_S)$; combine with
@@ -704,6 +733,13 @@ the smallest determinant between two distinct departures satisfies $K_{\min}(X,Y
 occurs if and only if every prime factor of $S$ is $\equiv\pm1\bmod8$.
 \end{corollary}
 
+\begin{figure}[ht]\centering
+\includegraphics[width=0.72\textwidth]{fig/fig_classes.pdf}
+\caption{Largest minimal determinant between two labels, divided by $S$, for the $42$ admissible
+first traces $S<400$ (criterion of Theorem~\ref{thm:classes} only): $19$ traces attain the bound $5S$
+of Corollary~\ref{cor:classes}, the other $23$ give $3S$. Data: \texttt{data/fig\_classes.csv}.}\label{fig:classes}
+\end{figure}
+
 \begin{proof}
 Dividing $m,n$ by $r$ preserves (2)--(5) ($r$ is odd and prime to $5f$) and decreases $K$, so the minimum
 is attained with $r=1$. Let $R_0$ be the root of $2$ modulo $f$ assembled from the $\rho_p$ ($p\mid f$) by the
@@ -765,7 +801,16 @@ The densities agree with $\nu_S$ to the fourth decimal, and Proposition~\ref{pro
 data: at every height of Table~\ref{tab:thresholds}, $C(K_{1/4})$ and $V(K_{1/4})$ differ by at most
 four. The thresholds themselves approach their limits slowly: at $X=3\cdot10^7$ the normalised
 threshold is still $31\%$ above $\lambda_{1/4}$, and for $S=41$ it is above twice the limit at
-$3\cdot10^6$. No rate, uniform or not in $S$, is proved here.
+$3\cdot10^6$ (Figure~\ref{fig:rate}). No rate, uniform or not in $S$, is proved here.
+
+\begin{figure}[ht]\centering
+\includegraphics[width=0.78\textwidth]{fig/fig_rate.pdf}
+\caption{Ratio of the measured threshold $K_{1/4}(X)\log X/X$ to its limit $\lambda_{1/4}=F_\sigma^{-1}(\frac14)/\nu_S$
+for the six traces of Table~\ref{tab:fibres}, $3\cdot10^4\le X\le3\cdot10^6$. Open circles: the two
+atlas rows of Table~\ref{tab:thresholds} ($S=7$, $X=10^7$ and $3\cdot10^7$). Theorem~\ref{thm:threshold}
+says each curve tends to $1$; no rate is proved (Conjecture~\ref{conj:rate}). Data:
+\texttt{data/fig\_rate.csv}.}\label{fig:rate}
+\end{figure}
 
 \begin{conjecture}[Second order]\label{conj:rate}
 For fixed $S$ and $0<r<1$, $K_r(X)\log X/X=\lambda_r+\kappa_r\,\frac{\log\log X}{\log X}+o\Bigl(\frac{\log\log X}{\log X}\Bigr)$
@@ -829,8 +874,9 @@ all pairs are examined and, for good vertices, $\max c'X/K^2$ is reported togeth
 (Table~\ref{tab:connect}). Direct adjacency to $1/3$ fails only when $K$ approaches $X/4$, as expected
 from the proof. \texttt{constants.py} computes $J_\pm$, $W_*$, $\nu_S$, $F_\pm^{-1}$, $\lambda_r$, $B_r$ and
 $I_r$; \texttt{classes.py} produces Table~\ref{tab:classes} and checks $K_{\min}\le5S$ for all traces
-$S<400$. All tables of this paper are generated by \texttt{make\_numbers.py}; \texttt{make} rebuilds data,
-tables and PDF.
+$S<400$. All tables of this paper are generated by \texttt{make\_numbers.py} and all figures by
+\texttt{figures.py}, which writes the data behind each figure to \texttt{data/fig\_*.csv};
+\texttt{make} rebuilds data, tables, figures and PDF.
 
 \begin{table}[ht]\centering\small
 \caption{Proposition~\ref{prop:conn} on the fibre $7$: edges from vertices with $c\ge\eta X$ and

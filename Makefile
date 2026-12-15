@@ -1,9 +1,9 @@
 PY ?= python3
 S7X = 3000 10000 30000 100000 300000 1000000 3000000
 
-.PHONY: all data tables pdf check clean sums
+.PHONY: all data tables figures pdf check clean sums
 
-all: data tables pdf sums
+all: data tables figures pdf sums
 
 data:
 	cd scripts && $(PY) fibre.py
@@ -18,6 +18,9 @@ check:   # quick: generators agree, all-pairs thresholds agree (X <= 30000)
 
 tables:
 	cd scripts && $(PY) make_numbers.py
+
+figures:
+	cd scripts && $(PY) figures.py
 
 pdf:
 	cd paper && pdflatex -interaction=nonstopmode main.tex > /dev/null && pdflatex -interaction=nonstopmode main.tex > /dev/null
