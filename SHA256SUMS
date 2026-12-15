@@ -1,8 +1,8 @@
 9835b15f97806f17f6518b88988cf54bca5baa1e1ebb022186c89caf82ee081b  ./.gitignore
-ad331e3e4c4d24de69c76422a7bd47ba2b64eeafa2636c7d06bcc729449a4ead  ./CITATION.cff
+28d1fa05ae6e1bf6693f18f8539e4b55c3f00f103a7fadae8ad00a744c26f0d0  ./CITATION.cff
 708db46d5bbe64f2f354130f3aec42abebf642614f36891543382b8ea73d32b4  ./LICENSE
 054f78a2d75dabc4f4ec48763f863a0a1eda8626e1cc06fa174b335776d1a051  ./Makefile
-6d35afaa34677815cda42c9412e0d373711b3fbef2df9e92e73d2067dcf89dca  ./README.md
+e4bb57e61f3225d34a695055d412f4e0ba4008154f9a92bc4018104cd72da5e4  ./README.md
 902a966c66d931531edcf5e37c3fab2862fe539317d9a04434bedfd1f2b6c6d3  ./data/classes_check.csv
 4d3c39453e1ac67debce4aad2c9dc99c6860465dc016c0a0edd1641ac4f19b82  ./data/classes_check.txt
 5deb501fcbca5b2fb4a985fc42f687d3ff7eb6b89115b5dcf46506450fa540e8  ./data/connectivity_check.csv
@@ -34,8 +34,8 @@ e712da6c16ccf368ed43e7eeabeb524bb9a1e7749c544471e59df1fdcec01edf  ./paper/fig/fi
 3533ffaa430154a728af22567e897b11f179853c6e440f695d9ea867457c8e03  ./paper/gen/tab_connect.tex
 c00672ffaca832b8cca55988465acb27aec612c1533baf7b57df582d26133270  ./paper/gen/tab_fibres.tex
 6578609cb36345977706049ee7fdbb33ce6ddcad258dbee7248e9a9a3fa96cf0  ./paper/gen/tab_thresholds.tex
-4d74ca0688a926ead5104dc07d94451c39adbebff2bcc4cdc946adf65912caeb  ./paper/main.pdf
-82254b590776fb7988a27f49330ffa2ecf10e0ffe9c5769945ca0200a0dd4ef8  ./paper/main.tex
+e1ff7afec3cba157945f54e871a4e703126878b7f48dabc87294ac0d1c321215  ./paper/main.pdf
+ee63cc713eb2aef16f8076c3c467264032dc10153bf71f779f4a23ea50635f6a  ./paper/main.tex
 156ec9e31c34ee6ac86f1de488fdf72936fbd5c9af57abe58a8305ea1ccaa985  ./requirements.txt
 a32859661eaaa3cbd807d4fc33b8b49b5578a9172a0b8bdc4ee688c8d3055627  ./scripts/__pycache__/classes.cpython-313.pyc
 af01c9410b628f1cbc2c9a97d2f80972e47ab0b37a796b36334bb79d6c746395  ./scripts/__pycache__/constants.cpython-313.pyc

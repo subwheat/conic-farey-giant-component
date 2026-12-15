@@ -1,4 +1,4 @@
-# Connectivity thresholds for Farey-type graphs on a conic family of rationals
+# Giant-component thresholds for Farey-type graphs on a conic family of rationals
 
 Julien Tournier — preprint draft v0.3, December 2026 (private; one external reading done, two more planned).
 
