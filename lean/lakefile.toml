@@ -1,0 +1,10 @@
+name = "conicFareyLean"
+defaultTargets = ["ConicFarey"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "f1d23bf8abfec4356d6244d4312d37a6d53bc89a"
+
+[[lean_lib]]
+name = "ConicFarey"
