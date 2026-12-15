@@ -34,3 +34,9 @@ import ConicFarey
 #print axioms ConicFarey.gcd_toNew
 #print axioms ConicFarey.class_toNew_iff
 #print axioms ConicFarey.card_primitive_class_toOld
+#print axioms ConicFarey.mem_tilted
+#print axioms ConicFarey.card_tilted_split
+#print axioms ConicFarey.le_card_tilted
+#print axioms ConicFarey.card_tilted_sum
+#print axioms ConicFarey.tilted_sandwich
+#print axioms ConicFarey.tilted_bounds

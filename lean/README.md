@@ -24,15 +24,16 @@ Build: `cd lean && lake build && lake env lean CheckPoisson.lean` (axioms: `prop
 | `ConicFarey/ClassDensity.lean` | `tendsto_dilate_sum` (general Möbius-type limit); `tendsto_primClassSector_six`: for a primitive class mod `M`, `#primitive/n² → (β−α)/2 · (6/π²) / #{primitive classes mod M}` | Lemma 2.4 (lattice count) in a sector, as a limit |
 | `ConicFarey/Uniform.lean` | `abs_card_primClassSector_sub_le`: for `n ≥ 1`, `|#primitive of class (a,b) − (β−α)/2 · (6/π²)/#classes · n²| ≤ (B+2A) n (1 + log n) + B n + A n`, `A = (β−α)/(2M²)`, `B = 1 + 3(β−α)` | Lemma 2.4 for sectors, error `O(n log n)` uniform in `α, β` |
 | `ConicFarey/Basis.lean` | `exists_basis` (`QP₀ − PQ₀ = 1`, `0 ≤ Q₀ < Q`); `toNew (m,n) = m(Q,P) + n(Q₀,P₀)` and its inverse; `cross_toNew`: `Qp' − Pq' = n`; `abs_slope_le_iff`: `|p'/q' − P/Q| ≤ u ⟺ |n| ≤ uQq'`; `gcd_toNew` (primitivity kept); `card_primitive_class_toOld` (counts of a class transported) | Step 4, change of basis |
+| `ConicFarey/Tilted.lean` | `tilted`: primitive points of a class with `α m ≤ n < β m`, `m + γ n ≤ X` (the Step 4 region after the change of basis, `γ = Q₀/Q`); `tilted_sandwich`: with `K` angular pieces, squeezed between sums of sector counts; `tilted_bounds`: explicit two-sided bounds `∑ (c h N±ᵢ² ∓ err(N±ᵢ))`, `c = (6/π²)/(2#classes)` | Step 4, count in the thin region |
 | `ConicFarey/MoebiusTwo.lean` | `cMoeb_eq`: `∑ μ(d)/d² = 6/π²` (from `L(1,2)L(μ,2) = 1` and `ζ(2) = π²/6`); `tendsto_primitive_sector_six`: limit `(β−α)/2 · 6/π²` | the constant `6/π²` |
 
 The probability space is a finite type with the uniform measure; no measure theory is used.
 
 ## Still to formalise (in order)
 
-1. Step 4 count: in the `(m, n)` plane the region `Y ≤ q' < 2Y`, `|n| ≤ uQq'` is a sector
-   between two lines through `0`, cut by two parallel lines; count its primitive points of a
-   class with error `O(T log T)`, `T = Y/Q` (row count as in `ClassCount.lean`, then Möbius).
+1. Step 4, end: turn the bounds of `tilted_bounds` into `area · (6/π²)/#classes · (1 + o(1))`
+   (Riemann sum over the `K` pieces, `K ≍ L`, `T ≥ L⁴`), then the window `Y ≤ q' < 2Y` as a
+   difference of two `tilted` regions, and partial summation in `1/q'²`.
 2. Step 2 (a priori bound `O(L^{-k})`) and Step 3 (non-spread sequences contribute `O(log L/L)`).
 3. Step 4: change of basis `(Q,P),(Q₀,P₀)` and the count in a thin sector, partial summation in `1/q'^2`.
 4. Step 5: nested windows and the sandwich `U^±`, giving `E C(Z,k) → (aW_*)^k/k!`.

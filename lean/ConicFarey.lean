@@ -10,3 +10,4 @@ import ConicFarey.ClassCount
 import ConicFarey.ClassDensity
 import ConicFarey.Uniform
 import ConicFarey.Basis
+import ConicFarey.Tilted
