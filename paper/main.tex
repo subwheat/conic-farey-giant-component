@@ -35,7 +35,7 @@
 
 \title{Connectivity thresholds for Farey-type graphs\\ on a conic family of rationals}
 \author{Julien Tournier\\ \small Independent Researcher, France\\ \small \texttt{julien@ecomail.fr}\\ \small ORCID: \href{https://orcid.org/0009-0004-6298-7303}{0009-0004-6298-7303}}
-\date{December 2026\\[2pt] \small Preprint draft v0.2 (not yet externally reviewed)}
+\date{December 2026\\[2pt] \small Preprint draft v0.3 (not for circulation)}
 
 \begin{document}
 \maketitle
@@ -45,17 +45,20 @@ Fix a squarefree $S$ and consider the fractions $a/c$ with $c=a+b$, $0<a<b$, $\g
 $5\nmid abc$ whose \emph{first trace} is $S$: with $d=b-a$, $c^2-2d^2=\pm Su^2$. These are the rational
 points of height at most $X$ on a family of conics. Join two of them when $|ac'-a'c|\le K$, a
 Farey-type adjacency. We prove that the family has $N_S(X)\sim\nu_SX$ members with an explicit joint
-limit law in position and height. Connectivity is elementary: for every $K=o(X)$, all but $o(N_S)$
-non-isolated vertices lie in one component, within distance two of any fixed member. For
+limit law in position and height. An elementary argument shows that for every $K=o(X)$ all but
+$o(N_S)$ non-isolated vertices lie in one component, within distance two of any fixed member (the graph
+itself is not connected). For
 $K=\lambda X/\log X$ the degree of a uniform vertex converges to an explicit mixed Poisson law, and the
 proportion of vertices in the largest component converges to $F_\sigma(\nu_S\lambda)$. Hence the
 smallest threshold $K_r$ connecting a proportion $r$ satisfies $N_SK_r\log X/X^2\to F_\sigma^{-1}(r)$.
-The Poisson law is a congruence-weighted form of Hensley's law for large partial quotients of
-rationals. For positive traces we deduce that the threshold for the cost $|d^2c'^2-d'^2c^2|/(cc')$ is
+The Poisson law concerns large partial quotients of rationals with a congruence weight; for
+$w\equiv1$ its case $k=0$ is Hensley's theorem on the largest partial quotient, and Hensley indicated
+the Poisson form without proof. For positive traces we deduce that the threshold for the cost $|d^2c'^2-d'^2c^2|/(cc')$ is
 asymptotically $\sqrt2$ times the first one, and that membership changes across the angle $30^\circ$.
 We also give an exact criterion for the determinants that can occur between two residue classes of
 departures, with $2^{1+\omega(S)}$ classes and minimal determinant at most $5S$. Exact computations up
-to $X=3\cdot10^7$ agree with the limits but converge slowly; we state the second-order behaviour and a
+to $X=3\cdot10^6$ (reproduced by the bundle; $10^7$ and $3\cdot10^7$ from the atlas code) are consistent
+with the limits but converge slowly; we state the second-order behaviour and a
 rank law under further logistic folds as conjectures.
 \end{abstract}
 \noindent\textbf{Keywords.} Farey graph; random geometric graph; connectivity threshold; continued
@@ -113,11 +116,14 @@ uniform in $\cF_S(X)$ and $y=c/X$, then $(x,y)$ converges in law to $f_\sigma(x)
 $I_\sigma\times(0,1)$.
 \end{theorem}
 
-\begin{theorem}[Connectivity; Proposition~\ref{prop:conn}]\label{thm:conn}
-For every function $K=K(X)$ with $K=o(X)$, $\bigl(V(K)-C(K)\bigr)/N_S(X)\to0$. More precisely, for every
-$\varepsilon>0$ there is a set of at least $(1-\varepsilon)N_S(X)$ departures whose non-isolated members
-are all at graph distance at most two from any prescribed departure, once $X$ is large.
+\begin{theorem}[One component; Proposition~\ref{prop:conn}]\label{thm:conn}
+For every function $K=K(X)$ with $K=o(X)$, $\bigl(V(K)-C(K)\bigr)/N_S(X)\to0$. More precisely, fix a
+departure $x_0$ (independent of $X$) and $\varepsilon>0$. There are $X_0=X_0(\varepsilon,x_0,K(\cdot))$
+and, for $X\ge X_0$, a set of at least $(1-\varepsilon)N_S(X)$ departures whose non-isolated members are
+all at graph distance at most two from $x_0$.
 \end{theorem}
+The graph $G_K$ itself is not connected, and the statement is empty when $K=o(X/\log X)$, since then
+$V(K)=o(N_S)$ (Theorem~\ref{thm:main}); it has content from $K\asymp X/\log X$ on.
 
 Theorem~\ref{thm:conn} uses only the parametrisation and Theorem~\ref{thm:count}. The threshold
 needs the following Poisson law. Let
@@ -149,8 +155,9 @@ The key input (Lemma~\ref{lem:poisson}) is a Poisson law for the number of ``con
 $|\theta-P/Q|\le a\,w(Q,P)/(LQ^2)$ of a random rational $\theta$ of height $\asymp\sqrt X$, with a weight
 $w$ depending on $(Q,P)$ modulo a fixed integer. By Legendre's theorem a contact is a convergent of
 $\theta$ followed by a large partial quotient; for $w\equiv1$ the parameter $6a/\pi^2$ is exactly
-Hensley's parameter $12/(\alpha\pi^2)$ with $\alpha=2/a$ \cite{He}. The lemma is a congruence-weighted
-adaptation of that law; we give a complete proof.
+Hensley's parameter $12/(\alpha\pi^2)$ with $\alpha=2/a$ \cite{He}. Hensley proves the case $k=0$
+(the largest partial quotient) and indicates the Poisson form without proof. Our proof, by factorial
+moments over dyadic blocks, is independent of his inclusion--exclusion argument; we give it in full.
 
 \begin{corollary}[Positive traces; \S\ref{sec:positive}]\label{cor:intro}
 Let $\sigma=+$ and let $D(x,x')=|d^2c'^2-d'^2c^2|/(cc')=2K_1(\tau+\tau')$ be the cost after one
@@ -165,13 +172,15 @@ those that leave have $8d^2>c^2$. For $S=7$ and $r=\tfrac14$, $I_r/r=\Ioverr\ldo
 Label a departure of trace $S$ by $e=cu\bmod4$ and $\rho_p=c/d\bmod p$ for $p\mid S$. For two labels and
 $K\ge1$, there are two departures with these labels and $K_1=K$ if and only if an explicit finite
 list of congruence conditions on the factorisations $K=g|mn|$ holds. There are exactly
-$2^{1+\omega(S)}$ labels, and the minimal determinant between two labels is at most $5S$, with
-equality for infinitely many $S$.
+$2^{1+\omega(S)}$ labels, and the minimal determinant between two labels is at most $5S$. It equals
+$5S$ for two equal labels when $S\equiv\pm1\bmod5$, hence for infinitely many $S$.
 \end{theorem}
 
 \subsection{What is not proved}
 The convergence in Theorem~\ref{thm:main} is slow: at $X=3\cdot10^7$, $K_{1/4}\log X/X=0.1344$
-for the limit $0.1030$ (Table~\ref{tab:thresholds}). A correction of relative order $\log\log X/\log X$
+for the limit $0.1030$ (Table~\ref{tab:thresholds}; this row comes from the atlas code), and at
+$K=\lfloor\lambda_{1/4}X/\log X\rfloor$ the proportion of non-isolated vertices is still $0.189$,
+$0.198$, $0.202$ at $X=10^5,10^6,3\cdot10^6$ against the limit $0.25$ (Figure~\ref{fig:degree}). A correction of relative order $\log\log X/\log X$
 is plausible but not proved (Conjecture~\ref{conj:rate}). The behaviour of the nearest neighbour under
 further folds of the logistic map is described by a conjectural rank law (Conjecture~\ref{conj:rank}),
 which would follow from a joint Poisson law for several folds together with an equidistribution theorem
@@ -180,9 +189,11 @@ determinants between departures of equal second trace) is left to a separate not
 
 \subsection{Related work}
 The connectivity threshold of random geometric graphs is governed by the disappearance of the last
-isolated vertex \cite{Pe97,PY24}; Theorem~\ref{thm:main} has the same structure, with the
-uniform Poisson process replaced by an arithmetic family and the Euclidean distance replaced by the
-Farey determinant, whose natural scale is $X/\log X$ rather than a power of $X$. The distribution of
+isolated vertex \cite{Pe97,PY24}. The analogy with Theorem~\ref{thm:main} is only partial: here
+$r<1$, the uniform Poisson process is replaced by an arithmetic family, the Euclidean distance by the
+Farey determinant, whose natural scale is $X/\log X$ rather than a power of $X$, and the coincidence of
+the giant component with the non-isolated vertices comes from the hub structure of
+Proposition~\ref{prop:conn}, not from a connectivity regime. The distribution of
 the largest partial quotient of a random rational goes back to Hensley \cite{He} (for real numbers,
 Galambos \cite{Ga}); see also \cite{ABH} for fixed denominators. The continued fractions of rationals
 have been studied by dynamical methods \cite{BD,DS}; these works concern stable laws and
@@ -194,7 +205,7 @@ did not include MathSciNet or zbMATH, so a published antecedent may have been mi
 
 \subsection{Organisation}
 \S\ref{sec:family} parametrises the family and counts it. \S\ref{sec:poisson} proves the Poisson
-lemma. \S\ref{sec:threshold} proves connectivity and the threshold law. \S\ref{sec:positive} treats
+lemma. \S\ref{sec:threshold} proves the one-component statement and the threshold law. \S\ref{sec:positive} treats
 positive traces and the fibre $S=7$. \S\ref{sec:classes} proves the class criterion.
 \S\ref{sec:conj} reports exact computations and states the conjectures. \S\ref{sec:comp} describes the
 algorithms. Appendix~\ref{app:prov} records the provenance of the results, the dependency of each
@@ -462,15 +473,18 @@ convergent followed by a partial quotient $a_{n+1}\ge L/(a\,w(q_n,p_n))$. For $w
 says that the number of partial quotients of $\theta$ exceeding $L/a=\alpha\log q$ (with
 $\alpha=2/a$, $\log q\sim L/2$) is asymptotically Poisson with parameter $6a/\pi^2=12/(\alpha\pi^2)$,
 which is Hensley's parameter \cite[Theorem~1]{He} for the largest partial quotient of a random rational.
-Lemma~\ref{lem:poisson} adds a weight read on the convergent modulo $M$ and a target restricted to a
-residue class.
+(Hensley normalises by $\log x$, $x$ a bound for the denominators, and we by $\log q$; the two agree to
+first order.) Hensley's Theorem~1 is the case $k=0$, $\Pr(Z=0)$; for the number of large partial
+quotients he states the Poisson form as supported by evidence, not as a theorem. Our proof of
+Lemma~\ref{lem:poisson} does not follow his and contains his case $k=0$ for $w\equiv1$. It adds a weight
+read on the convergent modulo $M$ and a target restricted to a residue class.
 \end{remark}
 
 %======================================================================
-\section{Connectivity and the threshold}\label{sec:threshold}
+\section{One component and the threshold}\label{sec:threshold}
 
 For two departures with parameters $\theta=p/q$, $s=P/Q$ and gcd factors $h,h'$, a direct expansion of
-\eqref{eq:CD} gives $DC'-D'C=\pm2\Delta(qQ-2pP)(pQ-qP)$, hence
+\eqref{eq:CD} gives $DC'-D'C=2\Delta(qQ-2pP)(pQ-qP)$, hence
 \begin{equation}\label{eq:K1}
  K_1=\frac{|\Delta|}{hh'}\,|pQ-qP|\,|qQ-2pP|
  =\frac{c\sqrt{|\Delta|}\,B(x)}{h'}\,Q^2\,|\theta-s|\,\frac{1-2\theta s}{1-2\theta^2},
@@ -485,7 +499,7 @@ $\varepsilon(\eta,\delta)\to0$ as $\eta,\delta\to0$. On $\mathcal G_{\eta,\delta
 lies in a compact subinterval $\Theta_\delta$ of $\Theta$, so $1-\sqrt2|\theta|\ge\kappa_\delta>0$ and
 $B(x)\ge B_\delta>0$.
 
-\begin{proposition}[Connectivity]\label{prop:conn}
+\begin{proposition}[One component]\label{prop:conn}
 Fix $\eta,\delta>0$. There is $A=A(S,\eta,\delta)$ such that for every $K\ge1$ and every edge of $G_K$
 from $x\in\mathcal G_{\eta,\delta}$ to $x'$, the height of $x'$ satisfies $c'\le AK^2/X$. Consequently,
 for any fixed departure $x_0=a_0/c_0$ and $K\le X/(Ac_0)$, every non-isolated vertex of
@@ -603,7 +617,7 @@ $|\tau-\tau'|=2K_1/(cc')=O(1/(Lc'))=O(1/L)$, so $D=(4\tau+O(1/L))K_1$ uniformly.
 $x$ is its $K_1$-degree at threshold $\mu_X/(4\tau)\cdot(1+O(1/L))$, whose limit law is Poisson of
 parameter $\beta_S\mu/(4\tau y\cos\phi)=\beta_S\mu/(\sqrt2\,y\sin2\phi)$ (sandwich $\tau$ on small boxes as
 before). As $\phi$ is uniform on $(0,\pi/2)$, $2\phi$ is uniform on $(0,\pi)$ and $\sin2\phi$ has the law
-of $\cos\phi$; therefore $V_D/N_S\to H_S(\mu/\sqrt2)$. For connectivity, an edge $D\le\mu_X$ from
+of $\cos\phi$; therefore $V_D/N_S\to H_S(\mu/\sqrt2)$. For the component, an edge $D\le\mu_X$ from
 $\mathcal G_{\eta,\delta}$ has $c'\le AK_1^2/X=O(X/L^2)$ by Proposition~\ref{prop:conn}, and
 $D(x_0,x')\le2\sqrt2\,K_1(x_0,x')<2\sqrt2c_0c'=o(X/L)$, so $x'$ is adjacent to a fixed $x_0$; thus
 $C_D\ge V_D-o(N_S)$. The threshold statement follows by inversion as in Theorem~\ref{thm:threshold}.
@@ -729,15 +743,16 @@ adding multiples of $6$ gives infinitely many pairs.
 
 \begin{corollary}\label{cor:classes}
 Every label occurs; there are exactly $2^{1+\omega(S)}$ labels; and for any two labels (equal or not)
-the smallest determinant between two distinct departures satisfies $K_{\min}(X,Y)\le5S$. A trace $S$
-occurs if and only if every prime factor of $S$ is $\equiv\pm1\bmod8$.
+the smallest determinant between two distinct departures satisfies $K_{\min}(X,Y)\le5S$. For equal
+labels, $K_{\min}(X,X)=5S$ if $S\equiv\pm1\bmod5$ and $3S$ otherwise; in particular $\max_{X,Y}K_{\min}=5S$
+for infinitely many $S$. A trace $S$ occurs if and only if every prime factor of $S$ is $\equiv\pm1\bmod8$.
 \end{corollary}
 
 \begin{figure}[ht]\centering
 \includegraphics[width=0.72\textwidth]{fig/fig_classes.pdf}
 \caption{Largest minimal determinant between two labels, divided by $S$, for the $42$ admissible
 first traces $S<400$ (criterion of Theorem~\ref{thm:classes} only): $19$ traces attain the bound $5S$
-of Corollary~\ref{cor:classes}, the other $23$ give $3S$. Data: \texttt{data/fig\_classes.csv}.}\label{fig:classes}
+of Corollary~\ref{cor:classes}, namely exactly the traces $S\equiv\pm1\bmod5$; the other $23$ give $3S$. Data: \texttt{data/fig\_classes.csv}.}\label{fig:classes}
 \end{figure}
 
 \begin{proof}
@@ -751,6 +766,14 @@ $R_0n\equiv1\bmod f$ (with $5\mid n$ if needed). In all cases $K=g|mn|\le5gf=5S$
 Theorem~\ref{thm:classes} produces departures with every pair of labels, hence every label. Conversely a
 departure of trace $S$ forces each $p\mid S$ to have $2$ as a square, i.e.\ $p\equiv\pm1\bmod8$; and
 when this holds, $Z_0$ above is a departure after multiplication by a suitable $P^j$.
+
+For equal labels, $g=S$, $f=1$, conditions (3) and the first half of (4) are void, and we must minimise
+$|mn|$ over odd $m>0$, $n\ne0$ with $m^2>2n^2$, $\gcd(m,n)$ having only prime factors $\equiv\pm1\bmod8$,
+and $5\mid mn$ when $S\equiv\pm1\bmod5$. If $m=1$ then $m^2>2n^2$ fails; so $m\ge3$ and $|mn|\ge3$, with
+$(m,n)=(3,\pm1)$ admissible unless $5\mid mn$ is required. In that case $|mn|\in\{3,4\}$ is excluded
+($m$ odd, $m\ge3$, $5\nmid mn$), and $(m,n)=(5,\pm1)$ gives $|mn|=5$. Hence $K_{\min}(X,X)=5S$ or $3S$ as
+stated. Finally, by Dirichlet's theorem there are infinitely many primes $S\equiv1\bmod40$; each is
+$\equiv1\bmod8$, hence a trace, and $\equiv1\bmod5$.
 \end{proof}
 
 For $S=7$, with labels ordered $(1,3),(1,4),(3,3),(3,4)$ (bit $e$, then $c/d\bmod7$), the matrix of
@@ -798,8 +821,10 @@ $S$&$\sigma$&$\Delta$&$W_*$&$\nu_S$&$N/X$&$N$&$K_{1/4}$&$NK\log X/X^2$&limit\\\m
 \input{gen/tab_fibres.tex}\end{tabular}\end{table}
 
 The densities agree with $\nu_S$ to the fourth decimal, and Proposition~\ref{prop:conn} is visible in the
-data: at every height of Table~\ref{tab:thresholds}, $C(K_{1/4})$ and $V(K_{1/4})$ differ by at most
-four. The thresholds themselves approach their limits slowly: at $X=3\cdot10^7$ the normalised
+data: for $S=7$, at every height of Table~\ref{tab:thresholds}, $C(K_{1/4})$ and $V(K_{1/4})$ differ
+by at most four. For the other traces the difference is larger at $X=3\cdot10^6$ ($4$, $24$, $32$,
+$104$, $178$ for $S=17,1,23,31,41$), still below $0.5\%$ of $N_S$.
+The thresholds themselves approach their limits slowly: at $X=3\cdot10^7$ (atlas row) the normalised
 threshold is still $31\%$ above $\lambda_{1/4}$, and for $S=41$ it is above twice the limit at
 $3\cdot10^6$ (Figure~\ref{fig:rate}). No rate, uniform or not in $S$, is proved here.
 
@@ -828,7 +853,9 @@ claim it for $K_r$.
 by $D_j(x,x')=cc'\,|x_{j-1}-x'_{j-1}|$, so that $D_1=K_1$ and $D_2=D$. For $\sigma=+$ put
 $\vartheta=\arccos(\cos^2\phi)$; then $x_{2+m}=\sin^2(2^m\vartheta)$, so the $m$-th further fold has $2^m$
 inverse branches. For a departure, let $\mathrm{nn}_3(x)$ be its nearest neighbour for $D_3$ and let
-$R_m(x)$ be the rank of $\mathrm{nn}_3(x)$ among the neighbours of $x$ ordered by $D_{3+m}$.
+$R_m(x)$ be the rank of $\mathrm{nn}_3(x)$ among all other departures $x'\in\cF_7(X)$, ordered by
+$D_{3+m}(x,x')$. Note that $\Pr(R_m=1)$ for $m=1,2,3$ are three separate probabilities, not the parts of
+one law.
 
 \begin{conjecture}[Rank law, $S=7$]\label{conj:rank}
 For each fixed $m\ge1$, $R_m$ (for a uniform departure of $\cF_7(X)$) converges in law as $X\to\infty$ to an
@@ -895,7 +922,7 @@ $X$&$K$&$\eta$&$\tau_{\max}$&edges&$\max c'X/K^2$&all adjacent to $1/3$&$V$&$V-|
 Statement&Uses&Status\\\midrule
 Prop.~\ref{prop:param}, \ref{prop:count} (family, density)&Lemma~\ref{lem:lattice}&proved\\
 Lemma~\ref{lem:poisson} (weighted Poisson)&Lemma~\ref{lem:lattice}&proved; adapts \cite{He}\\
-Prop.~\ref{prop:conn} (connectivity)&Prop.~\ref{prop:count}&proved, no Poisson\\
+Prop.~\ref{prop:conn} (one component)&Prop.~\ref{prop:count}&proved, no Poisson\\
 Thm.~\ref{thm:degree}, \ref{thm:threshold} (degree, threshold)&Prop.~\ref{prop:count}, \ref{prop:conn}, Lemma~\ref{lem:poisson}&proved; marginal law only\\
 Cor.~\ref{cor:sqrt2}, \ref{cor:30} ($\sqrt2$, $30^\circ$)&Thm.~\ref{thm:degree}, Prop.~\ref{prop:conn}&proved, $\sigma=+$\\
 Thm.~\ref{thm:classes}, Cor.~\ref{cor:classes} (classes)&arithmetic of $\Z[\sqrt2]$&proved\\
@@ -919,12 +946,16 @@ weighted partial summation of Step~4).
 \item Proposition~\ref{prop:conn} in the form ``for every $K=o(X)$, without Poisson'', and the observation
 that the threshold uses only the marginal degree law, are due to Claude's reading; so is the comparison
 with Hensley's parameter in Remark~\ref{rem:hensley}.
-\item Numerical results: the atlas computations (C++ and Python, by ChatGPT) up to $X=3\cdot10^7$ were
-replayed; all thresholds up to $3\cdot10^6$, the densities, the constants and Table~\ref{tab:classes}
+\item Numerical results: the atlas computations (C++ and Python, by ChatGPT) go up to $X=3\cdot10^7$.
+The rows $10^7$ and $3\cdot10^7$ of Table~\ref{tab:thresholds} are taken from them and are not re-run
+by this bundle (the row $10^7$ was reproduced by an external reader; the row $3\cdot10^7$ has not been
+reproduced). All thresholds up to $3\cdot10^6$, the densities, the constants and Table~\ref{tab:classes}
 were recomputed independently by Claude with the scripts of this bundle. Conjecture~\ref{conj:rank} and
 its numbers come from the atlas note ``La mémoire du voisin''; its constants were recomputed by an
 independent quadrature, but its proof was not certified.
-\item An independent external reading of these proofs has not yet been done. A literature search was
+\item One external adversarial reading (with its own code) of version~0.1 has been made; it found no
+error in the main chain and led to the corrections of this version. Two further independent checks are
+planned before any public release. A literature search was
 made with arXiv-based tools only (no MathSciNet or zbMATH).
 \end{itemize}
 
@@ -944,8 +975,8 @@ Pacific J. Math. 151 (1991), 237--255.
 \bibitem{Pe97} M. D. Penrose, The longest edge of the random minimal spanning tree, Ann. Appl. Probab. 7
 (1997), 340--361.
 \bibitem{PY24} M. D. Penrose, X. Yang, Fluctuations of the connectivity threshold and largest
-nearest-neighbour link, preprint, arXiv:2406.00647.
-\bibitem{So} E. Sofos, Uniformly counting rational points on conics, Acta Arith. 166 (2014), 1--24.
+nearest-neighbour link, Ann. Appl. Probab., doi:10.1214/25-AAP2210; arXiv:2406.00647.
+\bibitem{So} E. Sofos, Uniformly counting rational points on conics, Acta Arith. 166 (2014), 1--13.
 \bibitem{Ya} L. Yang, Equidistribution of expanding translates of curves in homogeneous spaces with the
 action of $(\mathrm{SO}(n,1))^k$, preprint, arXiv:1706.01051.
 \end{thebibliography}
