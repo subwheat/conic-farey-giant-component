@@ -8,3 +8,4 @@ import ConicFarey.Density
 import ConicFarey.MoebiusTwo
 import ConicFarey.ClassCount
 import ConicFarey.ClassDensity
+import ConicFarey.Uniform

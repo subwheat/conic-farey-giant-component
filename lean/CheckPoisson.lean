@@ -21,3 +21,7 @@ import ConicFarey
 #print axioms ConicFarey.card_primClassSector
 #print axioms ConicFarey.tendsto_primClassSector
 #print axioms ConicFarey.tendsto_primClassSector_six
+#print axioms ConicFarey.abs_dilate_sum_sub_le
+#print axioms ConicFarey.abs_tsum_weight_sub_le
+#print axioms ConicFarey.classConst_eq
+#print axioms ConicFarey.abs_card_primClassSector_sub_le

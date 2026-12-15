@@ -22,14 +22,15 @@ Build: `cd lean && lake build && lake env lean CheckPoisson.lean` (axioms: `prop
 | `ConicFarey/Density.lean` | `tendsto_primitive_sector`: `#primitive/n² → (β−α)/2 · ∑ μ(d)/d²` | density of primitive pairs |
 | `ConicFarey/ClassCount.lean` | `abs_card_classSector_sub_le`: points of a class `(a, b)` mod `M` in a sector number `(β−α)n²/(2M²) + O(n)`, uniformly in the class | 2a for a class mod `M` |
 | `ConicFarey/ClassDensity.lean` | `tendsto_dilate_sum` (general Möbius-type limit); `tendsto_primClassSector_six`: for a primitive class mod `M`, `#primitive/n² → (β−α)/2 · (6/π²) / #{primitive classes mod M}` | Lemma 2.4 (lattice count) in a sector, as a limit |
+| `ConicFarey/Uniform.lean` | `abs_card_primClassSector_sub_le`: for `n ≥ 1`, `|#primitive of class (a,b) − (β−α)/2 · (6/π²)/#classes · n²| ≤ (B+2A) n (1 + log n) + B n + A n`, `A = (β−α)/(2M²)`, `B = 1 + 3(β−α)` | Lemma 2.4 for sectors, error `O(n log n)` uniform in `α, β` |
 | `ConicFarey/MoebiusTwo.lean` | `cMoeb_eq`: `∑ μ(d)/d² = 6/π²` (from `L(1,2)L(μ,2) = 1` and `ζ(2) = π²/6`); `tendsto_primitive_sector_six`: limit `(β−α)/2 · 6/π²` | the constant `6/π²` |
 
 The probability space is a finite type with the uniform measure; no measure theory is used.
 
 ## Still to formalise (in order)
 
-1. Uniform version: the class count with an explicit `O(T log T)` error and for the
-   thin regions of Step 4 (the limit above is for a fixed sector).
+1. Step 4 regions: thin sector `p/q ∈ U` with `Y ≤ q < 2Y` after the change of basis
+   `(Q,P),(Q₀,P₀)` (difference of two counts of `Uniform.lean`, image under `SL₂(ℤ)`).
 2. Step 2 (a priori bound `O(L^{-k})`) and Step 3 (non-spread sequences contribute `O(log L/L)`).
 3. Step 4: change of basis `(Q,P),(Q₀,P₀)` and the count in a thin sector, partial summation in `1/q'^2`.
 4. Step 5: nested windows and the sandwich `U^±`, giving `E C(Z,k) → (aW_*)^k/k!`.
