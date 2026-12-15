@@ -18,13 +18,16 @@ Build: `cd lean && lake build && lake env lean CheckPoisson.lean` (axioms: `prop
 | | `block_injOn`, `choose_Z_eq_card_blocks`: `C(Z,k)` = number of `k`-sets of dyadic blocks containing a contact | Step 1, end |
 | `ConicFarey/Lattice.lean` | `abs_rowCount_sub_lt`, `abs_strip_count_sub_le`, `trapezium_count`: lattice points in a sheared strip, error ≤ number of rows | Step 2a (counting in the trapezium of Step 4) |
 | `ConicFarey/Primitive.lean` | `card_primitive_eq`: primitive pairs = `∑_{d ≤ D} μ(d) #{d ∣ Q, d ∣ P}` | Step 2b (Möbius) |
+| `ConicFarey/Sector.lean` | `sector α β n` = `{(q,p) : 1 ≤ q ≤ n, αq ≤ p < βq}`; `abs_card_sector_sub_le`: `|#sector − (β−α)n(n+1)/2| ≤ n`; `card_primitive_sector`: primitive points = `∑_{d ≤ n} μ(d) #sector(⌊n/d⌋)` | 2a + 2b in a sector |
+| `ConicFarey/Density.lean` | `tendsto_primitive_sector`: `#primitive/n² → (β−α)/2 · ∑ μ(d)/d²` | density of primitive pairs |
+| `ConicFarey/MoebiusTwo.lean` | `cMoeb_eq`: `∑ μ(d)/d² = 6/π²` (from `L(1,2)L(μ,2) = 1` and `ζ(2) = π²/6`); `tendsto_primitive_sector_six`: limit `(β−α)/2 · 6/π²` | the constant `6/π²` |
 
 The probability space is a finite type with the uniform measure; no measure theory is used.
 
 ## Still to formalise (in order)
 
-1. Combine 2a and 2b: primitive vectors of a class mod `M` in a dilated trapezium,
-   main term `(6/π²)·area/#classes`, error `O(T log T)`.
+1. Restrict the 6/π² density to a class mod `M` (here: the full sector is done,
+   main term `(β−α)/2 · 6/π² · n²`), then to the dilated trapezium of Step 4.
 2. Step 2 (a priori bound `O(L^{-k})`) and Step 3 (non-spread sequences contribute `O(log L/L)`).
 3. Step 4: change of basis `(Q,P),(Q₀,P₀)` and the count in a thin sector, partial summation in `1/q'^2`.
 4. Step 5: nested windows and the sandwich `U^±`, giving `E C(Z,k) → (aW_*)^k/k!`.

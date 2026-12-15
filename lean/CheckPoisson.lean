@@ -11,3 +11,8 @@ import ConicFarey
 #print axioms ConicFarey.abs_strip_count_sub_le
 #print axioms ConicFarey.trapezium_count
 #print axioms ConicFarey.card_primitive_eq
+#print axioms ConicFarey.abs_card_sector_sub_le
+#print axioms ConicFarey.card_primitive_sector
+#print axioms ConicFarey.tendsto_primitive_sector
+#print axioms ConicFarey.cMoeb_eq
+#print axioms ConicFarey.tendsto_primitive_sector_six
