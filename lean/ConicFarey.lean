@@ -21,3 +21,4 @@ import ConicFarey.RelError
 import ConicFarey.RelAsymp
 import ConicFarey.Neighbour
 import ConicFarey.Chain
+import ConicFarey.Apriori

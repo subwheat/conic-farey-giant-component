@@ -74,3 +74,6 @@ import ConicFarey
 #print axioms ConicFarey.hist_injective
 #print axioms ConicFarey.card_chains_le
 #print axioms ConicFarey.card_link_le
+#print axioms ConicFarey.prod_ratio_sq
+#print axioms ConicFarey.card_chains_apriori
+#print axioms ConicFarey.apriori_ratio_le
