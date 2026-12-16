@@ -77,3 +77,5 @@ import ConicFarey
 #print axioms ConicFarey.prod_ratio_sq
 #print axioms ConicFarey.card_chains_apriori
 #print axioms ConicFarey.apriori_ratio_le
+#print axioms ConicFarey.card_chains_one_short
+#print axioms ConicFarey.nonspread_total_le
