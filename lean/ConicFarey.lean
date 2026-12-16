@@ -13,3 +13,4 @@ import ConicFarey.Basis
 import ConicFarey.Tilted
 import ConicFarey.TiltedArea
 import ConicFarey.Window
+import ConicFarey.ClassSum

@@ -27,14 +27,15 @@ Build: `cd lean && lake build && lake env lean CheckPoisson.lean` (axioms: `prop
 | `ConicFarey/Tilted.lean` | `tilted`: primitive points of a class with `α m ≤ n < β m`, `m + γ n ≤ X` (the Step 4 region after the change of basis, `γ = Q₀/Q`); `tilted_sandwich`: with `K` angular pieces, squeezed between sums of sector counts; `tilted_bounds`: explicit two-sided bounds `∑ (c h N±ᵢ² ∓ err(N±ᵢ))`, `c = (6/π²)/(2#classes)` | Step 4, count in the thin region |
 | `ConicFarey/TiltedArea.lean` | `abs_card_tilted_sub_le`: `|#tilted − c X² V| ≤ c X² γ(β−α)²/(K m₀³) + 2c(β−α)X/m₀ + K·err(X/m₀)`, `V = (β−α)/((1+γα)(1+γβ))`, `m₀ = 1+γα` (area by telescoping, no integral) | Step 4: relative error `o(1)` once `T ≥ L⁴` |
 | `ConicFarey/Window.lean` | `abs_sum_wt_window_sub_le`: over the window `X₁ < m + γn ≤ X₂`, `|∑ 1/(m+γn)² − 2cV log(X₂/X₁)| ≤ cVJ(ρ−ρ⁻¹)² + ∑ⱼ (e(Xⱼ)+e(Xⱼ₊₁))/Xⱼ²`, geometric slices `Xⱼ = X₁ρʲ` (no integral: `1 − ρ⁻² ≤ 2 log ρ ≤ ρ² − 1`) | Step 4, partial summation in `1/q'²`, (4.3) for one class |
+| `ConicFarey/ClassSum.lean` | `abs_classSum_sub_le`: `|∑_κ w(κ) · (window sum of class κ) − W* V log(X₂/X₁)| ≤ (∑ w) · E`, `W* = (6/π²)(∑ w)/#classes` | (4.3) in the `(m, n)` plane |
 | `ConicFarey/MoebiusTwo.lean` | `cMoeb_eq`: `∑ μ(d)/d² = 6/π²` (from `L(1,2)L(μ,2) = 1` and `ζ(2) = π²/6`); `tendsto_primitive_sector_six`: limit `(β−α)/2 · 6/π²` | the constant `6/π²` |
 
 The probability space is a finite type with the uniform measure; no measure theory is used.
 
 ## Still to formalise (in order)
 
-1. Step 4, end: plug in the parameters (`β − α ≍ 1/L`, `X₂ = 2X₁`, `T ≥ L⁴`, `J ≍ L`) and
-   sum over classes with the weights `w`, giving (4.3) with relative error `o(1)`.
+1. Step 4, end: bridge back to `(q', p')` (classes permuted by `toNew`, `m ≥ 1` in the window)
+   and plug in the parameters (`β − α ≍ 1/L`, `X₂ = 2X₁`, `T ≥ L⁴`, `J ≍ L`): relative error `o(1)`.
 2. Step 2 (a priori bound `O(L^{-k})`) and Step 3 (non-spread sequences contribute `O(log L/L)`).
 3. Step 4: change of basis `(Q,P),(Q₀,P₀)` and the count in a thin sector, partial summation in `1/q'^2`.
 4. Step 5: nested windows and the sandwich `U^±`, giving `E C(Z,k) → (aW_*)^k/k!`.
