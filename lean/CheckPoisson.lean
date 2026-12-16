@@ -40,3 +40,6 @@ import ConicFarey
 #print axioms ConicFarey.card_tilted_sum
 #print axioms ConicFarey.tilted_sandwich
 #print axioms ConicFarey.tilted_bounds
+#print axioms ConicFarey.sum_telescope
+#print axioms ConicFarey.errU_mono
+#print axioms ConicFarey.abs_card_tilted_sub_le
