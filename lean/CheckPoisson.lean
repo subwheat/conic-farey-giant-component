@@ -84,3 +84,6 @@ import ConicFarey
 #print axioms ConicFarey.spread_main_term
 #print axioms ConicFarey.moment_limit
 #print axioms ConicFarey.assembly_limit
+#print axioms ConicFarey.powersetCard_eq_filter
+#print axioms ConicFarey.avg_card_powersetCard
+#print axioms ConicFarey.moment_tendsto_of_blocks
