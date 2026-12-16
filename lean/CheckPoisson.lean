@@ -83,3 +83,4 @@ import ConicFarey
 #print axioms ConicFarey.nested_backward
 #print axioms ConicFarey.spread_main_term
 #print axioms ConicFarey.moment_limit
+#print axioms ConicFarey.assembly_limit

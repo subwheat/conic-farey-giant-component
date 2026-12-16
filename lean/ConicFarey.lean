@@ -24,3 +24,4 @@ import ConicFarey.Chain
 import ConicFarey.Apriori
 import ConicFarey.Spread
 import ConicFarey.Nested
+import ConicFarey.Assembly
