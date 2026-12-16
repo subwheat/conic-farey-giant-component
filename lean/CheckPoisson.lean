@@ -64,3 +64,9 @@ import ConicFarey
 #print axioms ConicFarey.classConst_pos_le_one
 #print axioms ConicFarey.errW_rel_simple
 #print axioms ConicFarey.errW_sqrt_le
+#print axioms ConicFarey.mem_sol
+#print axioms ConicFarey.card_sol_le
+#print axioms ConicFarey.mem_nbr
+#print axioms ConicFarey.card_nbr_le
+#print axioms ConicFarey.abs_cross_le
+#print axioms ConicFarey.card_close_le
