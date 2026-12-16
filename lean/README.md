@@ -30,14 +30,15 @@ Build: `cd lean && lake build && lake env lean CheckPoisson.lean` (axioms: `prop
 | `ConicFarey/ClassSum.lean` | `abs_classSum_sub_le`: `|∑_κ w(κ) · (window sum of class κ) − W* V log(X₂/X₁)| ≤ (∑ w) · E`, `W* = (6/π²)(∑ w)/#classes` | (4.3) in the `(m, n)` plane |
 | `ConicFarey/Bridge.lean` | `sum_classPerm`: the change of basis permutes the primitive classes mod `M` (`∑ w` unchanged); `windowSum_eq`: `1/(m+γn)² = Q²/q'²`; `mem_img`: image points are primitive, of class `toNew κ`, with `QX₁ < q' ≤ QX₂`; `abs_weighted_q_sum_sub_le`: (4.3) in the `(q', p')` coordinates | Step 4, back to the original lattice |
 | `ConicFarey/Angle.lean` | `mem_img_iff`: with angle `[A(a₁), A(a₂))`, `A(a) = aQ²/(1 − aQQ₀)`, the counted set is exactly {primitive `(q',p')` of class `toNew κ`, `QX₁ < q' ≤ QX₂`, `p'/q' − P/Q ∈ [a₁, a₂)`} | Step 4: the region of the paper, `p'/q' ∈ U` |
+| `ConicFarey/ErrorBound.lean` | `errW_le`: `errW ≤ cV · 4(X₂/X₁ − 1)²/J + 2J · errT(X₂)/X₁²` (Bernoulli for `ρ`, monotonicity of `errT`) | Step 4: the error of (4.3) in simple terms |
 | `ConicFarey/MoebiusTwo.lean` | `cMoeb_eq`: `∑ μ(d)/d² = 6/π²` (from `L(1,2)L(μ,2) = 1` and `ζ(2) = π²/6`); `tendsto_primitive_sector_six`: limit `(β−α)/2 · 6/π²` | the constant `6/π²` |
 
 The probability space is a finite type with the uniform measure; no measure theory is used.
 
 ## Still to formalise (in order)
 
-1. Step 4, end: plug in the parameters (`|U| ≍ 1/(LQ²)`, `X₂ = 2X₁`, `T ≥ L⁴`, `J ≍ L`) and show
-   the error of `abs_weighted_q_sum_sub_le` is a relative `o(1)`, uniformly.
+1. Step 4, end: with `X₂ = 2X₁`, `β − α ≍ 1/L`, `X₁ ≍ T ≥ L⁴`, `J ≍ L`, show
+   `J · errT(2X₁)/(cV X₁²) → 0` uniformly (explicit in `L`, `T`).
 2. Step 2 (a priori bound `O(L^{-k})`) and Step 3 (non-spread sequences contribute `O(log L/L)`).
 3. Step 4: change of basis `(Q,P),(Q₀,P₀)` and the count in a thin sector, partial summation in `1/q'^2`.
 4. Step 5: nested windows and the sandwich `U^±`, giving `E C(Z,k) → (aW_*)^k/k!`.

@@ -56,3 +56,6 @@ import ConicFarey
 #print axioms ConicFarey.le_slope_iff
 #print axioms ConicFarey.slope_lt_iff
 #print axioms ConicFarey.mem_img_iff
+#print axioms ConicFarey.errT_mono
+#print axioms ConicFarey.errT_nonneg
+#print axioms ConicFarey.errW_le

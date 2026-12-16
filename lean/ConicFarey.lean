@@ -16,3 +16,4 @@ import ConicFarey.Window
 import ConicFarey.ClassSum
 import ConicFarey.Bridge
 import ConicFarey.Angle
+import ConicFarey.ErrorBound
