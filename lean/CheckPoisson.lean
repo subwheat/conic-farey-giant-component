@@ -48,3 +48,8 @@ import ConicFarey
 #print axioms ConicFarey.two_log_bounds
 #print axioms ConicFarey.abs_sum_wt_window_sub_le
 #print axioms ConicFarey.abs_classSum_sub_le
+#print axioms ConicFarey.sum_classPerm
+#print axioms ConicFarey.wt_eq
+#print axioms ConicFarey.windowSum_eq
+#print axioms ConicFarey.mem_img
+#print axioms ConicFarey.abs_weighted_q_sum_sub_le
