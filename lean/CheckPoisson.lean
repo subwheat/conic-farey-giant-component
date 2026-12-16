@@ -59,3 +59,5 @@ import ConicFarey
 #print axioms ConicFarey.errT_mono
 #print axioms ConicFarey.errT_nonneg
 #print axioms ConicFarey.errW_le
+#print axioms ConicFarey.errU_le
+#print axioms ConicFarey.errW_rel_le
