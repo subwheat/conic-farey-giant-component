@@ -32,14 +32,12 @@ Build: `cd lean && lake build && lake env lean CheckPoisson.lean` (axioms: `prop
 | `ConicFarey/Angle.lean` | `mem_img_iff`: with angle `[A(a₁), A(a₂))`, `A(a) = aQ²/(1 − aQQ₀)`, the counted set is exactly {primitive `(q',p')` of class `toNew κ`, `QX₁ < q' ≤ QX₂`, `p'/q' − P/Q ∈ [a₁, a₂)`} | Step 4: the region of the paper, `p'/q' ∈ U` |
 | `ConicFarey/ErrorBound.lean` | `errW_le`: `errW ≤ cV · 4(X₂/X₁ − 1)²/J + 2J · errT(X₂)/X₁²` (Bernoulli for `ρ`, monotonicity of `errT`) | Step 4: the error of (4.3) in simple terms |
 | `ConicFarey/RelError.lean` | `errW_rel_le`: with `X₂ = 2X`, `errW ≤ cV (4/J + 2J R)`, `R = 4γD(1+γβ)/(K m²) + 4(1+γβ)/X + 2K(1+γβ)(1+4D/K)(2+log(2X/m))/(cDX)` | Step 4: explicit relative error of (4.3) (main term `2 log 2 · cV`) |
+| `ConicFarey/RelAsymp.lean` | `errW_sqrt_le`: `K = 1`, `L = s²`, `D = 1/L`, `s ≤ J ≤ 2s`, `X ≥ L⁴` give `errW ≤ cV · C/√L`, `C = 4 + 16Γ(1+ΓB) + 224(1+ΓB)/c` | Step 4: relative error of (4.3) is `O(L^{-1/2})`, uniformly in the window |
 | `ConicFarey/MoebiusTwo.lean` | `cMoeb_eq`: `∑ μ(d)/d² = 6/π²` (from `L(1,2)L(μ,2) = 1` and `ζ(2) = π²/6`); `tendsto_primitive_sector_six`: limit `(β−α)/2 · 6/π²` | the constant `6/π²` |
 
 The probability space is a finite type with the uniform measure; no measure theory is used.
 
 ## Still to formalise (in order)
 
-1. Step 4, end: the asymptotic corollary of `errW_rel_le` (`K = 1`, `J ≍ √L`, `D ≍ 1/L`,
-   `X ≥ L⁴` give relative error `O(L^{-1/2})`), stated as a limit uniform in the window.
-2. Step 2 (a priori bound `O(L^{-k})`) and Step 3 (non-spread sequences contribute `O(log L/L)`).
-3. Step 4: change of basis `(Q,P),(Q₀,P₀)` and the count in a thin sector, partial summation in `1/q'^2`.
-4. Step 5: nested windows and the sandwich `U^±`, giving `E C(Z,k) → (aW_*)^k/k!`.
+1. Step 2 (a priori bound `O(L^{-k})`) and Step 3 (non-spread sequences contribute `O(log L/L)`).
+2. Step 5: nested windows and the sandwich `U^±`, giving `E C(Z,k) → (aW_*)^k/k!`.

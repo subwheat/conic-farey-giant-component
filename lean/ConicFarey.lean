@@ -18,3 +18,4 @@ import ConicFarey.Bridge
 import ConicFarey.Angle
 import ConicFarey.ErrorBound
 import ConicFarey.RelError
+import ConicFarey.RelAsymp

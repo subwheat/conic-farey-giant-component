@@ -61,3 +61,6 @@ import ConicFarey
 #print axioms ConicFarey.errW_le
 #print axioms ConicFarey.errU_le
 #print axioms ConicFarey.errW_rel_le
+#print axioms ConicFarey.classConst_pos_le_one
+#print axioms ConicFarey.errW_rel_simple
+#print axioms ConicFarey.errW_sqrt_le
