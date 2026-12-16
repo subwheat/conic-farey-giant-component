@@ -37,6 +37,7 @@ Build: `cd lean && lake build && lake env lean CheckPoisson.lean` (axioms: `prop
 | `ConicFarey/Chain.lean` | `card_chains_le`: chains `x₀ ∈ S₀`, `x_{i+1} ∈ succ_i(x_i)` number ≤ `#S₀ ∏ B_i`; `card_link_le`: with `H ≤ Q < 2H`, `H' ≥ LH`, `δ = 2c/(LH²)`, a link has ≤ `4(8c+1)(H'/H)²/L` choices | Step 2: the product behind `E(H_1,…,H_k) ≪ L^{-k}` |
 | `ConicFarey/Apriori.lean` | `card_chains_apriori`: first set `≤ C₁H₀²`, links `≤ A(H_{i+1}/H_i)²/L` give chains `≤ C₁A^kH_k²/L^k` (telescoping); `apriori_ratio_le`: divided by `≥ c₀H_k²` targets, `≤ (C₁/c₀)(A/L)^k` | Step 2: (eq:apriori), `E ≪ L^{-k}` |
 | `ConicFarey/Spread.lean` | `card_chains_one_short`: one link with ≤ `g` choices, the others ≤ `N`, gives ≤ `#S₀ · g · N^{n−1}`; `nonspread_total_le`: `(k+1)gN^{k−1}` sequences times `C/L^k` is ≤ `(k+1)Cg/L` when `N ≤ L` | Step 3: non-spread sequences contribute `O(log L/L)` |
+| `ConicFarey/Nested.lean` | `nested_forward` / `nested_backward`: with `r_{i+1} ≤ ηr_i`, `θ ∈ ∩U_i` ⇒ `s_{i+1} ∈ U_i^+`, and `s_{i+1} ∈ U_i^-`, `θ ∈ U_k` ⇒ `θ ∈ ∩U_i`; `spread_main_term`: `(1/k!)(L/2log2)^k(2aW log2/L)^k = (aW)^k/k!`; `moment_limit` | Step 5: sandwich `U^±` and the limit of `E C(Z,k)` |
 | `ConicFarey/MoebiusTwo.lean` | `cMoeb_eq`: `∑ μ(d)/d² = 6/π²` (from `L(1,2)L(μ,2) = 1` and `ζ(2) = π²/6`); `tendsto_primitive_sector_six`: limit `(β−α)/2 · 6/π²` | the constant `6/π²` |
 
 The probability space is a finite type with the uniform measure; no measure theory is used.
@@ -44,4 +45,4 @@ The probability space is a finite type with the uniform measure; no measure theo
 ## Still to formalise (in order)
 
 1. Step 2, glue: the contacts of `θ` written as chains (first block `O(H_1²)`, targets `≍ R²`).
-2. Step 5: nested windows and the sandwich `U^±`, giving `E C(Z,k) → (aW_*)^k/k!`.
+2. Final glue: one statement chaining Steps 1–5 for the random `θ` of the lemma (the bricks above are all proved).

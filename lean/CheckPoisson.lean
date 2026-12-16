@@ -79,3 +79,7 @@ import ConicFarey
 #print axioms ConicFarey.apriori_ratio_le
 #print axioms ConicFarey.card_chains_one_short
 #print axioms ConicFarey.nonspread_total_le
+#print axioms ConicFarey.nested_forward
+#print axioms ConicFarey.nested_backward
+#print axioms ConicFarey.spread_main_term
+#print axioms ConicFarey.moment_limit
