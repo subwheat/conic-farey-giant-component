@@ -34,11 +34,12 @@ Build: `cd lean && lake build && lake env lean CheckPoisson.lean` (axioms: `prop
 | `ConicFarey/RelError.lean` | `errW_rel_le`: with `X₂ = 2X`, `errW ≤ cV (4/J + 2J R)`, `R = 4γD(1+γβ)/(K m²) + 4(1+γβ)/X + 2K(1+γβ)(1+4D/K)(2+log(2X/m))/(cDX)` | Step 4: explicit relative error of (4.3) (main term `2 log 2 · cV`) |
 | `ConicFarey/RelAsymp.lean` | `errW_sqrt_le`: `K = 1`, `L = s²`, `D = 1/L`, `s ≤ J ≤ 2s`, `X ≥ L⁴` give `errW ≤ cV · C/√L`, `C = 4 + 16Γ(1+ΓB) + 224(1+ΓB)/c` | Step 4: relative error of (4.3) is `O(L^{-1/2})`, uniformly in the window |
 | `ConicFarey/Neighbour.lean` | `card_sol_le`: solutions of `p'Q − Pq' = e`, `a ≤ q' < b`, number ≤ `(b−a)/Q + 1` (coset of `ℤ(Q,P)`); `card_close_le`: neighbours `0 < |p'/q' − P/Q| ≤ δ`, `H' ≤ q' < 2H'`, number ≤ `2E(H'/Q + 1)` when `δQ·2H' ≤ E` | Step 2: one link of the a priori bound |
+| `ConicFarey/Chain.lean` | `card_chains_le`: chains `x₀ ∈ S₀`, `x_{i+1} ∈ succ_i(x_i)` number ≤ `#S₀ ∏ B_i`; `card_link_le`: with `H ≤ Q < 2H`, `H' ≥ LH`, `δ = 2c/(LH²)`, a link has ≤ `4(8c+1)(H'/H)²/L` choices | Step 2: the product behind `E(H_1,…,H_k) ≪ L^{-k}` |
 | `ConicFarey/MoebiusTwo.lean` | `cMoeb_eq`: `∑ μ(d)/d² = 6/π²` (from `L(1,2)L(μ,2) = 1` and `ζ(2) = π²/6`); `tendsto_primitive_sector_six`: limit `(β−α)/2 · 6/π²` | the constant `6/π²` |
 
 The probability space is a finite type with the uniform measure; no measure theory is used.
 
 ## Still to formalise (in order)
 
-1. Step 2, the chain: multiply the links into `E(H_1,…,H_k) ≪ L^{-k}`; Step 3 (non-spread sequences contribute `O(log L/L)`).
+1. Step 2, assembly: contacts of `θ` as chains, first block `O(H_1²)`, targets, giving `E(H_1,…,H_k) ≪ L^{-k}`; Step 3 (non-spread sequences contribute `O(log L/L)`).
 2. Step 5: nested windows and the sandwich `U^±`, giving `E C(Z,k) → (aW_*)^k/k!`.

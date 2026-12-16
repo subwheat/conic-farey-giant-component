@@ -70,3 +70,7 @@ import ConicFarey
 #print axioms ConicFarey.card_nbr_le
 #print axioms ConicFarey.abs_cross_le
 #print axioms ConicFarey.card_close_le
+#print axioms ConicFarey.mem_chains
+#print axioms ConicFarey.hist_injective
+#print axioms ConicFarey.card_chains_le
+#print axioms ConicFarey.card_link_le
