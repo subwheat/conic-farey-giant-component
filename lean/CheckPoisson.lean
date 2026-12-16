@@ -43,3 +43,7 @@ import ConicFarey
 #print axioms ConicFarey.sum_telescope
 #print axioms ConicFarey.errU_mono
 #print axioms ConicFarey.abs_card_tilted_sub_le
+#print axioms ConicFarey.tilted_mono
+#print axioms ConicFarey.slice_bounds
+#print axioms ConicFarey.two_log_bounds
+#print axioms ConicFarey.abs_sum_wt_window_sub_le
