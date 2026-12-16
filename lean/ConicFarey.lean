@@ -15,3 +15,4 @@ import ConicFarey.TiltedArea
 import ConicFarey.Window
 import ConicFarey.ClassSum
 import ConicFarey.Bridge
+import ConicFarey.Angle

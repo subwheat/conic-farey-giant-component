@@ -53,3 +53,6 @@ import ConicFarey
 #print axioms ConicFarey.windowSum_eq
 #print axioms ConicFarey.mem_img
 #print axioms ConicFarey.abs_weighted_q_sum_sub_le
+#print axioms ConicFarey.le_slope_iff
+#print axioms ConicFarey.slope_lt_iff
+#print axioms ConicFarey.mem_img_iff

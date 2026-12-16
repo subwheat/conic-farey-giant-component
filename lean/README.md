@@ -29,14 +29,15 @@ Build: `cd lean && lake build && lake env lean CheckPoisson.lean` (axioms: `prop
 | `ConicFarey/Window.lean` | `abs_sum_wt_window_sub_le`: over the window `X₁ < m + γn ≤ X₂`, `|∑ 1/(m+γn)² − 2cV log(X₂/X₁)| ≤ cVJ(ρ−ρ⁻¹)² + ∑ⱼ (e(Xⱼ)+e(Xⱼ₊₁))/Xⱼ²`, geometric slices `Xⱼ = X₁ρʲ` (no integral: `1 − ρ⁻² ≤ 2 log ρ ≤ ρ² − 1`) | Step 4, partial summation in `1/q'²`, (4.3) for one class |
 | `ConicFarey/ClassSum.lean` | `abs_classSum_sub_le`: `|∑_κ w(κ) · (window sum of class κ) − W* V log(X₂/X₁)| ≤ (∑ w) · E`, `W* = (6/π²)(∑ w)/#classes` | (4.3) in the `(m, n)` plane |
 | `ConicFarey/Bridge.lean` | `sum_classPerm`: the change of basis permutes the primitive classes mod `M` (`∑ w` unchanged); `windowSum_eq`: `1/(m+γn)² = Q²/q'²`; `mem_img`: image points are primitive, of class `toNew κ`, with `QX₁ < q' ≤ QX₂`; `abs_weighted_q_sum_sub_le`: (4.3) in the `(q', p')` coordinates | Step 4, back to the original lattice |
+| `ConicFarey/Angle.lean` | `mem_img_iff`: with angle `[A(a₁), A(a₂))`, `A(a) = aQ²/(1 − aQQ₀)`, the counted set is exactly {primitive `(q',p')` of class `toNew κ`, `QX₁ < q' ≤ QX₂`, `p'/q' − P/Q ∈ [a₁, a₂)`} | Step 4: the region of the paper, `p'/q' ∈ U` |
 | `ConicFarey/MoebiusTwo.lean` | `cMoeb_eq`: `∑ μ(d)/d² = 6/π²` (from `L(1,2)L(μ,2) = 1` and `ζ(2) = π²/6`); `tendsto_primitive_sector_six`: limit `(β−α)/2 · 6/π²` | the constant `6/π²` |
 
 The probability space is a finite type with the uniform measure; no measure theory is used.
 
 ## Still to formalise (in order)
 
-1. Step 4, end: plug in the parameters (`β − α ≍ 1/L`, `X₂ = 2X₁`, `T ≥ L⁴`, `J ≍ L`) and show
-   the error is a relative `o(1)`; describe the angle `α m ≤ n < β m` as `p'/q' ∈ U`.
+1. Step 4, end: plug in the parameters (`|U| ≍ 1/(LQ²)`, `X₂ = 2X₁`, `T ≥ L⁴`, `J ≍ L`) and show
+   the error of `abs_weighted_q_sum_sub_le` is a relative `o(1)`, uniformly.
 2. Step 2 (a priori bound `O(L^{-k})`) and Step 3 (non-spread sequences contribute `O(log L/L)`).
 3. Step 4: change of basis `(Q,P),(Q₀,P₀)` and the count in a thin sector, partial summation in `1/q'^2`.
 4. Step 5: nested windows and the sandwich `U^±`, giving `E C(Z,k) → (aW_*)^k/k!`.
