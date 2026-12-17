@@ -91,3 +91,7 @@ import ConicFarey
 #print axioms ConicFarey.card_filter_mem2_le
 #print axioms ConicFarey.card_nonspread_le
 #print axioms ConicFarey.spread_count_tendsto
+#print axioms ConicFarey.avg_nonneg
+#print axioms ConicFarey.binomial_moment_tendsto
+#print axioms ConicFarey.poisson_parameter
+#print axioms ConicFarey.poisson_law
