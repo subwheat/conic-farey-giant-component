@@ -37,3 +37,4 @@ import ConicFarey.AprioriTheta
 import ConicFarey.InsideOut
 import ConicFarey.PathCount
 import ConicFarey.Sandwich
+import ConicFarey.Windows

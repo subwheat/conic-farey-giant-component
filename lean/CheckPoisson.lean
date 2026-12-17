@@ -127,3 +127,8 @@ import ConicFarey
 #print axioms ConicFarey.phi_le_one
 #print axioms ConicFarey.Gcount_step
 #print axioms ConicFarey.sandwich_count
+#print axioms ConicFarey.mem_succWin
+#print axioms ConicFarey.window_forward
+#print axioms ConicFarey.window_nest
+#print axioms ConicFarey.phi_ne_zero_chain
+#print axioms ConicFarey.phi_le_indicator
