@@ -87,3 +87,7 @@ import ConicFarey
 #print axioms ConicFarey.powersetCard_eq_filter
 #print axioms ConicFarey.avg_card_powersetCard
 #print axioms ConicFarey.moment_tendsto_of_blocks
+#print axioms ConicFarey.card_filter_mem_le
+#print axioms ConicFarey.card_filter_mem2_le
+#print axioms ConicFarey.card_nonspread_le
+#print axioms ConicFarey.spread_count_tendsto

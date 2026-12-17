@@ -40,6 +40,7 @@ Build: `cd lean && lake build && lake env lean CheckPoisson.lean` (axioms: `prop
 | `ConicFarey/Nested.lean` | `nested_forward` / `nested_backward`: with `r_{i+1} ≤ ηr_i`, `θ ∈ ∩U_i` ⇒ `s_{i+1} ∈ U_i^+`, and `s_{i+1} ∈ U_i^-`, `θ ∈ U_k` ⇒ `θ ∈ ∩U_i`; `spread_main_term`: `(1/k!)(L/2log2)^k(2aW log2/L)^k = (aW)^k/k!`; `moment_limit` | Step 5: sandwich `U^±` and the limit of `E C(Z,k)` |
 | `ConicFarey/Assembly.lean` | `assembly_limit`: spread sequences each `(1+O(ε))m` uniformly, `#Sp·m → main`, non-spread part `→ 0` ⇒ the sum over all sequences `→ main` | Glue, part 1: Steps 3 and 5 combined |
 | `ConicFarey/Exchange.lean` | `avg_card_powersetCard`: `avg #(k-subsets of the occupied blocks) = Σ_B P(B occupied)`; `moment_tendsto_of_blocks`: with Steps 3 and 5 on the `k`-sets of blocks, `avg C(Z,k) → main`, in the form used by the Bonferroni brick | Glue, part 2a: exchange of sums |
+| `ConicFarey/SpreadCount.lean` | `card_nonspread_le`: at most `3gN^{k−1}` `k`-sets of blocks are not spread; `spread_count_tendsto`: `N/L → λ`, `g/L → 0` give `#spread · (c/L)^k → (λc)^k/k!` | Glue, part 2b (i): `hcount` of `moment_tendsto_of_blocks` |
 | `ConicFarey/MoebiusTwo.lean` | `cMoeb_eq`: `∑ μ(d)/d² = 6/π²` (from `L(1,2)L(μ,2) = 1` and `ζ(2) = π²/6`); `tendsto_primitive_sector_six`: limit `(β−α)/2 · 6/π²` | the constant `6/π²` |
 
 The probability space is a finite type with the uniform measure; no measure theory is used.
@@ -47,4 +48,4 @@ The probability space is a finite type with the uniform measure; no measure theo
 ## Still to formalise (in order)
 
 1. Step 2, glue: the contacts of `θ` written as chains (first block `O(H_1²)`, targets `≍ R²`).
-2. Final glue, part 2b: for the random `θ = p/q` of the lemma, check the hypotheses of `moment_tendsto_of_blocks` from Steps 1, 2 and 4 (the bricks are all proved).
+2. Final glue, part 2b (ii): for the random `θ = p/q` of the lemma, check `hunif` (Step 4 along a spread chain) and `hns` (Step 2 summed over non-spread sets) of `moment_tendsto_of_blocks`.

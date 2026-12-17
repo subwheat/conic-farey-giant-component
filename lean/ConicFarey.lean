@@ -26,3 +26,4 @@ import ConicFarey.Spread
 import ConicFarey.Nested
 import ConicFarey.Assembly
 import ConicFarey.Exchange
+import ConicFarey.SpreadCount
