@@ -148,3 +148,5 @@ import ConicFarey
 #print axioms ConicFarey.rel_of_abs_bounds
 #print axioms ConicFarey.errW_angle_le
 #print axioms ConicFarey.closedBlock_rel
+#print axioms ConicFarey.abs_card_img_sub_le
+#print axioms ConicFarey.abs_card_img_paper_sub_le
