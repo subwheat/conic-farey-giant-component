@@ -180,3 +180,7 @@ import ConicFarey
 #print axioms ConicFarey.base_counts
 #print axioms ConicFarey.root_norm
 #print axioms ConicFarey.tendsto_total_err
+#print axioms ConicFarey.inside_out_upper_on
+#print axioms ConicFarey.inside_out_lower_on
+#print axioms ConicFarey.sandwich_count_on
+#print axioms ConicFarey.theta_sandwich_on

@@ -70,6 +70,7 @@ Build: `cd lean && lake build && lake env lean CheckPoisson.lean` (axioms: `prop
 | `ConicFarey/WindowSandwich.lean` | Brick 4b-i: `theta_sandwich`, the Step 5 sandwich for the windows of the true θ (chain ⇒ `hup`, nesting + one contact per block ⇒ `hlow`, level sums and base counts with one error ε); `base_of_ratio`, `tendsto_ratio_err`, `tendsto_max_err` merge the errors |
 | `ConicFarey/LevelSum.lean` | Brick 4b-ii-a: `level_sums`, the true successor windows `(1 ± η) r` are closed windows of Step 4, so with `rad = a w(class)/q'²` and weight `2ν rad` the level sums satisfy `hsumP`, `hsumM` with `ρ = 2am`, `ε = (1+η)²(1+κ) − 1` (`succWin_eq_closed`) |
 | `ConicFarey/BaseRoot.lean` | Brick 4b-ii-b: `base_counts` (targets in a window vs. all targets, same Step 4 constant ⇒ base of the sandwich with ε ≥ 2e/(1−e)), `root_norm` (root window = J ⇒ ρ^k wgt r/#S = ρ^k), `tendsto_total_err` |
+| `ConicFarey/SandwichOn.lean` | Brick 4c-i: the sandwich with hypotheses only on the windows actually reached (`D 0 = {r}`, `D i = cand i`): `inside_out_upper_on/lower_on`, `sandwich_count_on`, `theta_sandwich_on` |
 | `ConicFarey/MoebiusTwo.lean` | `cMoeb_eq`: `∑ μ(d)/d² = 6/π²` (from `L(1,2)L(μ,2) = 1` and `ζ(2) = π²/6`); `tendsto_primitive_sector_six`: limit `(β−α)/2 · 6/π²` | the constant `6/π²` |
 
 The probability space is a finite type with the uniform measure; no measure theory is used.
