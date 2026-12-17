@@ -95,3 +95,6 @@ import ConicFarey
 #print axioms ConicFarey.binomial_moment_tendsto
 #print axioms ConicFarey.poisson_parameter
 #print axioms ConicFarey.poisson_law
+#print axioms ConicFarey.card_le_chains
+#print axioms ConicFarey.contact_step_le
+#print axioms ConicFarey.avg_occupied_le

@@ -42,6 +42,7 @@ Build: `cd lean && lake build && lake env lean CheckPoisson.lean` (axioms: `prop
 | `ConicFarey/Exchange.lean` | `avg_card_powersetCard`: `avg #(k-subsets of the occupied blocks) = Σ_B P(B occupied)`; `moment_tendsto_of_blocks`: with Steps 3 and 5 on the `k`-sets of blocks, `avg C(Z,k) → main`, in the form used by the Bonferroni brick | Glue, part 2a: exchange of sums |
 | `ConicFarey/SpreadCount.lean` | `card_nonspread_le`: at most `3gN^{k−1}` `k`-sets of blocks are not spread; `spread_count_tendsto`: `N/L → λ`, `g/L → 0` give `#spread · (c/L)^k → (λc)^k/k!` | Glue, part 2b (i): `hcount` of `moment_tendsto_of_blocks` |
 | `ConicFarey/Reduction.lean` | `binomial_moment_tendsto`: Step 2 (`P(B) ≤ C/L^k` for every `k`-set of blocks) and Step 5 (`P(B) = (1+O(ε))(c/L)^k` for spread ones) give `E C(Z,k) → (λc)^k/k!`; `poisson_law`: then `P(Z = j) → e^{−λc}(λc)^j/j!`; `poisson_parameter`: `λc = aW` | Glue, part 2b (ii): the lemma reduced to two estimates on `θ` |
+| `ConicFarey/ChainOf.lean` | `card_le_chains`: targets that end a chain are at most `#chains`; `contact_step_le`: two contacts are within `r + r'`; `avg_occupied_le`: `P(B occupied) ≤ (C₁/c₀)(A/L)^k` when every such `θ` ends a chain and `#Ω ≥ c₀H_k²` | Glue, part 2b (iii-a): Step 2 for the random `θ` |
 | `ConicFarey/MoebiusTwo.lean` | `cMoeb_eq`: `∑ μ(d)/d² = 6/π²` (from `L(1,2)L(μ,2) = 1` and `ζ(2) = π²/6`); `tendsto_primitive_sector_six`: limit `(β−α)/2 · 6/π²` | the constant `6/π²` |
 
 The probability space is a finite type with the uniform measure; no measure theory is used.
@@ -49,4 +50,4 @@ The probability space is a finite type with the uniform measure; no measure theo
 ## Still to formalise (in order)
 
 1. Step 2, glue: the contacts of `θ` written as chains (first block `O(H_1²)`, targets `≍ R²`).
-2. Final glue, part 2b (iii): for the random `θ = p/q` of the lemma, prove the two hypotheses `hapriori` (from `apriori_ratio_le`) and `hunif` (from Steps 4–5) of `poisson_law`.
+2. Final glue, part 2b (iii-b): the concrete sample space (primitive `(q,p)` of class `κ₀`, `bR ≤ q < b'R`, `p/q ∈ J`): lower bound `#Ω ≥ c₀R²` and the first-block count `O(H_1²)`, which give `hapriori`; then `hunif` from Steps 4–5.
