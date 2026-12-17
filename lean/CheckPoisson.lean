@@ -125,3 +125,5 @@ import ConicFarey
 #print axioms ConicFarey.sum_phi_succ
 #print axioms ConicFarey.one_le_phi
 #print axioms ConicFarey.phi_le_one
+#print axioms ConicFarey.Gcount_step
+#print axioms ConicFarey.sandwich_count
