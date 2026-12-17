@@ -163,3 +163,6 @@ import ConicFarey
 #print axioms ConicFarey.rad_ratio_le
 #print axioms ConicFarey.hsum_of_rel
 #print axioms ConicFarey.tendsto_level_err
+#print axioms ConicFarey.mem_candBlock
+#print axioms ConicFarey.candBlock_filter_eq
+#print axioms ConicFarey.sum_candBlock_filter_eq
