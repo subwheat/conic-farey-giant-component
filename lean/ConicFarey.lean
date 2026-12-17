@@ -51,3 +51,4 @@ import ConicFarey.Hunif
 import ConicFarey.ThetaWindows
 import ConicFarey.RadiusDecay
 import ConicFarey.CandBlock
+import ConicFarey.Normalize

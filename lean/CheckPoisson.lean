@@ -166,3 +166,5 @@ import ConicFarey
 #print axioms ConicFarey.mem_candBlock
 #print axioms ConicFarey.candBlock_filter_eq
 #print axioms ConicFarey.sum_candBlock_filter_eq
+#print axioms ConicFarey.norm_exact
+#print axioms ConicFarey.ratio_bounds
