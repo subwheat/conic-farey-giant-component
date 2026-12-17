@@ -32,3 +32,4 @@ import ConicFarey.ChainOf
 import ConicFarey.FirstBlock
 import ConicFarey.Links
 import ConicFarey.LastLink
+import ConicFarey.ContactLinks

@@ -108,3 +108,11 @@ import ConicFarey
 #print axioms ConicFarey.card_linkSet_le
 #print axioms ConicFarey.mem_targetSet
 #print axioms ConicFarey.card_targetSet_le
+#print axioms ConicFarey.toZ_injective
+#print axioms ConicFarey.isCoprime_of_coprime
+#print axioms ConicFarey.cross_ne_zero
+#print axioms ConicFarey.block_bounds
+#print axioms ConicFarey.contact_mem_linkSet
+#print axioms ConicFarey.contact_mem_targetSet
+#print axioms ConicFarey.contact_ratio
+#print axioms ConicFarey.contact_ratio_last
