@@ -141,3 +141,5 @@ import ConicFarey
 #print axioms ConicFarey.mem_blockSet_paper
 #print axioms ConicFarey.abs_paper_blockSum_sub_le
 #print axioms ConicFarey.errW_sqrt_le_wide
+#print axioms ConicFarey.mem_closedBlock
+#print axioms ConicFarey.closedBlock_sum_bounds
