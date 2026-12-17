@@ -116,3 +116,4 @@ import ConicFarey
 #print axioms ConicFarey.contact_mem_targetSet
 #print axioms ConicFarey.contact_ratio
 #print axioms ConicFarey.contact_ratio_last
+#print axioms ConicFarey.apriori_theta

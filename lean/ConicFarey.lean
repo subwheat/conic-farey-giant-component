@@ -33,3 +33,4 @@ import ConicFarey.FirstBlock
 import ConicFarey.Links
 import ConicFarey.LastLink
 import ConicFarey.ContactLinks
+import ConicFarey.AprioriTheta
