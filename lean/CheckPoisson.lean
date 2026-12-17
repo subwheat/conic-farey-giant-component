@@ -175,3 +175,5 @@ import ConicFarey
 #print axioms ConicFarey.base_of_ratio
 #print axioms ConicFarey.tendsto_ratio_err
 #print axioms ConicFarey.tendsto_max_err
+#print axioms ConicFarey.succWin_eq_closed
+#print axioms ConicFarey.level_sums
