@@ -140,3 +140,4 @@ import ConicFarey
 #print axioms ConicFarey.angleOf_mono
 #print axioms ConicFarey.mem_blockSet_paper
 #print axioms ConicFarey.abs_paper_blockSum_sub_le
+#print axioms ConicFarey.errW_sqrt_le_wide
