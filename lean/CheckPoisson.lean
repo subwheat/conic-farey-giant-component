@@ -184,3 +184,5 @@ import ConicFarey
 #print axioms ConicFarey.inside_out_lower_on
 #print axioms ConicFarey.sandwich_count_on
 #print axioms ConicFarey.theta_sandwich_on
+#print axioms ConicFarey.SandwichData.rel
+#print axioms ConicFarey.lemma_3_1
