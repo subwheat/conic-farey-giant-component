@@ -38,5 +38,5 @@ jobs:
           set -euo pipefail
           ! grep -rnw "sorry\|admit" ConicFarey ConicFarey.lean
           lake env lean CheckPoisson.lean | tee axioms.txt
-          test "$(grep -c "depends on axioms" axioms.txt)" -eq "$(grep -c '^#print axioms' CheckPoisson.lean)"
-          ! grep -v "depends on axioms: \[propext, Classical.choice, Quot.sound\]" axioms.txt
+          test "$(grep -cE "depends on axioms|does not depend on any axioms" axioms.txt)" -eq "$(grep -c '^#print axioms' CheckPoisson.lean)"
+          ! grep -vE "depends on axioms: \[(propext|Classical\.choice|Quot\.sound)(, (propext|Classical\.choice|Quot\.sound))*\]$|does not depend on any axioms$" axioms.txt
