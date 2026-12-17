@@ -121,3 +121,7 @@ import ConicFarey
 #print axioms ConicFarey.inside_out_lower
 #print axioms ConicFarey.squeeze_rel
 #print axioms ConicFarey.tendsto_rel_err
+#print axioms ConicFarey.phi_nonneg
+#print axioms ConicFarey.sum_phi_succ
+#print axioms ConicFarey.one_le_phi
+#print axioms ConicFarey.phi_le_one
