@@ -48,6 +48,7 @@ Build: `cd lean && lake build && lake env lean CheckPoisson.lean` (axioms: `prop
 | `ConicFarey/LastLink.lean` | `targetSet`: targets `(q,p)`, `a ≤ q < b`, within `δ` of the last contact; `mem_targetSet`; `card_targetSet_le`: `≤ 4(4c+1)(b/H)²/L` when `LH ≤ b` | Glue, part 2b (iii-d): last link of Step 2 |
 | `ConicFarey/ContactLinks.lean` | `contact_mem_linkSet` / `contact_mem_targetSet`: consecutive contacts of `θ`, and the target, lie in the successor sets with `δ = 2κ/(LH²)`; `contact_ratio` / `contact_ratio_last`: occupied blocks are `L/(4κ)`-separated | Glue, part 2b (iii-e): the contacts of `θ` form a chain |
 | `ConicFarey/AprioriTheta.lean` | `apriori_theta`: among targets `t` in a window (`#S ≥ c₀b²`), the share whose `θ = t₂/t₁` has a contact in each of `k` given dyadic blocks is `≤ (2(β−α+2)+1)/c₀ · (48κ/L)^k` | Glue, part 2b (iii-f): `hapriori` for the true `θ` |
+| `ConicFarey/InsideOut.lean` | `inside_out_upper` / `inside_out_lower`: if the count above a contact is bounded by the sum over its successors and the successors' radii sum to `(1 ± ε)ρ` times its own, then the count is `(1 ± ε)^{k−i+1} ρ^{k−i} w`; `squeeze_rel`: squeezed between the `U⁻` and `U⁺` counts gives relative error `(1+ε)^{m+1} − 1 → 0` | Step 5, inside-out induction (first piece of `hunif`) |
 | `ConicFarey/MoebiusTwo.lean` | `cMoeb_eq`: `∑ μ(d)/d² = 6/π²` (from `L(1,2)L(μ,2) = 1` and `ζ(2) = π²/6`); `tendsto_primitive_sector_six`: limit `(β−α)/2 · 6/π²` | the constant `6/π²` |
 
 The probability space is a finite type with the uniform measure; no measure theory is used.
@@ -55,4 +56,4 @@ The probability space is a finite type with the uniform measure; no measure theo
 ## Still to formalise (in order)
 
 1. Step 2, glue: the contacts of `θ` written as chains (first block `O(H_1²)`, targets `≍ R²`).
-2. Final glue: `hunif` from Steps 4–5 along a spread chain for the true `θ`, then instantiate `poisson_law` (blocks of `B` ↔ dyadic indices `j`, `IsContact` ↔ `IsContactR`, sample space `sample`).
+2. Final glue: `hunif` for the true `θ` (feed Step 4's block sums into `inside_out_upper/lower` with the `U^±` sandwich of `nested_forward/backward`), then instantiate `poisson_law` (blocks of `B` ↔ dyadic indices `j`, `IsContact` ↔ `IsContactR`, sample space `sample`).

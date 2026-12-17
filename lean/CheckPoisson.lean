@@ -117,3 +117,7 @@ import ConicFarey
 #print axioms ConicFarey.contact_ratio
 #print axioms ConicFarey.contact_ratio_last
 #print axioms ConicFarey.apriori_theta
+#print axioms ConicFarey.inside_out_upper
+#print axioms ConicFarey.inside_out_lower
+#print axioms ConicFarey.squeeze_rel
+#print axioms ConicFarey.tendsto_rel_err
