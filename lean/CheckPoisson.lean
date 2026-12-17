@@ -160,3 +160,6 @@ import ConicFarey
 #print axioms ConicFarey.theta_hup
 #print axioms ConicFarey.theta_hlow
 #print axioms ConicFarey.block_unique
+#print axioms ConicFarey.rad_ratio_le
+#print axioms ConicFarey.hsum_of_rel
+#print axioms ConicFarey.tendsto_level_err
