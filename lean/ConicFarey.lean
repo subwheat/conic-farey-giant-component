@@ -45,3 +45,4 @@ import ConicFarey.ClosedWindow
 import ConicFarey.RelAsympNeg
 import ConicFarey.RadiusSum
 import ConicFarey.TargetCount
+import ConicFarey.TargetRel

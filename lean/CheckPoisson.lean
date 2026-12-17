@@ -150,3 +150,5 @@ import ConicFarey
 #print axioms ConicFarey.closedBlock_rel
 #print axioms ConicFarey.abs_card_img_sub_le
 #print axioms ConicFarey.abs_card_img_paper_sub_le
+#print axioms ConicFarey.errT_rel_le
+#print axioms ConicFarey.errT_pair_rel_le
