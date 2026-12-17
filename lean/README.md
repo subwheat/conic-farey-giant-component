@@ -45,6 +45,7 @@ Build: `cd lean && lake build && lake env lean CheckPoisson.lean` (axioms: `prop
 | `ConicFarey/ChainOf.lean` | `card_le_chains`: targets that end a chain are at most `#chains`; `contact_step_le`: two contacts are within `r + r'`; `avg_occupied_le`: `P(B occupied) ≤ (C₁/c₀)(A/L)^k` when every such `θ` ends a chain and `#Ω ≥ c₀H_k²` | Glue, part 2b (iii-a): Step 2 for the random `θ` |
 | `ConicFarey/FirstBlock.lean` | `card_firstBlock_le`: pairs `H ≤ Q < 2H`, `u ≤ P/Q ≤ v` number ≤ `(2(v−u)+1)H²`; `sample`: primitive `(q,p)` of class `(a,b)`, `α ≤ p/q < β`, `n₁ < q ≤ n₂`; `sample_card_tendsto`: `#sample/R² → K(b₂² − b₁²)`; `sample_card_eventually_ge`: `#Ω ≥ c₀R²` | Glue, part 2b (iii-b): first block and size of the sample space |
 | `ConicFarey/Links.lean` | `linkSet`: successors of a primitive `(Q,P)` of block `H` in block `H'` within `δ`; `mem_linkSet`: the next contact is a successor; `card_linkSet_le`: `≤ 4(8c+1)(H'/H)²/L` for every `x` | Glue, part 2b (iii-c): successor sets of Step 2 |
+| `ConicFarey/LastLink.lean` | `targetSet`: targets `(q,p)`, `a ≤ q < b`, within `δ` of the last contact; `mem_targetSet`; `card_targetSet_le`: `≤ 4(4c+1)(b/H)²/L` when `LH ≤ b` | Glue, part 2b (iii-d): last link of Step 2 |
 | `ConicFarey/MoebiusTwo.lean` | `cMoeb_eq`: `∑ μ(d)/d² = 6/π²` (from `L(1,2)L(μ,2) = 1` and `ζ(2) = π²/6`); `tendsto_primitive_sector_six`: limit `(β−α)/2 · 6/π²` | the constant `6/π²` |
 
 The probability space is a finite type with the uniform measure; no measure theory is used.
@@ -52,4 +53,4 @@ The probability space is a finite type with the uniform measure; no measure theo
 ## Still to formalise (in order)
 
 1. Step 2, glue: the contacts of `θ` written as chains (first block `O(H_1²)`, targets `≍ R²`).
-2. Final glue, part 2b (iii-d): build the chain of a `θ ∈ sample` from its contacts in the blocks of `B` (ordered), with the last link to the target, which gives `hapriori`; then `hunif` from Steps 4–5.
+2. Final glue, part 2b (iii-e): build the chain of a `θ ∈ sample` from its contacts in the blocks of `B` (ordered; blocks closer than the separation ratio cannot both be occupied), which gives `hapriori`; then `hunif` from Steps 4–5.

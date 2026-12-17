@@ -31,3 +31,4 @@ import ConicFarey.Reduction
 import ConicFarey.ChainOf
 import ConicFarey.FirstBlock
 import ConicFarey.Links
+import ConicFarey.LastLink
