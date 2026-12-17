@@ -29,3 +29,4 @@ import ConicFarey.Exchange
 import ConicFarey.SpreadCount
 import ConicFarey.Reduction
 import ConicFarey.ChainOf
+import ConicFarey.FirstBlock

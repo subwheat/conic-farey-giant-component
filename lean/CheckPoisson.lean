@@ -98,3 +98,9 @@ import ConicFarey
 #print axioms ConicFarey.card_le_chains
 #print axioms ConicFarey.contact_step_le
 #print axioms ConicFarey.avg_occupied_le
+#print axioms ConicFarey.mem_firstBlock
+#print axioms ConicFarey.card_firstBlock_le
+#print axioms ConicFarey.primClassSector_mono
+#print axioms ConicFarey.card_sample
+#print axioms ConicFarey.sample_card_tendsto
+#print axioms ConicFarey.sample_card_eventually_ge
