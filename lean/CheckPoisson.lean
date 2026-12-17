@@ -154,3 +154,6 @@ import ConicFarey
 #print axioms ConicFarey.errT_pair_rel_le
 #print axioms ConicFarey.mem_firstBlockSet
 #print axioms ConicFarey.firstBlock_sum_le
+#print axioms ConicFarey.abs_sub_le_rel_comp
+#print axioms ConicFarey.avg_coe
+#print axioms ConicFarey.hunif_of_sandwich
