@@ -168,3 +168,6 @@ import ConicFarey
 #print axioms ConicFarey.sum_candBlock_filter_eq
 #print axioms ConicFarey.norm_exact
 #print axioms ConicFarey.ratio_bounds
+#print axioms ConicFarey.sandwich_rel
+#print axioms ConicFarey.avg_indicator
+#print axioms ConicFarey.poisson_law_of_sandwich

@@ -66,6 +66,7 @@ Build: `cd lean && lake build && lake env lean CheckPoisson.lean` (axioms: `prop
 | `ConicFarey/RadiusDecay.lean` | `rad_ratio_le`: radii `c w/Q²` drop by `η` when the next block is `G` times higher and `4(w₁/w₀)/G² ≤ η`; `hsum_of_rel`: the bounds of `closedBlock_rel` in the exact shape of `hsumP/hsumM`, `ρ = 2c m`, `ε = (1+η)²(1+κ) − 1`; `tendsto_level_err`: `ε → 0` | Final glue 3a |
 | `ConicFarey/CandBlock.lean` | `candBlock`: primitive points of the block `[H, 2H)` with slope in a box; `candBlock_filter_eq`: those within `R` of a contact `P/Q` are exactly `closedBlock` of Step 4, so the successor sums are the ones bounded by `closedBlock_rel` | Final glue 3b-i |
 | `ConicFarey/Normalize.lean` | Final glue 3b-ii: weights normalised by the target density #S/|J| make the root normalisation exact (`norm_exact`, e' = 0); the base of Step 5 is a ratio of two Step 4 counts (`ratio_bounds`) |
+| `ConicFarey/PoissonSandwich.lean` | Brick 4a: `poisson_law_of_sandwich`, the Poisson law for the uniform law on a finite set of targets, from the a priori bound and Step 5 sandwiches with level error → 0 and exact normalisation (`sandwich_rel`, `avg_indicator`) |
 | `ConicFarey/MoebiusTwo.lean` | `cMoeb_eq`: `∑ μ(d)/d² = 6/π²` (from `L(1,2)L(μ,2) = 1` and `ζ(2) = π²/6`); `tendsto_primitive_sector_six`: limit `(β−α)/2 · 6/π²` | the constant `6/π²` |
 
 The probability space is a finite type with the uniform measure; no measure theory is used.
