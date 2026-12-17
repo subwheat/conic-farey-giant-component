@@ -55,3 +55,4 @@ import ConicFarey.Normalize
 import ConicFarey.PoissonSandwich
 import ConicFarey.WindowSandwich
 import ConicFarey.LevelSum
+import ConicFarey.BaseRoot

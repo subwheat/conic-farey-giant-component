@@ -177,3 +177,6 @@ import ConicFarey
 #print axioms ConicFarey.tendsto_max_err
 #print axioms ConicFarey.succWin_eq_closed
 #print axioms ConicFarey.level_sums
+#print axioms ConicFarey.base_counts
+#print axioms ConicFarey.root_norm
+#print axioms ConicFarey.tendsto_total_err
