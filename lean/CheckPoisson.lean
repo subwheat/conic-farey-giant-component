@@ -132,3 +132,7 @@ import ConicFarey
 #print axioms ConicFarey.window_nest
 #print axioms ConicFarey.phi_ne_zero_chain
 #print axioms ConicFarey.phi_le_indicator
+#print axioms ConicFarey.resN_of_mem_img
+#print axioms ConicFarey.img_disjoint
+#print axioms ConicFarey.abs_blockSum_sub_le
+#print axioms ConicFarey.mem_blockSet_iff
