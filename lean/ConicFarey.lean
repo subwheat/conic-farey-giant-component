@@ -39,3 +39,4 @@ import ConicFarey.PathCount
 import ConicFarey.Sandwich
 import ConicFarey.Windows
 import ConicFarey.BlockSum
+import ConicFarey.PaperWindow

@@ -136,3 +136,7 @@ import ConicFarey
 #print axioms ConicFarey.img_disjoint
 #print axioms ConicFarey.abs_blockSum_sub_le
 #print axioms ConicFarey.mem_blockSet_iff
+#print axioms ConicFarey.V_angleOf
+#print axioms ConicFarey.angleOf_mono
+#print axioms ConicFarey.mem_blockSet_paper
+#print axioms ConicFarey.abs_paper_blockSum_sub_le
