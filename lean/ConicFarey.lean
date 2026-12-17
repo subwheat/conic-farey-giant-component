@@ -48,3 +48,4 @@ import ConicFarey.TargetCount
 import ConicFarey.TargetRel
 import ConicFarey.FirstBlockSum
 import ConicFarey.Hunif
+import ConicFarey.ThetaWindows

@@ -157,3 +157,6 @@ import ConicFarey
 #print axioms ConicFarey.abs_sub_le_rel_comp
 #print axioms ConicFarey.avg_coe
 #print axioms ConicFarey.hunif_of_sandwich
+#print axioms ConicFarey.theta_hup
+#print axioms ConicFarey.theta_hlow
+#print axioms ConicFarey.block_unique
