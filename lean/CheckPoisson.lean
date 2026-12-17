@@ -171,3 +171,7 @@ import ConicFarey
 #print axioms ConicFarey.sandwich_rel
 #print axioms ConicFarey.avg_indicator
 #print axioms ConicFarey.poisson_law_of_sandwich
+#print axioms ConicFarey.theta_sandwich
+#print axioms ConicFarey.base_of_ratio
+#print axioms ConicFarey.tendsto_ratio_err
+#print axioms ConicFarey.tendsto_max_err

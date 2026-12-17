@@ -53,3 +53,4 @@ import ConicFarey.RadiusDecay
 import ConicFarey.CandBlock
 import ConicFarey.Normalize
 import ConicFarey.PoissonSandwich
+import ConicFarey.WindowSandwich
