@@ -42,3 +42,4 @@ import ConicFarey.BlockSum
 import ConicFarey.PaperWindow
 import ConicFarey.RelAsympWide
 import ConicFarey.ClosedWindow
+import ConicFarey.RelAsympNeg

@@ -56,6 +56,7 @@ Build: `cd lean && lake build && lake env lean CheckPoisson.lean` (axioms: `prop
 | `ConicFarey/PaperWindow.lean` | `mem_blockSet_paper`: with `X₁ = (H − 1/2)/Q`, `X₂ = 2X₁` the window is the primitive `(q', p')` with `H ≤ q' < 2H` and `a₁ ≤ p'/q' − P/Q < a₂`; `V_angleOf`: area factor `Q²(a₂ − a₁)`; `abs_paper_blockSum_sub_le`: `∑ w(class)/q'² = (6/π²)(∑w)/#classes · (a₂ − a₁) log 2 + O((∑w) errW/Q²)` | Step 4 in the paper's terms (sixth piece of `hunif`) |
 | `ConicFarey/RelAsympWide.lean` | `errW_sqrt_le_wide`: same `O(L^{-1/2})` relative error for windows of width only comparable to `1/L` (`d₀ ≤ (β−α)L ≤ d₁`), constant `4 + 16Γ(1+ΓB)d₁ + 224(1+ΓB)/(c d₀)` | Step 4, uniform error for the windows `U^±` (seventh piece of `hunif`) |
 | `ConicFarey/ClosedWindow.lean` | `closedBlock`, `mem_closedBlock`: primitive `(q', p')` with `H ≤ q' < 2H` and `|p'/q' − P/Q| ≤ R`; `closedBlock_sum_bounds`: its class-weighted sum of `1/q'²` lies between `m·2R − E` and `m(R + R') + E'` (`m = (6/π²)(∑w)/#classes · log 2`, any `R' > R`) | Step 5, closed windows (eighth piece of `hunif`) |
+| `ConicFarey/RelAsympNeg.lean` | `errW_rel_simple_neg`, `errW_sqrt_le_neg`: the uniform `O(L^{-1/2})` relative error also for windows straddling `s = P/Q` (`α < 0`, only `1 + γα ≥ 1/2`), constant `4 + 64Γ(1+ΓB)d₁ + 224(1+ΓB)/(c d₀)` | Step 4, uniform error for the centred windows `U^±` (ninth piece of `hunif`) |
 | `ConicFarey/MoebiusTwo.lean` | `cMoeb_eq`: `∑ μ(d)/d² = 6/π²` (from `L(1,2)L(μ,2) = 1` and `ζ(2) = π²/6`); `tendsto_primitive_sector_six`: limit `(β−α)/2 · 6/π²` | the constant `6/π²` |
 
 The probability space is a finite type with the uniform measure; no measure theory is used.
@@ -63,4 +64,4 @@ The probability space is a finite type with the uniform measure; no measure theo
 ## Still to formalise (in order)
 
 1. Step 2, glue: the contacts of `θ` written as chains (first block `O(H_1²)`, targets `≍ R²`).
-2. Final glue: `hunif` for the true `θ` (apply `sandwich_count` with the windows `U^±` of `Windows`, block sums from `abs_paper_blockSum_sub_le` with `errW_sqrt_le_wide` (closed windows `U^±` squeezed between half-open ones), and the targets' proportion in a thin window), then instantiate `poisson_law` (blocks of `B` ↔ dyadic indices `j`, `IsContact` ↔ `IsContactR`, sample space `sample`).
+2. Final glue: `hunif` for the true `θ` (apply `sandwich_count` with the windows `U^±` of `Windows`, block sums from `abs_paper_blockSum_sub_le` with `errW_sqrt_le_neg` (closed windows `U^±` squeezed between half-open ones), and the targets' proportion in a thin window), then instantiate `poisson_law` (blocks of `B` ↔ dyadic indices `j`, `IsContact` ↔ `IsContactR`, sample space `sample`).
