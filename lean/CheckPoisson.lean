@@ -104,3 +104,5 @@ import ConicFarey
 #print axioms ConicFarey.card_sample
 #print axioms ConicFarey.sample_card_tendsto
 #print axioms ConicFarey.sample_card_eventually_ge
+#print axioms ConicFarey.mem_linkSet
+#print axioms ConicFarey.card_linkSet_le
