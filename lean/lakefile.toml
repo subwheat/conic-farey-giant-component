@@ -1,5 +1,6 @@
 name = "conicFareyLean"
 defaultTargets = ["ConicFarey"]
+allowNonModules = true
 
 [[require]]
 name = "mathlib"
