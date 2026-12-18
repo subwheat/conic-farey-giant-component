@@ -213,3 +213,6 @@ import ConicFarey
 #print axioms ConicFarey.tendsto_levelErr
 #print axioms ConicFarey.tendsto_targetErr
 #print axioms ConicFarey.sample_card_ge
+#print axioms ConicFarey.card_blocks_eq_ncard
+#print axioms ConicFarey.contactSet_eq_contacts
+#print axioms ConicFarey.ncard_contactSet_mono

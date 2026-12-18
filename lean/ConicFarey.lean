@@ -69,3 +69,4 @@ import ConicFarey.RootErrLimit
 import ConicFarey.TrueSandwich
 import ConicFarey.ParamLimits
 import ConicFarey.Lemma31True
+import ConicFarey.AllContacts
