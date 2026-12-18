@@ -309,3 +309,6 @@ import ConicFarey
 #print axioms ConicFarey.tendsto_card_paperTargets
 #print axioms ConicFarey.tendsto_card_targetsJ
 #print axioms ConicFarey.box_isolated_abs
+#print axioms ConicFarey.integral_comp_xOf
+#print axioms ConicFarey.nu_mul_Fsigma
+#print axioms ConicFarey.nu_mul_one_sub_Fsigma
