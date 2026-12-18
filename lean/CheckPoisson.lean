@@ -369,3 +369,6 @@ import ConicFarey
 #print axioms ConicFarey.tendsto_C_Kthr
 #print axioms ConicFarey.tendsto_CD_QD
 #print axioms ConicFarey.tendsto_symmDiff_components
+#print axioms ConicFarey.eventually_large_c
+#print axioms ConicFarey.tendsto_localise_D
+#print axioms ConicFarey.tendsto_localise_K
