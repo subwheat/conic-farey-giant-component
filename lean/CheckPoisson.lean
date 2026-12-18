@@ -225,3 +225,8 @@ import ConicFarey
 #print axioms ConicFarey.ev_Y_L
 #print axioms ConicFarey.ev_height
 #print axioms ConicFarey.ev_ratio
+#print axioms ConicFarey.lemma_3_1_paper
+#print axioms ConicFarey.lemma_3_1_paper_seq
+#print axioms ConicFarey.moments_ev
+#print axioms ConicFarey.mem_paperTargets
+#print axioms ConicFarey.spread_restrict

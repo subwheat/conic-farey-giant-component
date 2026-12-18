@@ -85,18 +85,32 @@ Build: `cd lean && lake build && lake env lean CheckPoisson.lean` (axioms: `prop
 | `ConicFarey/Lemma31True.lean` | Brick 4d-iv-b: **Lemma 3.1 for the true θ** (`lemma_3_1_true`): targets `targetsOf` (one primitive class, `n₁ < q ≤ 2n₁`, slope in `[α, β)`), occupied blocks `blocksOf` (`b < ⌊λn²⌋₊` with a contact `|p/q − y.2/y.1| ≤ (a/n²) w(class y)/y.1²`, `y` primitive in the block `b`); `#{t : Z(t) = j}/#targets → e^{−2λam}(2λam)^j/j!`, `m = massOf M w = (6/π²)(Σw/#classes) log 2`. Uses `lemma_3_1_ev` (targets nonempty from some `n₀` on), `apriori_sample` and `true_sandwich` with `ε = epsOf → 0` |
 | `ConicFarey/AllContacts.lean` | Brick P1: **all the contacts** (the paper's `Z`): `contactSet θ c w` = primitive `(Q, P)`, `Q ≥ 1`, `P/Q ≠ θ`, `|θ − P/Q| ≤ c w(Q, P)/Q²`, no bound on `Q`; `contactSet_eq_contacts` (Step 1: `Q ≤ c w̄ q`, so the set is finite); `card_blocks_eq_ncard`: for a target of `sample` with `c w̄ < 1/4`, `c w̄ ≤ β − α`, `c w̄ n₂ < 2^N ≤ n₁ + 1`, the occupied blocks `b < N` of `blocksOf` are exactly as many as all the contacts (`Set.ncard`); only `0 ≤ w ≤ w̄` is used; `ncard_contactSet_mono`: `Z` is non-decreasing in `a` |
 | `ConicFarey/PaperParams.lean` | Brick P2: **the paper's parameters** for a real `R → ∞`: `L = 2 log R` (`LOf`), targets `bR ≤ q < b'R` as `sample … n₁ n₂` with `n₁ = lowOf b R = ⌈bR⌉₊ − 1`, `n₂ = lowOf b' R` (`lowOf_lt_iff`, `le_lowOf_iff`); `sc = √L`, `J = ⌈√L⌉₊`, `Nw = ⌊log₂ n₁⌋ − 6(⌊log₂ J⌋ + 1)` window blocks, `Na = ⌊log₂(n₁ + 1)⌋` blocks in all, gap `ga = gOf J + (Na − Nw)`. Proves `Na/L → 1/(2 log 2)`, `ga/L → 0`, `J⁶ ≥ L³` and `n₁/2^Nw ≥ L³` for `R` large (`ev_Y_L`), `(a/L) w̄ n₂ < 2^Na` (`ev_height`), `(1 + λ) n₁ ≤ n₂` (`ev_ratio`), level, target and root errors → 0 (`tendsto_levelErr_sc`, `tendsto_targetErr_paper`, `tendsto_rootTargetErr_paper`), `#targets ≥ c₀(n₂ + 1)²` (`sample_card_ge'`) |
+| `ConicFarey/Lemma31Paper.lean` | Brick P3: **Lemma 3.1 in the paper's exact form** (`lemma_3_1_paper`): for a real `R → ∞`, `L = 2 log R`, the uniform target `(q, p)` of `paperTargets` (primitive, class `κ₀` mod `M`, `bR ≤ q < b'R`, `p/q ∈ [α, β)`; `mem_paperTargets`) and `Z = Zpaper` = the number of ALL the contacts (`|θ − P/Q| ≤ a w(class)/(L Q²)`, `P/Q ≠ θ`): `P(Z = j) → e^{−aW*}(aW*)^j/j!` and `E C(Z, k) → (aW*)^k/k!`, `W* = (6/π²) Σw/#classes` (`WStar`). Proof: `lemma_3_1_paper_seq` along any `R_n → ∞` (`lemma_3_1_ev` and `moments_ev` with all `Na` blocks, gap `ga`, `spread_restrict`, `apriori_sample`, `true_sandwich` on `Nw` blocks, `card_blocks_eq_ncard`), then `tendsto_iff_seq_tendsto` |
 | `ConicFarey/MoebiusTwo.lean` | `cMoeb_eq`: `∑ μ(d)/d² = 6/π²` (from `L(1,2)L(μ,2) = 1` and `ζ(2) = π²/6`); `tendsto_primitive_sector_six`: limit `(β−α)/2 · 6/π²` | the constant `6/π²` |
 
 The probability space is a finite type with the uniform measure; no measure theory is used.
 
 ## Status
 
-Lemma 3.1 is formalised for the true θ, with no `sorry` (`lemma_3_1_true` in
-`Lemma31True.lean`). The model: θ = p/q is a uniformly random reduced fraction of one primitive
-class mod `M` with `n₁ < q ≤ 2n₁` (`n₁ = 2^N n⁶`) and slope in `[α, β)`; a dyadic block
-`b < N = ⌊λL⌋₊` (`L = n²`) is occupied when θ has a contact `|θ − y.2/y.1| ≤ (a/L) w(class y)/y.1²`
-with a primitive `y` of that block; then the number of occupied blocks is asymptotically
-Poisson with mean `2λam`, `m = (6/π²)(Σ_κ w(κ)/#classes) log 2`.
+**Lemma 3.1 is formalised in the paper's exact form, with no `sorry`** (`lemma_3_1_paper` in
+`Lemma31Paper.lean`). For a real `R → ∞` and `L = 2 log R`, let `(q, p)` be uniform among the
+primitive vectors of a class `κ₀` mod `M` with `bR ≤ q < b'R` (`0 < b < b'`) and `θ = p/q` in
+`J = [α, β)`, and let `Z` be the number of ALL the contacts of `θ`: primitive `(Q, P)` with
+`P/Q ≠ θ` and `|θ − P/Q| ≤ a w(class of (Q, P))/(L Q²)`. Then
 
-Not formalised: the rest of the paper (threshold theorem, corollaries), and the comparison of
-this discrete model with the wording of the paper's statement.
+* `E C(Z, k) → (aW*)^k/k!` for every `k`, and
+* `P(Z = j) → e^{−aW*}(aW*)^j/j!` for every `j`,
+
+with `W* = (6/π²) Σ_κ w(κ)/#classes`. `Z` is non-decreasing in `a` (`ncard_contactSet_mono`).
+
+Differences with the paper's wording, all on the side of the hypotheses:
+
+* the weights satisfy `0 < w₀ ≤ w ≤ w₁` (the paper allows `w ≥ 0`, not identically `0`);
+* `w` is given on all pairs of residues mod `M` (only its values on the primitive classes are
+  used by the contacts, but the bounds `w₀ ≤ w ≤ w₁` are asked everywhere);
+* `J` is the half-open interval `[α, β)`.
+
+The earlier model (`lemma_3_1_true` in `Lemma31True.lean`: `n₁ < q ≤ 2n₁`, `n₁ = 2^N n⁶`,
+`L = n²`, blocks `b < ⌊λL⌋₊`, mean `2λam`) is kept; the exact form is proved with the same bricks.
+
+Not formalised: the rest of the paper (threshold theorem, corollaries).
