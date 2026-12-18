@@ -389,3 +389,7 @@ import ConicFarey
 #print axioms ConicFarey.exists_iter_pos
 #print axioms ConicFarey.exists_oriented_norm
 #print axioms ConicFarey.label_exists
+#print axioms ConicFarey.mulW_coprime
+#print axioms ConicFarey.pair_of_W
+#print axioms ConicFarey.equal_labels_upper
+#print axioms ConicFarey.Kmin_equal_labels
