@@ -250,3 +250,6 @@ import ConicFarey
 #print axioms ConicFarey.param_of_proportional
 #print axioms ConicFarey.admit_arith_congr
 #print axioms ConicFarey.hOf_congr
+#print axioms ConicFarey.tendsto_conicRegion
+#print axioms ConicFarey.conicRegion_sandwich
+#print axioms ConicFarey.tendsto_primClassSector_sqrt

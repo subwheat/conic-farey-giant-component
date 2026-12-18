@@ -77,3 +77,4 @@ import ConicFarey.Lemma31Interval
 import ConicFarey.ParamAlgebra
 import ConicFarey.Parametrisation
 import ConicFarey.AdmitClass
+import ConicFarey.ConicRegion
