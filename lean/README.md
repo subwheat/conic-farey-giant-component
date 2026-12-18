@@ -127,6 +127,7 @@ Build: `cd lean && lake build && lake env lean CheckPoisson.lean` (axioms: `prop
 | `ConicFarey/KminInfinite.lean` | §6, brick Q35: **`Kmin_five_infinitely_often`**: above every `N` there is a prime trace `S ≡ 1 mod 40` (`Nat.exists_prime_gt_modEq_one`, cyclotomic polynomials, in place of Dirichlet), it carries labels, and `K_min(X, X) = 5S` for each of its labels |
 | `ConicFarey/LabelPairs.lean` | §6, brick Q36: **sufficiency of Theorem 6.1 for a fixed departure and `K_min(X, Y) ≤ 5S`**. `pair_mn_alg`, **`pair_of_mn`** (and `pair_of_mn_unbounded`: infinitely many such pairs, of unbounded heights): for a departure `Z` of depth 1 and `(m, n)` with `m` odd, `gcd(m, n) = 1`, `f ∣ m − Rn`, `gcd(m − Rn, g) = 1` and `5 ∣ mn` when needed, `Z(m − n√2)²/f` is a primitive departure after a common power of `P`, with `σZZ̄' = g(m + n√2)²`; `upper_same_root`, `upper_opposite_root`, **`Kmin_same_root`** (same root, different bits: `K_min = 5S` if `σS ≡ ±1 mod 5`, `S` otherwise, both bounds), **`Kmin_le_five`** (labels whose roots agree at every prime of `S` or disagree at every prime), **`Kmin_le_five_prime`** (all labels of a prime trace), **`Kmin_max_infinitely_often`** (`max_{X,Y} K_min = 5S` for infinitely many `S`) |
 | `ConicFarey/SplitW.lean` | §6, brick Q37: **the factor `W₁` of the proof of Theorem 6.1**, without unique factorisation. `exists_oriented_prime` (an element of norm `−p` vanishing under `√2 ↦ R` modulo `p` and not under `√2 ↦ −R`); **`split_W`**: a primitive `W = x + y√2` factors as `W = B·U`, every prime of `Nm B` divides `g`, `U` does not vanish under `√2 ↦ R` modulo the primes of `g`, `B` does not vanish under `√2 ↦ −R` modulo the primes of `S` (descent on `|Nm W|`); **`pair_BU_alg`**: for a departure `Z` of depth 1, `v = ZB̄²` and `w = ZU²/f` are primitive, totally positive, of norms `σS·Nm(B)²` and `σSt²`, with `σvw̄ = g(m + n√2)²` and `S·|Nm B|·|t| = g·|m² − 2n²|`, with no condition `gcd(m − Rn, g) = 1` |
+| `ConicFarey/SplitPairs.lean` | §6, brick Q38: **sufficiency of Theorem 6.1 (case `q = g`) and `K_min(X, Y) ≤ 5S` for all labels**. `pair_of_vw` (the pair `ZB̄²`, `ZU²/f` becomes two departures, of depths `|Nm B|` and `|t|`, after a common even power of `P`); **`pair_of_split`**: for `m` odd, `gcd(m, n) = 1`, `n ≠ 0`, `f ∣ m − Rn` and `5 ∣ mn` when needed, two distinct departures, the first with label `(e, R)`, with `σZZ̄' = g(m + n√2)²` and `Suu' = g|m² − 2n²|` (no condition `gcd(m − Rn, g) = 1`); **`Kmin_le_five_all`**: for every squarefree trace `S` and every pair of labels `(e, R)`, `(e', R')`, two distinct departures with these labels and `K₁ ≤ 5S` (`g = gcd(S, R' − R)`, `f = S/g`; Corollary 6.2) |
 | `ConicFarey/MoebiusTwo.lean` | `cMoeb_eq`: `∑ μ(d)/d² = 6/π²` (from `L(1,2)L(μ,2) = 1` and `ζ(2) = π²/6`); `tendsto_primitive_sector_six`: limit `(β−α)/2 · 6/π²` | the constant `6/π²` |
 
 The probability space is a finite type with the uniform measure; no measure theory is used.
@@ -237,15 +238,14 @@ Theorem 6.1 holds as stated: at `p ∣ S`, `p ∣ q` iff the orientations agree,
 is proved, lower bounds and attained values (`Kmin_matrix_seven`). `K_min(X, X) = 5S` holds for
 infinitely many traces `S` (`Kmin_five_infinitely_often`). The sufficiency half of Theorem 6.1 is
 formalised for a fixed departure `Z` of depth 1 and a pair `(m, n)` with `gcd(m − Rn, g) = 1`,
-with infinitely many pairs of unbounded heights (`pair_of_mn`, `pair_of_mn_unbounded`), which gives `K_min(X, Y) ≤ 5S` whenever the roots of `X` and `Y` agree at every prime of
-`S` or disagree at every prime of `S` (`Kmin_le_five`), so for every pair of labels of a prime trace
-(`Kmin_le_five_prime`), and `max_{X,Y} K_min(X, Y) = 5S` for infinitely many `S`
-(`Kmin_max_infinitely_often`). For the same root and different bits, `K_min(X, Y) = 5S` if
+with infinitely many pairs of unbounded heights (`pair_of_mn`, `pair_of_mn_unbounded`), and in
+general for `q = g` (`pair_of_split`): the factor `W₁` of the paper is obtained by splitting
+`W = B·U` in `ℤ[√2]` by descent on the norm, without unique factorisation (`split_W`). This gives
+`K_min(X, Y) ≤ 5S` for every pair of labels of every trace (`Kmin_le_five_all`), and
+`max_{X,Y} K_min(X, Y) = 5S` for infinitely many `S` (`Kmin_max_infinitely_often`). For the same root and different bits, `K_min(X, Y) = 5S` if
 `S ≡ ±1 mod 5` and `S` otherwise (`Kmin_same_root`).
 
-Not formalised: the error term `O(√X log X)` of Theorem 1.1; in §6, the parts that use the arithmetic
-of `ℤ[√2]` (unique factorisation, primes above `p`, totally positive units): that `q/g` is a square
-(`q = g r²`) and the part of condition (4) on the factorisation of `r`, the sufficiency half of
-Theorem 6.1 in general (the factor `W₁` of the paper, which moves the primes `p ∣ g` with
-`m ≡ ρ_p n mod p` into `Z`), and so `K_min(X, Y) ≤ 5S` for labels whose roots agree at some primes of
-`S` and disagree at others.
+Not formalised: the error term `O(√X log X)` of Theorem 1.1; in §6, the parts of Theorem 6.1 that
+use unique factorisation in `ℤ[√2]`: that `q/g` is a square (`q = g r²`), the part of condition (4)
+on the factorisation of `r`, and the sufficiency half for `r > 1`. None of these is needed for
+Corollary 6.2.

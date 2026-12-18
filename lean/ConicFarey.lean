@@ -113,3 +113,4 @@ import ConicFarey.KminSeven
 import ConicFarey.KminInfinite
 import ConicFarey.LabelPairs
 import ConicFarey.SplitW
+import ConicFarey.SplitPairs

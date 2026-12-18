@@ -417,3 +417,6 @@ import ConicFarey
 #print axioms ConicFarey.exists_oriented_prime
 #print axioms ConicFarey.split_W
 #print axioms ConicFarey.pair_BU_alg
+#print axioms ConicFarey.pair_of_vw
+#print axioms ConicFarey.pair_of_split
+#print axioms ConicFarey.Kmin_le_five_all
