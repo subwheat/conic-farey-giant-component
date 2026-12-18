@@ -405,3 +405,9 @@ import ConicFarey
 #print axioms ConicFarey.opposite_lower
 #print axioms ConicFarey.Kmin_matrix_seven
 #print axioms ConicFarey.Kmin_five_infinitely_often
+#print axioms ConicFarey.pair_of_mn
+#print axioms ConicFarey.upper_same_root
+#print axioms ConicFarey.upper_opposite_root
+#print axioms ConicFarey.Kmin_le_five
+#print axioms ConicFarey.Kmin_le_five_prime
+#print axioms ConicFarey.Kmin_max_infinitely_often
