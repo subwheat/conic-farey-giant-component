@@ -92,3 +92,4 @@ import ConicFarey.NeighbourContacts
 import ConicFarey.BoxLaw
 import ConicFarey.BoxCount
 import ConicFarey.DegreeIdent
+import ConicFarey.Riemann

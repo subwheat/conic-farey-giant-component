@@ -312,3 +312,6 @@ import ConicFarey
 #print axioms ConicFarey.integral_comp_xOf
 #print axioms ConicFarey.nu_mul_Fsigma
 #print axioms ConicFarey.nu_mul_one_sub_Fsigma
+#print axioms ConicFarey.riemann_param
+#print axioms ConicFarey.ysum_lower
+#print axioms ConicFarey.ysum_upper
