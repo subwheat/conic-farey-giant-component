@@ -76,3 +76,4 @@ import ConicFarey.Lemma31Nonneg
 import ConicFarey.Lemma31Interval
 import ConicFarey.ParamAlgebra
 import ConicFarey.Parametrisation
+import ConicFarey.AdmitClass

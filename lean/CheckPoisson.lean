@@ -248,3 +248,5 @@ import ConicFarey
 #print axioms ConicFarey.param_bijOn
 #print axioms ConicFarey.surj_identities
 #print axioms ConicFarey.param_of_proportional
+#print axioms ConicFarey.admit_arith_congr
+#print axioms ConicFarey.hOf_congr
