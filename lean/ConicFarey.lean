@@ -88,3 +88,4 @@ import ConicFarey.XCoord
 import ConicFarey.JointLaw
 import ConicFarey.Fsigma
 import ConicFarey.Threshold
+import ConicFarey.NeighbourContacts

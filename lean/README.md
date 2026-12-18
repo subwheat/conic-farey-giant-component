@@ -102,6 +102,7 @@ Build: `cd lean && lake build && lake env lean CheckPoisson.lean` (axioms: `prop
 | `ConicFarey/JointLaw.lean` | §2, brick Q10c: **the joint law of `(x, c/X)` (Theorem 1.1, Proposition 2.4 main term)**: `xcoord_param`, `tendsto_strip`, `tendsto_rect`, `tendsto_rect_prob` |
 | `ConicFarey/Fsigma.lean` | §1, brick Q11: **the limit function `F_σ(z) = ∫_{I_σ} f_σ (1 − E₂(2z f_σ))`, `E₂(t) = ∫₀¹ e^{−t/y} dy`: continuous and strictly increasing from 0 to 1 on `[0, ∞)`** (`Fsigma_zero`, `continuousOn_Fsigma`, `Fsigma_strictMonoOn`, `tendsto_Fsigma`), and `∫_{I_σ} f_σ = 1` (`integral_fsigma`); dominated convergence with bound `f_σ` |
 | `ConicFarey/Threshold.lean` | §4, brick Q12: **Theorem 4.3 (threshold) from the conclusion of Theorem 4.2**. `Kthr` (`K_r(X) = min{K : C(K) ≥ rN_S(X)}`), `DegreeLawV` (the hypothesis: `V(⌊λX/log X⌋)/N_S → F_σ(ν_S λ)`, Theorem 4.2, **not formalised**), `Ccount_mono`, `tendsto_C_of_degreeLaw`, `exists_Fsigma_eq` (`F_σ⁻¹(r)`), `tendsto_threshold_of_degreeLaw` (`K_r log X/X → F_σ⁻¹(r)/ν_S`), `tendsto_threshold_N_of_degreeLaw` (`N_S K_r log X/X² → F_σ⁻¹(r)`) |
+| `ConicFarey/NeighbourContacts.lean` | §4, brick Q13: **Theorem 4.2, first step: the neighbours of a departure are its weighted contacts**. `classWeight_resN` (the weight of the class of an admitted vector is its `h`), `arith_of_classWeight_pos` (a primitive vector of a class of positive weight passes the arithmetic test), `K1_param_mul` (`K₁(param t, param s) h h' = |Δ| \|qQ − 2pP\| \|pQ − qP\|`, from (4.1)), `nbr_contact` / `contact_nbr` (the two deterministic inclusions), `deg_sandwich_of`, `deg_sandwich`: for `θ` in a compact sub-interval of `Θ`, `q ≥ b√X`, `c ≤ X`, uniformly for `X` large, `Z_{(1−ε)A(t)}(t) ≤ deg_{G_K}(param t) ≤ Z_{(1+ε)A(t)}(t)` with `K = ⌊λX/log X⌋`, `A(t) = λhX/(\|Δ\| q²(1 − 2θ²))`, `Z` the `Z` of Lemma 3.1 with `R = √X` |
 | `ConicFarey/MoebiusTwo.lean` | `cMoeb_eq`: `∑ μ(d)/d² = 6/π²` (from `L(1,2)L(μ,2) = 1` and `ζ(2) = π²/6`); `tendsto_primitive_sector_six`: limit `(β−α)/2 · 6/π²` | the constant `6/π²` |
 
 The probability space is a finite type with the uniform measure; no measure theory is used.
@@ -149,6 +150,11 @@ continuous and strictly increasing from `0` to `1` on `[0, ∞)` (`Fsigma.lean`)
 Theorem 1.2 and the properties of `F_σ`, `C(⌊λX/log X⌋)/N_S → F_σ(ν_S λ)`,
 `K_r(X) log X/X → F_σ⁻¹(r)/ν_S` and `N_S(X) K_r(X) log X/X² → F_σ⁻¹(r)` (`Threshold.lean`).
 
-Not formalised: the degree law itself (Theorem 4.2: neighbours of a departure = weighted contacts
-of Lemma 3.1, then a mixture over boxes), the error term `O(√X log X)`, §5 (corollaries), §6
-(classes).
+**Theorem 4.2 (degree law), first step** is formalised (`deg_sandwich` in
+`NeighbourContacts.lean`): for a departure `param(q, p)` with `θ = p/q` in a compact sub-interval of
+`Θ`, `q ≥ b√X` and `c ≤ X`, its neighbours in `G_K`, `K = ⌊λX/log X⌋`, are its contacts in the
+sense of Lemma 3.1 (weights of the classes, `R = √X`), with `a` between `(1 − ε)A(t)` and
+`(1 + ε)A(t)`, `A(t) = λhX/(|Δ| q²(1 − 2θ²)) = λ/(y √|Δ| B(x))`, uniformly for `X` large.
+
+Not formalised: the rest of Theorem 4.2 (Lemma 3.1 on small boxes, then the mixture over boxes and
+`η, δ → 0`), the error term `O(√X log X)`, §5 (corollaries), §6 (classes).

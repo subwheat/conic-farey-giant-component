@@ -297,3 +297,10 @@ import ConicFarey
 #print axioms ConicFarey.exists_Fsigma_eq
 #print axioms ConicFarey.tendsto_threshold_of_degreeLaw
 #print axioms ConicFarey.tendsto_threshold_N_of_degreeLaw
+#print axioms ConicFarey.classWeight_resN
+#print axioms ConicFarey.arith_of_classWeight_pos
+#print axioms ConicFarey.K1_param_mul
+#print axioms ConicFarey.nbr_contact
+#print axioms ConicFarey.contact_nbr
+#print axioms ConicFarey.deg_sandwich_of
+#print axioms ConicFarey.deg_sandwich
