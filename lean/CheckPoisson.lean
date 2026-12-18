@@ -278,3 +278,12 @@ import ConicFarey
 #print axioms ConicFarey.tendsto_V_sub_C
 #print axioms ConicFarey.V_sub_C_le
 #print axioms ConicFarey.Ccount_le
+#print axioms ConicFarey.tendsto_arcSet
+#print axioms ConicFarey.integral_Bfun_pos
+#print axioms ConicFarey.integral_Bfun_neg
+#print axioms ConicFarey.integral_arc_pos
+#print axioms ConicFarey.integral_arc_neg
+#print axioms ConicFarey.rect_arc
+#print axioms ConicFarey.tendsto_strip
+#print axioms ConicFarey.tendsto_rect
+#print axioms ConicFarey.tendsto_rect_prob

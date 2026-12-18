@@ -83,3 +83,6 @@ import ConicFarey.Counting
 import ConicFarey.Jacobian
 import ConicFarey.OneComponent
 import ConicFarey.Components
+import ConicFarey.SubArc
+import ConicFarey.XCoord
+import ConicFarey.JointLaw

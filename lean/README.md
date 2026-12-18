@@ -97,6 +97,9 @@ Build: `cd lean && lake build && lake env lean CheckPoisson.lean` (axioms: `prop
 | `ConicFarey/Jacobian.lean` | §2, brick Q7: **the Jacobian (2.4) and the constant `ν_S`**. `τ = D₀/C₀` (`tauOf`), `hasDerivAt_tau` (`τ' = 2Δ(1 − 2θ²)/C₀²`), `one_sub_two_tau_sq` (`1 − 2τ² = Δ(1 − 2θ²)²/C₀²`); ends of `Θ`: `Theta_ends_pos` (`Δ > 0`: `τ(θ₁) = 0`, `τ(θ₂) = 1/√2`), `Theta_ends_neg` (`Δ < 0`: `τ(θ₁) = 1`, `τ(θ₂) = 1/√2`); `integral_Theta_pos` (`∫_Θ dθ/C₀ = π/(4√2√Δ)`, antiderivative `arcsin(√2τ)/(2√2√Δ)`), `integral_Theta_neg` (`= log(1 + √2)/(2√2√|Δ|)`, antiderivative `−arcosh(√2τ)/(2√2√|Δ|)`), `integral_Theta_eq` (`= J_σ/√|Δ|`); `Wstar_pos`, `nuS_pos`; **`tendsto_departures_nu`: `N_S(X)/X → ν_S = W* J_σ/(2√|Δ|) > 0`** |
 | `ConicFarey/OneComponent.lean` | §4, brick Q8: **one component (Proposition 4.1)**. `K1` (`K₁ = |dc' − d'c|/2 = |ac' − a'c|`); `cc_le_K1_sq` (from (4.1): if `x = param(q, p)` has `2θ² ≤ 1 − κ`, then `c c' ≤ (8|Δ|(2c₀ + 4d₀)/κ)² K₁(x, x')²` for every other departure `x'`); `K1_base_lt` (`K₁(x₀, x') < c₀c'/2`); `anchor_step`; `tendsto_weighted_conicRegion` (class counts on a sub-arc of `Θ`); **`one_component`**: for `K = o(X)` and `ε > 0`, for large `X` a set of at least `(1 − ε)N_S(X)` departures every neighbour of which in `G_K` is adjacent to `x₀` (good set: `θ` in a compact sub-arc of `Θ`, `c ≥ εX/2`) |
 | `ConicFarey/Components.lean` | §4, brick Q9: **Theorem 1.2, `(V(K) − C(K))/N_S(X) → 0` for `K = o(X)`**. `graphK` (the graph `G_K` on the departures with `c ≤ X`), `Vcount` (non-isolated vertices), `Ccount` (largest component); `Ccount_le` (`C ≤ V + 1`), `V_sub_C_le` (`V − C ≤ εN` for large `X`, from `one_component`), `tendsto_V_sub_C` |
+| `ConicFarey/SubArc.lean` | §2, brick Q10a: departures on a sub-arc `[a, b]` of `Θ̄`: `tendsto_arcSet` (`#/X → W*/2 ∫_a^b dθ/C₀`; upper bound by the class regions, lower bound by the total minus the two outer arcs) |
+| `ConicFarey/XCoord.lean` | §2, brick Q10b: the coordinate `x = (1 − τ)/2`, `B`, `f_σ`, `Ī_σ`; `∫ dx/B` by `arcsin`/`arcosh` antiderivatives (`integral_Bfun_pos/neg`, integrable through the monotone antiderivative), sub-arc integrals (`integral_arc_pos/neg`), `x(θ)` strictly monotone onto `Ī_σ`, `rect_arc` (the change of variables (2.4) on a strip) |
+| `ConicFarey/JointLaw.lean` | §2, brick Q10c: **the joint law of `(x, c/X)` (Theorem 1.1, Proposition 2.4 main term)**: `xcoord_param`, `tendsto_strip`, `tendsto_rect`, `tendsto_rect_prob` |
 | `ConicFarey/MoebiusTwo.lean` | `cMoeb_eq`: `∑ μ(d)/d² = 6/π²` (from `L(1,2)L(μ,2) = 1` and `ζ(2) = π²/6`); `tendsto_primitive_sector_six`: limit `(β−α)/2 · 6/π²` | the constant `6/π²` |
 
 The probability space is a finite type with the uniform measure; no measure theory is used.
@@ -126,8 +129,12 @@ The earlier model (`lemma_3_1_true` in `Lemma31True.lean`: `n₁ < q ≤ 2n₁`,
 Proposition 2.2 (`param_bijOn`, admission by class `admit_arith_congr`, the interval `Θ`
 `Theta_eq_Ioo`), Lemma 2.3 for conic arcs (`tendsto_conicRegion`, limit form), and
 `tendsto_departures_nu`: `N_S(X)/X → ν_S = W* J_σ/(2√|Δ|) > 0` with `J₊ = π/(4√2)`,
-`J₋ = log(1 + √2)/(2√2)` (the Jacobian (2.4) integrated over `Θ`: `integral_Theta_eq`). Not yet
-formalised there: the error term `O(√X log X)` and the joint law of `(x, c/X)`.
+`J₋ = log(1 + √2)/(2√2)` (the Jacobian (2.4) integrated over `Θ`: `integral_Theta_eq`), and
+**the joint law of `(x, c/X)`** (second half of Theorem 1.1, Proposition 2.4 without the error
+term): `tendsto_rect` (`#{(x, c/X) ∈ [x₁, x₂] × (y₁, y₂]}/X → ν_S (y₂ − y₁) ∫_{x₁}^{x₂} f_σ`) and
+`tendsto_rect_prob` (the same divided by `N_S(X)`: `(x, c/X)` converges in law to
+`f_σ(x) dx dy`), with `f_σ = 1/(J_σ B)`, `B(x) = √|1 − 2(1 − 2x)²|`. Not yet formalised there: the
+error term `O(√X log X)`.
 
 **§4, Proposition 4.1 and Theorem 1.2 (one component)** are formalised (`one_component`, with the
 base departure as the anchor `x₀`; `tendsto_V_sub_C`: `(V(K) − C(K))/N_S(X) → 0` for `K = o(X)`).
