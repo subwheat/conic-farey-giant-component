@@ -108,3 +108,4 @@ import ConicFarey.TraceExists
 import ConicFarey.LabelExists
 import ConicFarey.EqualLabels
 import ConicFarey.PairLocal
+import ConicFarey.LabelCount

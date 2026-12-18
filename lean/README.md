@@ -122,6 +122,7 @@ Build: `cd lean && lake build && lake env lean CheckPoisson.lean` (axioms: `prop
 | `ConicFarey/LabelExists.lean` | §6, brick Q30: **every label occurs**. `orient_mul` (orientations multiply), `exists_iter_pos` (some `P^k` makes both coordinates positive, via the two real embeddings), `exists_oriented_norm` (a representation of `±S` with prescribed root `R` of `R² ≡ 2 mod S`), `zmod5_parity`, **`label_exists`**: for every root `R` of `R² ≡ 2 mod S` and every odd `e`, a departure `(c, d, 1)` of trace `S` with `S ∣ c − Rd` and `c ≡ e mod 4` |
 | `ConicFarey/EqualLabels.lean` | §6, brick Q31: **`K_min(X, X)` for every label**. `mulW_coprime`, `zmod5_joint`, `pair_of_W` (the pair `P^j Z`, `P^j ZW²` for `W² = 11 ± 6√2` or `27 ± 10√2`), **`equal_labels_upper`**: every label carries two distinct departures with `K₁ = 5S` if `S ≡ ±1 mod 5`, `3S` otherwise; **`Kmin_equal_labels`**: with `equal_labels_lower`, `K_min(X, X) = 5S` if `S ≡ ±1 mod 5` and `3S` otherwise |
 | `ConicFarey/PairLocal.lean` | §6, brick Q32: **Theorem 6.1 at the primes**. `mod_eight_of_dvd_norm`; **`pair_local`**: at `p ∣ S`, equal orientations give `p ∣ q`, opposite orientations give `p ∤ q` and `m ≡ ρn mod p` (condition (3)); **`pair_prime_outside`**: every prime factor of `q` outside `S` is `≡ ±1 mod 8` (condition (4) outside `S`) |
+| `ConicFarey/LabelCount.lean` | §6, brick Q33: **the labels of Corollary 6.2**. `label_of_departure` (every departure has a label `c ≡ x d`, `x² = 2` in `ZMod S`); **`card_sqrt_two`**: `2^{ω(S)}` square roots of `2` modulo a trace `S` (Chinese remainder theorem); **`card_labels`**: exactly `2^{1+ω(S)}` labels; **`labels_occur`**: every label occurs |
 | `ConicFarey/MoebiusTwo.lean` | `cMoeb_eq`: `∑ μ(d)/d² = 6/π²` (from `L(1,2)L(μ,2) = 1` and `ζ(2) = π²/6`); `tendsto_primitive_sector_six`: limit `(β−α)/2 · 6/π²` | the constant `6/π²` |
 
 The probability space is a finite type with the uniform measure; no measure theory is used.
@@ -227,9 +228,10 @@ pigeonhole and descent, without the arithmetic of `ℤ[√2]`. Every label occur
 label `K_min(X, X) = 5S` if `S ≡ ±1 mod 5`, `3S` otherwise (`Kmin_equal_labels`). At the primes,
 Theorem 6.1 holds as stated: at `p ∣ S`, `p ∣ q` iff the orientations agree, and otherwise
 `m ≡ ρ_p n mod p` (condition (3)); the prime factors of `q` outside `S` are `≡ ±1 mod 8`
-(`pair_local`, `pair_prime_outside`).
+(`pair_local`, `pair_prime_outside`). There are exactly `2^{1+ω(S)}` labels and every label occurs
+(`card_labels`, `labels_occur`).
 
 Not formalised: the error term `O(√X log X)` of Theorem 1.1; in §6, the parts that use the arithmetic
 of `ℤ[√2]` (unique factorisation, primes above `p`, totally positive units): that `q/g` is a square
-(`q = g r²`) and the part of condition (4) on the factorisation of `r`, the sufficiency half of Theorem 6.1, the general upper bound `K_min ≤ 5S` and the
-count `2^{1+ω(S)}` of the labels in Corollary 6.2.
+(`q = g r²`) and the part of condition (4) on the factorisation of `r`, the sufficiency half of
+Theorem 6.1 and the general upper bound `K_min(X, Y) ≤ 5S` of Corollary 6.2 for distinct labels.

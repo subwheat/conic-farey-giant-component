@@ -396,3 +396,7 @@ import ConicFarey
 #print axioms ConicFarey.mod_eight_of_dvd_norm
 #print axioms ConicFarey.pair_local
 #print axioms ConicFarey.pair_prime_outside
+#print axioms ConicFarey.card_sqrt_two
+#print axioms ConicFarey.card_labels
+#print axioms ConicFarey.label_of_departure
+#print axioms ConicFarey.labels_occur
