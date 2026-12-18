@@ -213,8 +213,22 @@ lemma mod5_of_cast {Q : ℤ} (h : (Q : ZMod 5) = 1 ∨ (Q : ZMod 5) = 4) : Q % 5
   generalize Q % 5 = r at *
   interval_cases r <;> revert h <;> decide
 
-/-- **Sufficiency of Theorem 6.1 for a fixed departure `Z`**: the pair `P^j Z`, `P^j Z(m − n√2)²/f`. -/
-lemma pair_of_mn {σ S R e c d f g m n : ℤ} (hσ : σ = 1 ∨ σ = -1) (hS : 0 < S)
+lemma stepP_ge : ∀ (j : ℕ) (v : ℤ × ℤ), 0 < v.1 → 0 < v.2 → v.1 + j ≤ (stepP^[j] v).1 := by
+  intro j
+  induction j with
+  | zero => intro v _ _; simp
+  | succ j ih =>
+    intro v h1 h2
+    have := ih v h1 h2
+    obtain ⟨p1, p2⟩ := stepP_pos j v h1 h2
+    rw [Function.iterate_succ_apply']
+    simp only [stepP]
+    push_cast
+    linarith
+
+/-- **Sufficiency of Theorem 6.1 for a fixed departure `Z`**: the pair `P^j Z`, `P^j Z(m − n√2)²/f`,
+with `j` as large as we like (infinitely many pairs, of unbounded heights). -/
+lemma pair_of_mn_unbounded {σ S R e c d f g m n : ℤ} (N : ℕ) (hσ : σ = 1 ∨ σ = -1) (hS : 0 < S)
     (hdep : IsDeparture σ S c d 1) (hor : S ∣ c - R * d) (hbit : c ≡ e [ZMOD 4])
     (hR : S ∣ R ^ 2 - 2) (hfg : S = g * f) (hf : 0 < f)
     (hm : Odd m) (hmn : IsCoprime m n) (hn0 : n ≠ 0) (hfm : f ∣ m - R * n)
@@ -222,7 +236,8 @@ lemma pair_of_mn {σ S R e c d f g m n : ℤ} (hσ : σ = 1 ∨ σ = -1) (hS : 0
     ∃ c₁ d₁ c₂ d₂ u₂ : ℤ, IsDeparture σ S c₁ d₁ 1 ∧ IsDeparture σ S c₂ d₂ u₂ ∧
       (c₁, d₁) ≠ (c₂, d₂) ∧ S ∣ c₁ - R * d₁ ∧ c₁ ≡ e [ZMOD 4] ∧
       σ * (c₁ * c₂ - 2 * d₁ * d₂) = g * (m ^ 2 + 2 * n ^ 2) ∧
-      σ * (d₁ * c₂ - d₂ * c₁) = 2 * g * m * n ∧ S * 1 * u₂ = g * |m ^ 2 - 2 * n ^ 2| := by
+      σ * (d₁ * c₂ - d₂ * c₁) = 2 * g * m * n ∧ S * 1 * u₂ = g * |m ^ 2 - 2 * n ^ 2| ∧
+      (N : ℤ) < c₁ := by
   obtain ⟨c', d', t, hc', hd', ht, hto, ew0, copw, posw0, hcr0, hdot0⟩ :=
     pair_mn_alg hσ hdep hor hR hfg hf hm hmn hfm hg
   have hc0 := hdep.pos_d.trans hdep.lt_c
@@ -258,14 +273,15 @@ lemma pair_of_mn {σ S R e c d f g m n : ℤ} (hσ : σ = 1 ∨ σ = -1) (hS : 0
   have hN5' : ((c : ZMod 5)) ^ 2 - 2 * ((d : ZMod 5)) ^ 2 ≠ 0 := fun h0 =>
     hc5 (by exact_mod_cast (ZMod.intCast_zmod_eq_zero_iff_dvd c 5).1 (zmod5_norm_zero _ _ h0))
   obtain ⟨k, hk1, hk2⟩ := exists_iter_pos posw
-  have key : ∀ j : ℕ, k + 1 ≤ j → Even j →
+  have key : ∀ j : ℕ, k + 1 ≤ j → N ≤ j → Even j →
       adm5 (step5^[j] ((c : ZMod 5), (d : ZMod 5))) →
       adm5 (mul5 (a : ZMod 5) (b : ZMod 5) (step5^[j] ((c : ZMod 5), (d : ZMod 5)))) →
       ∃ c₁ d₁ c₂ d₂ u₂ : ℤ, IsDeparture σ S c₁ d₁ 1 ∧ IsDeparture σ S c₂ d₂ u₂ ∧
         (c₁, d₁) ≠ (c₂, d₂) ∧ S ∣ c₁ - R * d₁ ∧ c₁ ≡ e [ZMOD 4] ∧
         σ * (c₁ * c₂ - 2 * d₁ * d₂) = g * (m ^ 2 + 2 * n ^ 2) ∧
-        σ * (d₁ * c₂ - d₂ * c₁) = 2 * g * m * n ∧ S * 1 * u₂ = g * |m ^ 2 - 2 * n ^ 2| := by
-    intro j hj hje hadm1 hadm2
+        σ * (d₁ * c₂ - d₂ * c₁) = 2 * g * m * n ∧ S * 1 * u₂ = g * |m ^ 2 - 2 * n ^ 2| ∧
+        (N : ℤ) < c₁ := by
+    intro j hj hjN hje hadm1 hadm2
     obtain ⟨ev', ov'⟩ := stepP_props hR j v ev hor
     obtain ⟨ew', -⟩ := stepP_props (m := 1) (R := R) (one_dvd _) j w ew (one_dvd _)
     obtain ⟨pv1, pv2⟩ := stepP_pos j v hc0 hdep.pos_d
@@ -338,7 +354,7 @@ lemma pair_of_mn {σ S R e c d f g m n : ℤ} (hσ : σ = 1 ∨ σ = -1) (hS : 0
     simp only [hv, hw] at hcr hdt
     rw [hcr0] at hcr
     rw [hdot0] at hdt
-    refine ⟨_, _, _, _, _, depv, depw, ?_, ov', ?_, ?_, ?_, ?_⟩
+    refine ⟨_, _, _, _, _, depv, depw, ?_, ov', ?_, ?_, ?_, ?_, ?_⟩
     · intro heq
       simp only [Prod.mk.injEq] at heq
       rw [heq.1, heq.2] at hcr
@@ -356,9 +372,13 @@ lemma pair_of_mn {σ S R e c d f g m n : ℤ} (hσ : σ = 1 ∨ σ = -1) (hS : 0
     · rw [hdt]; linear_combination g * (m ^ 2 + 2 * n ^ 2) * hσ2
     · rw [hcr]; linear_combination 2 * g * m * n * hσ2
     · rw [hfg, ht, abs_mul, abs_of_pos hf]; ring
+    · have := stepP_ge j v hc0 hdep.pos_d
+      have hjN' : (N : ℤ) ≤ j := by exact_mod_cast hjN
+      simp only [hv] at this
+      linarith
   -- choose `j` among three consecutive even values
-  set j₀ := 2 * (k + 1) with hj₀
-  have hev0 : Even j₀ := ⟨k + 1, by omega⟩
+  set j₀ := 2 * (k + 1) + 2 * N with hj₀
+  have hev0 : Even j₀ := ⟨k + 1 + N, by omega⟩
   have hn5 : ((step5^[j₀] ((c : ZMod 5), (d : ZMod 5))).1) ^ 2 -
       2 * ((step5^[j₀] ((c : ZMod 5), (d : ZMod 5))).2) ^ 2 =
       (c : ZMod 5) ^ 2 - 2 * (d : ZMod 5) ^ 2 := by
@@ -389,9 +409,23 @@ lemma pair_of_mn {σ S R e c d f g m n : ℤ} (hσ : σ = 1 ∨ σ = -1) (hS : 0
   rw [← hab5.1, ← hab5.2] at hvj
   rw [← Function.iterate_add_apply, ← Function.iterate_add_apply] at hvj
   rcases hvj with ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩
-  · exact key j₀ (by omega) hev0 h1 h2
-  · exact key (2 + j₀) (by omega) (by rw [hj₀]; exact ⟨k + 2, by omega⟩) h1 h2
-  · exact key (4 + j₀) (by omega) (by rw [hj₀]; exact ⟨k + 3, by omega⟩) h1 h2
+  · exact key j₀ (by omega) (by omega) hev0 h1 h2
+  · exact key (2 + j₀) (by omega) (by omega) (by rw [hj₀]; exact ⟨k + 2 + N, by omega⟩) h1 h2
+  · exact key (4 + j₀) (by omega) (by omega) (by rw [hj₀]; exact ⟨k + 3 + N, by omega⟩) h1 h2
+
+/-- **Sufficiency of Theorem 6.1 for a fixed departure `Z`**: the pair `P^j Z`, `P^j Z(m − n√2)²/f`. -/
+lemma pair_of_mn {σ S R e c d f g m n : ℤ} (hσ : σ = 1 ∨ σ = -1) (hS : 0 < S)
+    (hdep : IsDeparture σ S c d 1) (hor : S ∣ c - R * d) (hbit : c ≡ e [ZMOD 4])
+    (hR : S ∣ R ^ 2 - 2) (hfg : S = g * f) (hf : 0 < f)
+    (hm : Odd m) (hmn : IsCoprime m n) (hn0 : n ≠ 0) (hfm : f ∣ m - R * n)
+    (hg : IsCoprime (m - R * n) g) (h5 : σ * S % 5 = 1 ∨ σ * S % 5 = 4 → (5 : ℤ) ∣ m * n) :
+    ∃ c₁ d₁ c₂ d₂ u₂ : ℤ, IsDeparture σ S c₁ d₁ 1 ∧ IsDeparture σ S c₂ d₂ u₂ ∧
+      (c₁, d₁) ≠ (c₂, d₂) ∧ S ∣ c₁ - R * d₁ ∧ c₁ ≡ e [ZMOD 4] ∧
+      σ * (c₁ * c₂ - 2 * d₁ * d₂) = g * (m ^ 2 + 2 * n ^ 2) ∧
+      σ * (d₁ * c₂ - d₂ * c₁) = 2 * g * m * n ∧ S * 1 * u₂ = g * |m ^ 2 - 2 * n ^ 2| := by
+  obtain ⟨c₁, d₁, c₂, d₂, u₂, h1, h2, h3, h4, h5', h6, h7, h8, -⟩ :=
+    pair_of_mn_unbounded 0 hσ hS hdep hor hbit hR hfg hf hm hmn hn0 hfm hg h5
+  exact ⟨c₁, d₁, c₂, d₂, u₂, h1, h2, h3, h4, h5', h6, h7, h8⟩
 
 lemma isCoprime_d_S {σ S c d u : ℤ} (h : IsDeparture σ S c d u) : IsCoprime S d := by
   obtain ⟨a, b, hab⟩ := h.cop.pow_left (m := 2)
