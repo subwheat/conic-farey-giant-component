@@ -190,3 +190,6 @@ import ConicFarey
 #print axioms ConicFarey.cand_nat
 #print axioms ConicFarey.cand_unique
 #print axioms ConicFarey.cand_rad_dec
+#print axioms ConicFarey.herr_window
+#print axioms ConicFarey.eta_facts
+#print axioms ConicFarey.cand_level_sums
