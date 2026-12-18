@@ -261,3 +261,11 @@ import ConicFarey
 #print axioms ConicFarey.card_departures_eq
 #print axioms ConicFarey.mem_classRegion
 #print axioms ConicFarey.card_conicRegion_le_classRegion
+#print axioms ConicFarey.tendsto_departures_nu
+#print axioms ConicFarey.integral_Theta_eq
+#print axioms ConicFarey.integral_Theta_pos
+#print axioms ConicFarey.integral_Theta_neg
+#print axioms ConicFarey.Theta_ends_pos
+#print axioms ConicFarey.Theta_ends_neg
+#print axioms ConicFarey.Wstar_pos
+#print axioms ConicFarey.nuS_pos

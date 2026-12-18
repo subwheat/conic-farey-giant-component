@@ -80,3 +80,4 @@ import ConicFarey.AdmitClass
 import ConicFarey.ConicRegion
 import ConicFarey.ThetaInterval
 import ConicFarey.Counting
+import ConicFarey.Jacobian
