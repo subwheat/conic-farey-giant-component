@@ -292,3 +292,8 @@ import ConicFarey
 #print axioms ConicFarey.continuousOn_Fsigma
 #print axioms ConicFarey.Fsigma_strictMonoOn
 #print axioms ConicFarey.tendsto_Fsigma
+#print axioms ConicFarey.Ccount_mono
+#print axioms ConicFarey.tendsto_C_of_degreeLaw
+#print axioms ConicFarey.exists_Fsigma_eq
+#print axioms ConicFarey.tendsto_threshold_of_degreeLaw
+#print axioms ConicFarey.tendsto_threshold_N_of_degreeLaw

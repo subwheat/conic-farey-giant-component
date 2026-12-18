@@ -87,3 +87,4 @@ import ConicFarey.SubArc
 import ConicFarey.XCoord
 import ConicFarey.JointLaw
 import ConicFarey.Fsigma
+import ConicFarey.Threshold
