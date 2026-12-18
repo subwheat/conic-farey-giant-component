@@ -72,6 +72,7 @@ Build: `cd lean && lake build && lake env lean CheckPoisson.lean` (axioms: `prop
 | `ConicFarey/BaseRoot.lean` | Brick 4b-ii-b: `base_counts` (targets in a window vs. all targets, same Step 4 constant ⇒ base of the sandwich with ε ≥ 2e/(1−e)), `root_norm` (root window = J ⇒ ρ^k wgt r/#S = ρ^k), `tendsto_total_err` |
 | `ConicFarey/SandwichOn.lean` | Brick 4c-i: the sandwich with hypotheses only on the windows actually reached (`D 0 = {r}`, `D i = cand i`): `inside_out_upper_on/lower_on`, `sandwich_count_on`, `theta_sandwich_on` |
 | `ConicFarey/Lemma31.lean` | Brick 4c-ii: `lemma_3_1`, Lemma 3.1 assembled: from some n₀ on, the a priori bound (Step 2) for every k-set of blocks and `SandwichData` (Steps 1, 4, 5: chains, one contact per block, base counts, level sums, exact normalisation, error δ → 0) for every spread k-set ⇒ the number of occupied blocks is asymptotically Poisson(λc) |
+| `ConicFarey/ConcreteWindows.lean` | Brick 4d-i: the true windows `candBlock (2^b)`, radius `a w(class)/q'²`: one contact per block (`cand_unique`, from `block_unique`) and radius drop by η from a block to one g blocks further (`cand_rad_dec`, from `rad_ratio_le`); `hdec` of `SandwichData` is now asked only on reached windows (`succOn`, `theta_hlow_on`) |
 | `ConicFarey/MoebiusTwo.lean` | `cMoeb_eq`: `∑ μ(d)/d² = 6/π²` (from `L(1,2)L(μ,2) = 1` and `ζ(2) = π²/6`); `tendsto_primitive_sector_six`: limit `(β−α)/2 · 6/π²` | the constant `6/π²` |
 
 The probability space is a finite type with the uniform measure; no measure theory is used.

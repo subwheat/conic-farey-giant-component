@@ -26,10 +26,6 @@ namespace ConicFarey
 
 variable {α β : Type*}
 
-/-- The reached windows: the root at level `0`, the candidates of block `i` at level `i`. -/
-def reach (cand : ℕ → Finset α) (r : α) (i : ℕ) : Set α :=
-  if i = 0 then {r} else (cand i : Set α)
-
 /-- **What Steps 1–5 give for one spread set of `k` blocks.** -/
 def SandwichData (α : Type*) (S : Finset β) (E : β → Prop) (θ : β → ℝ) (k : ℕ) (ε Bk : ℝ) :
     Prop :=
@@ -37,7 +33,8 @@ def SandwichData (α : Type*) (S : Finset β) (E : β → Prop) (θ : β → ℝ
     (∀ i ≤ k, ∀ x ∈ reach cand r i, 0 ≤ w x) ∧
     (∀ t ∈ S, E t → ∃ f : ℕ → α, f 0 = r ∧ (∀ i ≤ k, |θ t - s (f i)| ≤ rad (f i)) ∧
       (∀ i < k, f (i + 1) ∈ cand (i + 1)) ∧ (∀ i < k, rad (f (i + 1)) ≤ η * rad (f i))) ∧
-    (∀ j x y, y ∈ cand (j + 1) → |s y - s x| ≤ (1 - η) * rad x → rad y ≤ η * rad x) ∧
+    (∀ j x y, x ∈ reach cand r j → y ∈ cand (j + 1) → |s y - s x| ≤ (1 - η) * rad x →
+      rad y ≤ η * rad x) ∧
     (∀ t ∈ S, ∀ j y y', y ∈ cand (j + 1) → y' ∈ cand (j + 1) → |θ t - s y| ≤ rad y →
       |θ t - s y'| ≤ rad y' → y = y') ∧
     (∀ t ∈ S, ∀ f : ℕ → α, f 0 = r → (∀ i ≤ k, |θ t - s (f i)| ≤ rad (f i)) →

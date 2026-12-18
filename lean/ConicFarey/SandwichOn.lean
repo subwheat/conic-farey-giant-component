@@ -6,7 +6,9 @@ import ConicFarey.BaseRoot
 `sandwich_count` asked for the level sums and the base counts at *every* `x`.  Only the
 windows reached from the root matter: here the hypotheses are asked on domains `D i`
 (`r ∈ D 0`, successors of `D i` in `D (i + 1)`), e.g. `D (i + 1) = cand (i + 1)`, the
-candidates of block `i`.  `theta_sandwich_on` is `theta_sandwich` with this restriction.
+candidates of block `i`.  `theta_sandwich_on` is `theta_sandwich` with this restriction; the
+`U⁻` successors are cut down to the reached windows (`succOn`), so that the decrease of radii
+is asked only there (`theta_hlow_on`).
 -/
 
 open Finset
@@ -110,38 +112,89 @@ theorem sandwich_count_on (S : Finset β) (E : β → Prop) [DecidablePred E]
   have hρw : 0 ≤ ρ ^ k * w r := mul_nonneg (pow_nonneg hρ k) hwr
   exact squeeze_rel (m := k) hε hε1 hρw hL hGm hGp hU
 
+/-- The reached windows: the root at level `0`, the candidates of block `i` at level `i`. -/
+def reach (cand : ℕ → Finset α) (r : α) (i : ℕ) : Set α :=
+  if i = 0 then {r} else (cand i : Set α)
+
+/-- Successors cut down to the reached windows (`∅` elsewhere). -/
+noncomputable def succOn (D : ℕ → Set α) (succ : ℕ → α → Finset α) (i : ℕ) (x : α) :
+    Finset α := by
+  classical exact if x ∈ D i then succ i x else ∅
+
+lemma succOn_of_mem {D : ℕ → Set α} {succ : ℕ → α → Finset α} {i : ℕ} {x : α} (hx : x ∈ D i) :
+    succOn D succ i x = succ i x := by
+  classical
+  unfold succOn; simp [hx]
+
+lemma mem_succOn {D : ℕ → Set α} {succ : ℕ → α → Finset α} {i : ℕ} {x y : α} :
+    y ∈ succOn D succ i x ↔ x ∈ D i ∧ y ∈ succ i x := by
+  classical
+  unfold succOn
+  split_ifs with h
+  · exact ⟨fun hy => ⟨h, hy⟩, fun hy => hy.2⟩
+  · simp [h]
+
+/-- **`hlow` for `θ` with the decrease of radii asked only on the reached windows.** -/
+theorem theta_hlow_on (cand : ℕ → Finset α) (s rad : α → ℝ) (θ : β → ℝ) {η : ℝ} (r : α)
+    (k : ℕ) (t : β) (E : Prop) [Decidable E]
+    (hdec : ∀ j x y, x ∈ reach cand r j → y ∈ cand (j + 1) → |s y - s x| ≤ (1 - η) * rad x →
+      rad y ≤ η * rad x)
+    (huniq : ∀ j y y', y ∈ cand (j + 1) → y' ∈ cand (j + 1) → |θ t - s y| ≤ rad y →
+      |θ t - s y'| ≤ rad y' → y = y')
+    (hE : ∀ f : ℕ → α, f 0 = r → (∀ i ≤ k, |θ t - s (f i)| ≤ rad (f i)) →
+      (∀ i < k, f (i + 1) ∈ cand (i + 1)) → E) :
+    phi (succOn (reach cand r) (succWin cand s rad (1 - η))) (InW θ s rad) k 0 r t ≤
+      if E then 1 else 0 := by
+  apply phi_le_indicator _ _ t E
+  · intro j x y hy hyin
+    obtain ⟨hx, hy⟩ := mem_succOn.1 hy
+    rw [mem_succWin] at hy
+    exact window_nest (hdec j x y hx hy.1 hy.2) hy.2 hyin
+  · intro j x y y' hy hy' h1 h2
+    have hy1 := ((mem_succWin _ _ _ _ _ _ _).1 (mem_succOn.1 hy).2).1
+    have hy1' := ((mem_succWin _ _ _ _ _ _ _).1 (mem_succOn.1 hy').2).1
+    exact huniq j y y' hy1 hy1' h1 h2
+  · intro f hf0 hin hsucc
+    exact hE f hf0 hin
+      (fun i hi => ((mem_succWin _ _ _ _ _ _ _).1 (mem_succOn.1 (hsucc i hi)).2).1)
+
 /-- **Brick 4c-i: the sandwich for `θ` on the reached windows**, normalised (`e' = 0`). -/
 theorem theta_sandwich_on (S : Finset β) (E : β → Prop) [DecidablePred E]
     (cand : ℕ → Finset α) (s rad : α → ℝ) (θ : β → ℝ) (w : α → ℝ) (r : α) {k : ℕ}
     {η ε ρ Bk : ℝ} (hε : 0 ≤ ε) (hε1 : ε ≤ 1) (hρ : 0 ≤ ρ) (hS : 0 < S.card)
-    (hw : ∀ i ≤ k, ∀ x ∈ (fun i => if i = 0 then {r} else (cand i : Set α)) i, 0 ≤ w x)
+    (hw : ∀ i ≤ k, ∀ x ∈ reach cand r i, 0 ≤ w x)
     (hchain : ∀ t ∈ S, E t → ∃ f : ℕ → α, f 0 = r ∧ (∀ i ≤ k, |θ t - s (f i)| ≤ rad (f i)) ∧
       (∀ i < k, f (i + 1) ∈ cand (i + 1)) ∧ (∀ i < k, rad (f (i + 1)) ≤ η * rad (f i)))
-    (hdec : ∀ j x y, y ∈ cand (j + 1) → |s y - s x| ≤ (1 - η) * rad x → rad y ≤ η * rad x)
+    (hdec : ∀ j x y, x ∈ reach cand r j → y ∈ cand (j + 1) → |s y - s x| ≤ (1 - η) * rad x →
+      rad y ≤ η * rad x)
     (huniq : ∀ t ∈ S, ∀ j y y', y ∈ cand (j + 1) → y' ∈ cand (j + 1) → |θ t - s y| ≤ rad y →
       |θ t - s y'| ≤ rad y' → y = y')
     (hE : ∀ t ∈ S, ∀ f : ℕ → α, f 0 = r → (∀ i ≤ k, |θ t - s (f i)| ≤ rad (f i)) →
       (∀ i < k, f (i + 1) ∈ cand (i + 1)) → E t)
-    (hbaseP : ∀ x ∈ (fun i => if i = 0 then {r} else (cand i : Set α)) k,
+    (hbaseP : ∀ x ∈ reach cand r k,
       ((S.filter (fun t => InW θ s rad k x t)).card : ℝ) ≤ (1 + ε) * w x)
-    (hbaseM : ∀ x ∈ (fun i => if i = 0 then {r} else (cand i : Set α)) k,
+    (hbaseM : ∀ x ∈ reach cand r k,
       (1 - ε) * w x ≤ ((S.filter (fun t => InW θ s rad k x t)).card : ℝ))
-    (hsumP : ∀ i < k, ∀ x ∈ (fun i => if i = 0 then {r} else (cand i : Set α)) i,
+    (hsumP : ∀ i < k, ∀ x ∈ reach cand r i,
       ∑ y ∈ succWin cand s rad (1 + η) i x, w y ≤ (1 + ε) * ρ * w x)
-    (hsumM : ∀ i < k, ∀ x ∈ (fun i => if i = 0 then {r} else (cand i : Set α)) i,
+    (hsumM : ∀ i < k, ∀ x ∈ reach cand r i,
       (1 - ε) * ρ * w x ≤ ∑ y ∈ succWin cand s rad (1 - η) i x, w y)
     (hnorm : ρ ^ k * w r / S.card = Bk) :
     |((S.filter E).card : ℝ) / S.card - Bk| ≤ ((1 + ε) ^ (k + 1) - 1) * Bk := by
-  set D : ℕ → Set α := fun i => if i = 0 then {r} else (cand i : Set α) with hDdef
-  have hr0 : r ∈ D 0 := by simp [hDdef]
+  set D : ℕ → Set α := reach cand r with hDdef
+  have hr0 : r ∈ D 0 := by simp [hDdef, reach]
   have hDs : ∀ c, ∀ i < k, ∀ x ∈ D i, ∀ y ∈ succWin cand s rad c i x, y ∈ D (i + 1) := by
     intro c i _ x _ y hy
-    simp only [hDdef, Nat.add_one_ne_zero, ite_false, Finset.mem_coe]
+    simp only [hDdef, reach, Nat.add_one_ne_zero, ite_false, Finset.mem_coe]
     exact ((mem_succWin _ _ _ _ _ _ _).1 hy).1
+  have hDM : ∀ i < k, ∀ x ∈ D i,
+      ∀ y ∈ succOn D (succWin cand s rad (1 - η)) i x, y ∈ D (i + 1) :=
+    fun i hi x hx y hy => hDs _ i hi x hx y (mem_succOn.1 hy).2
   have hwr : 0 ≤ w r := hw 0 (Nat.zero_le _) r hr0
-  have h := sandwich_count_on S E (succWin cand s rad (1 + η)) (succWin cand s rad (1 - η))
-    (InW θ s rad) (InW θ s rad) w r D D hε hε1 hρ hr0 hr0 (hDs _) (hDs _) hw hwr ?_ ?_
-    hbaseP hbaseM hsumP hsumM
+  have h := sandwich_count_on S E (succWin cand s rad (1 + η))
+    (succOn D (succWin cand s rad (1 - η)))
+    (InW θ s rad) (InW θ s rad) w r D D hε hε1 hρ hr0 hr0 (hDs _) hDM hw hwr ?_ ?_
+    hbaseP hbaseM hsumP (fun i hi x hx => by rw [succOn_of_mem hx]; exact hsumM i hi x hx)
   · have hSR : (0 : ℝ) < S.card := by exact_mod_cast hS
     have hBk : 0 ≤ Bk := by rw [← hnorm]; positivity
     have h' : |((S.filter E).card : ℝ) / S.card - ρ ^ k * w r / S.card| ≤
@@ -153,6 +206,6 @@ theorem theta_sandwich_on (S : Finset β) (E : β → Prop) [DecidablePred E]
     obtain ⟨f, hf0, hin, hcand, hd⟩ := hchain t ht hEt
     exact theta_hup cand s rad θ r k t f hf0 hin hcand hd
   · intro t ht
-    exact theta_hlow cand s rad θ r k t (E t) hdec (huniq t ht) (hE t ht)
+    exact theta_hlow_on cand s rad θ r k t (E t) hdec (huniq t ht) (hE t ht)
 
 end ConicFarey

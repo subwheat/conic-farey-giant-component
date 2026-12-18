@@ -186,3 +186,7 @@ import ConicFarey
 #print axioms ConicFarey.theta_sandwich_on
 #print axioms ConicFarey.SandwichData.rel
 #print axioms ConicFarey.lemma_3_1
+#print axioms ConicFarey.theta_hlow_on
+#print axioms ConicFarey.cand_nat
+#print axioms ConicFarey.cand_unique
+#print axioms ConicFarey.cand_rad_dec
