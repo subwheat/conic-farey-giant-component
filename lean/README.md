@@ -130,6 +130,7 @@ Build: `cd lean && lake build && lake env lean CheckPoisson.lean` (axioms: `prop
 | `ConicFarey/SplitPairs.lean` | §6, brick Q38: **sufficiency of Theorem 6.1 (case `q = g`) and `K_min(X, Y) ≤ 5S` for all labels**. `pair_of_vw` (the pair `ZB̄²`, `ZU²/f` becomes two departures, of depths `|Nm B|` and `|t|`, after a common even power of `P`); **`pair_of_split`**: for `m` odd, `gcd(m, n) = 1`, `n ≠ 0`, `f ∣ m − Rn` and `5 ∣ mn` when needed, two distinct departures, the first with label `(e, R)`, with `σZZ̄' = g(m + n√2)²` and `Suu' = g|m² − 2n²|` (no condition `gcd(m − Rn, g) = 1`); **`Kmin_le_five_all`**: for every squarefree trace `S` and every pair of labels `(e, R)`, `(e', R')`, two distinct departures with these labels and `K₁ ≤ 5S` (`g = gcd(S, R' − R)`, `f = S/g`; Corollary 6.2) |
 | `ConicFarey/GcdPairs.lean` | §6, brick Q39: **sufficiency half of Theorem 6.1 in full**. `exists_root_two`, `exists_avoiding_norm` (an element `Π` of norm `±r`, `r` with prime factors `≡ ±1 mod 8`, avoiding a chosen root at each prime of `r`), `isCoprime_mul'` (a product stays primitive when the factors avoid a common root at the primes of the norm); **`pair_of_split_gcd`**: the pair `ZB̄²Π²`, `ZU²Π²/f` for `m = r m₀`, `n = r n₀` (the primes of `r` moved into `W₁`, on the side that `W` avoids); **`classes_sufficiency`**: for two labels `(e, R)`, `(e', R')`, `g = gcd(S, R' − R)`, `f = S/g`, and `m, n` satisfying conditions (2)–(5) of Theorem 6.1, two distinct departures with these labels, `K₁ = g|mn|`, `σ(cc' − 2dd') = g(m² + 2n²)` and `Suu' = g|m² − 2n²|` |
 | `ConicFarey/Necessity.lean` | §6, brick Q40: **necessity half of Theorem 6.1, `q = g r²`**. `sq_of_three` (if `q y` and `q y'` are squares and no prime divides `q`, `y`, `y'`, then `q` is a square), `nec_contra` (evaluation at a square root of `2` modulo `p`); **`classes_necessity`**: for two departures of a squarefree trace, `σZZ̄' = g(rm + rn√2)²` with `g = gcd(S, q)` (the primes where the orientations agree, `pair_local`), `gcd(m, n) = 1`, `r > 0` prime to `f = S/g` with prime factors `≡ ±1 mod 8` (condition (4)), and `Suu' = g|(rm)² − 2(rn)²|`; without unique factorisation in `ℤ[√2]`; `classes_necessity_labels` (conditions (1)–(5) for two distinct departures with labels `(e, R)`, `(e', R')`, `g = gcd(S, R' − R)`); **`classes_iff`: Theorem 6.1 as stated** (two distinct departures with labels `X`, `Y` and `K₁ = K` exist iff `K = g|mn|` with `m`, `n` satisfying (2)–(5)) |
+| `ConicFarey/Unbounded.lean` | §6, brick Q41: **the last sentence of Theorem 6.1**. `IsDeparture.mulP6`, `label_mulP6`, `bit_mulP6`, `K1_mulP6`, `dot_mulP6`: multiplication by `P⁶ = 19601 + 13860√2` keeps departures, labels, bits, `K₁`, `cc' − 2dd'` and `Suu'`, and increases `c`; **`classes_unbounded`**: when conditions (2)–(5) hold, pairs with the prescribed labels and `K₁ = g\|mn\|` exist with both heights above any given `N` |
 | `ConicFarey/MoebiusTwo.lean` | `cMoeb_eq`: `∑ μ(d)/d² = 6/π²` (from `L(1,2)L(μ,2) = 1` and `ζ(2) = π²/6`); `tendsto_primitive_sector_six`: limit `(β−α)/2 · 6/π²` | the constant `6/π²` |
 
 The probability space is a finite type with the uniform measure; no measure theory is used.
@@ -172,7 +173,7 @@ base departure as the anchor `x₀`; `tendsto_V_sub_C`: `(V(K) − C(K))/N_S(X) 
 **The function `F_σ` of Theorem 1.3** is formalised with the properties stated after Theorem 1.2:
 continuous and strictly increasing from `0` to `1` on `[0, ∞)` (`Fsigma.lean`).
 
-**Theorem 4.2 (degree law) is formalised** (`degreeLawV` in `DegreeLaw.lean`):
+**Theorem 4.2 (degree law), vertex part, is formalised** (`degreeLawV` in `DegreeLaw.lean`):
 `V(⌊λX/log X⌋)/N_S(X) → F_σ(ν_S λ)` for every `λ > 0`, `V` the number of non-isolated departures.
 The proof follows the paper: the neighbours of a departure are its contacts in the sense of
 Lemma 3.1 with `a ≈ A(t) = λhX/(|Δ| q²(1 − 2θ²))` (`deg_sandwich` in `NeighbourContacts.lean`); on
@@ -237,7 +238,8 @@ Theorem 6.1 holds as stated: at `p ∣ S`, `p ∣ q` iff the orientations agree,
 `m ≡ ρ_p n mod p` (condition (3)); the prime factors of `q` outside `S` are `≡ ±1 mod 8`
 (`pair_local`, `pair_prime_outside`), and `q = g r²` with `r` prime to `f` (`classes_necessity`), so
 `σZZ̄' = g(rm + rn√2)²` exactly as in the paper: the necessity half of Theorem 6.1 is complete, and
-with the sufficiency half below, **Theorem 6.1 is formalised as stated** (`classes_iff`). There are exactly `2^{1+ω(S)}` labels and every label occurs
+with the sufficiency half below, **Theorem 6.1 is formalised as stated** (`classes_iff`), including its
+last sentence: infinitely many pairs, of unbounded heights (`classes_unbounded`). There are exactly `2^{1+ω(S)}` labels and every label occurs
 (`card_labels`, `labels_occur`). For `S = 7` the whole matrix of `K_min` between the four labels
 is proved, lower bounds and attained values (`Kmin_matrix_seven`). `K_min(X, X) = 5S` holds for
 infinitely many traces `S` (`Kmin_five_infinitely_often`). The sufficiency half of Theorem 6.1 is
@@ -251,6 +253,13 @@ the primes of `r = gcd(m, n)` by an element of norm `±r` (`exists_avoiding_norm
 `max_{X,Y} K_min(X, Y) = 5S` for infinitely many `S` (`Kmin_max_infinitely_often`). For the same root and different bits, `K_min(X, Y) = 5S` if
 `S ≡ ±1 mod 5` and `S` otherwise (`Kmin_same_root`).
 
-Not formalised: the error terms of §2 (Lemma 2.3 is formalised in limit form, so Proposition 2.4 and
-Theorem 1.1 are formalised without the `O(√X log X)`). Everything else that §§2–6 of the paper prove
-is formalised (in §6: Theorem 6.1, both halves, and Corollary 6.2 in full).
+Not formalised:
+* the error terms of §2 (Lemma 2.3 is formalised in limit form, and for sectors with error
+  `O(n log n)`; so Proposition 2.4 and Theorem 1.1 are formalised without the `O(√X log X)`);
+* in Theorem 4.2, the law of the degree beyond `P(deg ≥ 1)`: `degreeLawV` gives
+  `V(K)/N_S(X) → F_σ(ν_S λ)`, which is all that Theorem 4.3 and §5 use, but the joint law of
+  `((x, y), deg)` (mixed Poisson of parameter `2ν_S λ f_σ(x)/y`) is not formalised;
+* in Proposition 2.2, the real-analyticity of `θ ↦ x` (its monotonicity and derivative are formalised).
+
+Everything else that §§2–6 of the paper prove is formalised (in §6: Theorem 6.1, both halves and its
+last sentence, and Corollary 6.2 in full).

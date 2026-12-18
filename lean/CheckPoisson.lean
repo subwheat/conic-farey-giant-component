@@ -427,3 +427,4 @@ import ConicFarey
 #print axioms ConicFarey.classes_necessity
 #print axioms ConicFarey.classes_necessity_labels
 #print axioms ConicFarey.classes_iff
+#print axioms ConicFarey.classes_unbounded
