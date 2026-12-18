@@ -119,6 +119,7 @@ Build: `cd lean && lake build && lake env lean CheckPoisson.lean` (axioms: `prop
 | `ConicFarey/KminExamples.lean` | §6, brick Q27: **the bounds of Corollary 6.2 are attained**. `Kmin_seven`: `(13, 9, 1)` and `(251, 177, 7)` (trace `(1, 7)`, same label) have `K₁ = 21 = 3S`, and every departure with that label has `K₁ ≥ 21`; `Kmin_thirtyone`: `(191, 135, 1)` and `(2457, 1735, 23)` (trace `(1, 31)`, same label) have `K₁ = 155 = 5S`, and every departure with that label has `K₁ ≥ 155` |
 | `ConicFarey/TracePrime.lean` | §6, brick Q28: **`trace_prime_mod_eight`**: every prime factor of a trace is `≡ ±1 mod 8` (`2` is a square modulo `p`; Mathlib's `ZMod.exists_sq_eq_two_iff`) |
 | `ConicFarey/TraceExists.lean` | §6, brick Q29: **which `S` are traces**. `exists_norm_neg_prime` (a prime `p ≡ ±1 mod 8` is `2y² − x²`, by pigeonhole on `x ≡ ρy mod p`), `exists_norm_of_primes`, `zmod5_phase` (one of three consecutive steps of `P = 3 + 2√2` satisfies the condition at `5`), **`trace_exists`**: a squarefree `S > 0` with all prime factors `≡ ±1 mod 8` carries a departure of depth `u = 1`; **`trace_iff`**: a squarefree `S > 0` is a trace iff all its prime factors are `≡ ±1 mod 8` (last sentence of Corollary 6.2) |
+| `ConicFarey/LabelExists.lean` | §6, brick Q30: **every label occurs**. `orient_mul` (orientations multiply), `exists_iter_pos` (some `P^k` makes both coordinates positive, via the two real embeddings), `exists_oriented_norm` (a representation of `±S` with prescribed root `R` of `R² ≡ 2 mod S`), `zmod5_parity`, **`label_exists`**: for every root `R` of `R² ≡ 2 mod S` and every odd `e`, a departure `(c, d, 1)` of trace `S` with `S ∣ c − Rd` and `c ≡ e mod 4` |
 | `ConicFarey/MoebiusTwo.lean` | `cMoeb_eq`: `∑ μ(d)/d² = 6/π²` (from `L(1,2)L(μ,2) = 1` and `ζ(2) = π²/6`); `tendsto_primitive_sector_six`: limit `(β−α)/2 · 6/π²` | the constant `6/π²` |
 
 The probability space is a finite type with the uniform measure; no measure theory is used.
@@ -219,9 +220,10 @@ for `S = 7` (`K_min = 21`) and `S = 31` (`K_min = 155`) (`KminExamples.lean`). E
 trace is `≡ ±1 mod 8` (`trace_prime_mod_eight`), and conversely every squarefree `S > 0` whose prime
 factors are `≡ ±1 mod 8` carries a departure of depth `u = 1` (`trace_exists`): a squarefree `S` is a
 trace iff its prime factors are `≡ ±1 mod 8` (`trace_iff`, last sentence of Corollary 6.2), proved by
-pigeonhole and descent, without the arithmetic of `ℤ[√2]`.
+pigeonhole and descent, without the arithmetic of `ℤ[√2]`. Every label occurs, with depth `u = 1`
+(`label_exists`: labels are written `(e, R)` with `R² ≡ 2 mod S`, `ρ_p = R mod p`).
 
 Not formalised: the error term `O(√X log X)` of Theorem 1.1; in §6, the parts that use the arithmetic
 of `ℤ[√2]` (unique factorisation, primes above `p`, totally positive units): `q = g r²` with conditions
 (3) and (4), the sufficiency half of Theorem 6.1, the general upper bound `K_min ≤ 5S` and the
-existence of every label in Corollary 6.2.
+count `2^{1+ω(S)}` of the labels in Corollary 6.2.

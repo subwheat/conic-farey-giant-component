@@ -105,3 +105,4 @@ import ConicFarey.PairSquare
 import ConicFarey.KminExamples
 import ConicFarey.TracePrime
 import ConicFarey.TraceExists
+import ConicFarey.LabelExists

@@ -386,3 +386,6 @@ import ConicFarey
 #print axioms ConicFarey.exists_norm_of_primes
 #print axioms ConicFarey.trace_exists
 #print axioms ConicFarey.trace_iff
+#print axioms ConicFarey.exists_iter_pos
+#print axioms ConicFarey.exists_oriented_norm
+#print axioms ConicFarey.label_exists
