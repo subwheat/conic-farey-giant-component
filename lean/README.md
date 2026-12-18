@@ -124,6 +124,7 @@ Build: `cd lean && lake build && lake env lean CheckPoisson.lean` (axioms: `prop
 | `ConicFarey/PairLocal.lean` | §6, brick Q32: **Theorem 6.1 at the primes**. `mod_eight_of_dvd_norm`; **`pair_local`**: at `p ∣ S`, equal orientations give `p ∣ q`, opposite orientations give `p ∤ q` and `m ≡ ρn mod p` (condition (3)); **`pair_prime_outside`**: every prime factor of `q` outside `S` is `≡ ±1 mod 8` (condition (4) outside `S`) |
 | `ConicFarey/LabelCount.lean` | §6, brick Q33: **the labels of Corollary 6.2**. `label_of_departure` (every departure has a label `c ≡ x d`, `x² = 2` in `ZMod S`); **`card_sqrt_two`**: `2^{ω(S)}` square roots of `2` modulo a trace `S` (Chinese remainder theorem); **`card_labels`**: exactly `2^{1+ω(S)}` labels; **`labels_occur`**: every label occurs |
 | `ConicFarey/KminSeven.lean` | §6, brick Q34: **lower bounds between labels and the matrix for `S = 7`**. `same_root_lower` (`K₁ ≥ S` for the same root), `same_bit_lower` (`K₁ ≥ 3` for the same bit), `opposite_lower` (`K₁ ≥ 2` for opposite orientations at a prime of `S`); **`Kmin_matrix_seven`**: the matrix `(21 3 7 2; 3 21 2 7; 7 2 21 3; 2 7 3 21)` of the paper, lower bound and attained, for all 16 pairs of labels |
+| `ConicFarey/KminInfinite.lean` | §6, brick Q35: **`Kmin_five_infinitely_often`**: above every `N` there is a prime trace `S ≡ 1 mod 40` (`Nat.exists_prime_gt_modEq_one`, cyclotomic polynomials, in place of Dirichlet), it carries labels, and `K_min(X, X) = 5S` for each of its labels |
 | `ConicFarey/MoebiusTwo.lean` | `cMoeb_eq`: `∑ μ(d)/d² = 6/π²` (from `L(1,2)L(μ,2) = 1` and `ζ(2) = π²/6`); `tendsto_primitive_sector_six`: limit `(β−α)/2 · 6/π²` | the constant `6/π²` |
 
 The probability space is a finite type with the uniform measure; no measure theory is used.
@@ -231,7 +232,8 @@ Theorem 6.1 holds as stated: at `p ∣ S`, `p ∣ q` iff the orientations agree,
 `m ≡ ρ_p n mod p` (condition (3)); the prime factors of `q` outside `S` are `≡ ±1 mod 8`
 (`pair_local`, `pair_prime_outside`). There are exactly `2^{1+ω(S)}` labels and every label occurs
 (`card_labels`, `labels_occur`). For `S = 7` the whole matrix of `K_min` between the four labels
-is proved, lower bounds and attained values (`Kmin_matrix_seven`).
+is proved, lower bounds and attained values (`Kmin_matrix_seven`). `K_min(X, X) = 5S` holds for
+infinitely many traces `S` (`Kmin_five_infinitely_often`).
 
 Not formalised: the error term `O(√X log X)` of Theorem 1.1; in §6, the parts that use the arithmetic
 of `ℤ[√2]` (unique factorisation, primes above `p`, totally positive units): that `q/g` is a square

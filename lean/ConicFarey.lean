@@ -110,3 +110,4 @@ import ConicFarey.EqualLabels
 import ConicFarey.PairLocal
 import ConicFarey.LabelCount
 import ConicFarey.KminSeven
+import ConicFarey.KminInfinite

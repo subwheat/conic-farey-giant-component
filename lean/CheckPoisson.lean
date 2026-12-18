@@ -404,3 +404,4 @@ import ConicFarey
 #print axioms ConicFarey.same_bit_lower
 #print axioms ConicFarey.opposite_lower
 #print axioms ConicFarey.Kmin_matrix_seven
+#print axioms ConicFarey.Kmin_five_infinitely_often
