@@ -331,3 +331,14 @@ import ConicFarey
 #print axioms ConicFarey.frontier_integral
 #print axioms ConicFarey.frontier_lt
 #print axioms ConicFarey.frontier_symmDiff_pos
+#print axioms ConicFarey.Dist_eq_K1
+#print axioms ConicFarey.tau_sub_tau
+#print axioms ConicFarey.K1_le_of_Dist_le
+#print axioms ConicFarey.Dist_le_of_K1_le
+#print axioms ConicFarey.tauOf_lt
+#print axioms ConicFarey.tau_param
+#print axioms ConicFarey.c_param_ge
+#print axioms ConicFarey.nu_mul_FD
+#print axioms ConicFarey.nu_mul_one_sub_FD
+#print axioms ConicFarey.FD_eq_HD
+#print axioms ConicFarey.FD_eq_HS
