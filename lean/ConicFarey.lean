@@ -67,3 +67,5 @@ import ConicFarey.ChainBlocks
 import ConicFarey.AprioriBlocks
 import ConicFarey.RootErrLimit
 import ConicFarey.TrueSandwich
+import ConicFarey.ParamLimits
+import ConicFarey.Lemma31True

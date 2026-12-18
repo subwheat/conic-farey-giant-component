@@ -81,11 +81,20 @@ Build: `cd lean && lake build && lake env lean CheckPoisson.lean` (axioms: `prop
 | `ConicFarey/AprioriBlocks.lean` | Brick 4d-iii-c: `hapriori` for the weighted contacts: `blkExt` (blocks of `B` extended to a strictly increasing sequence), `slope_ne` (a fraction with a smaller denominator is not the reduced target), `apriori_weighted` (a weighted contact `|θ_t − y.2/y.1| ≤ a w(y)/y.1²`, `w ≤ w₁`, is a contact of radius `a w₁/Q²` ⇒ `#{t : B ⊆ img t}/#S ≤ (2(β−α+2)+1)/c₀ · (48 a w₁)^k` via `apriori_theta`), `apriori_sample` (the same for the targets of `sample`, blocks below `n₁`) |
 | `ConicFarey/RootErrLimit.lean` | Brick 4d-iii-c: the root error tends to 0: `rootErr_le` (`rootErr ≤ (4/J + A J(1+log H)/H)/(2 log 2)` for `D ≥ D₀`), `tendsto_rootErr` (`J → ∞`, `J log H/H → 0` ⇒ `rootErr → 0` uniformly in `D ≥ D₀`), `tendsto_rootErr_sqrt` (`J = ⌊√H⌋`) |
 | `ConicFarey/TrueSandwich.lean` | Brick 4d-iv-a: `SandwichData` for the true θ: targets `sample α β M a₀ b₀ n₁ n₂`, root `(0,0)` = window `J = [α, β]`, candidates `candBlock (2^b) u v` with `[u, v] = [α − (β−α), β + (β−α)]`, centre `y.2/y.1`, radius `a w(class)/y.1²` (`sTrue`, `radTrue`); `true_sandwich`: for one spread set of `k ≥ 1` blocks, `SandwichData` with `Bk = (2am)^k` for any `ε` above the level error `(1+η)²(1+levelErr) − 1` (`cand_level_sums`; upper sums near the edge of the box compared with a wider box), the root error `(1+η)²(1+eR) − 1` (`root_level_sums`) and the base error `2e'/(1−e')` (`cand_base`); chain, nesting, uniqueness from `chain_data` |
+| `ConicFarey/ParamLimits.lean` | Brick 4d-iv-b: the parameters at the scale `L = n²`: `J = sc = n`, gap `gOf n = 8(⌊log₂ n⌋+1)+2` (`gs_le`: `2 max(2, n⁸) + 1 ≤ 2^g`; `tendsto_gOf_div`: `g/L → 0`), `NOf λ n = ⌊λn²⌋₊` (`tendsto_NOf_div`: `N/L → λ`), `n₁Of N n = 2^N n⁶`; `rootErr_tail` (root error `≤ eROf` at every block `≥ g`, `tendsto_eROf`), `tendsto_levelErr` (radius `a/n²`), `tendsto_targetErr`, `tendsto_rootTargetErr`, `sample_card_ge` (`#targets ≥ c(β−α)/6 · (n₂+1)²`) |
+| `ConicFarey/Lemma31True.lean` | Brick 4d-iv-b: **Lemma 3.1 for the true θ** (`lemma_3_1_true`): targets `targetsOf` (one primitive class, `n₁ < q ≤ 2n₁`, slope in `[α, β)`), occupied blocks `blocksOf` (`b < ⌊λn²⌋₊` with a contact `|p/q − y.2/y.1| ≤ (a/n²) w(class y)/y.1²`, `y` primitive in the block `b`); `#{t : Z(t) = j}/#targets → e^{−2λam}(2λam)^j/j!`, `m = massOf M w = (6/π²)(Σw/#classes) log 2`. Uses `lemma_3_1_ev` (targets nonempty from some `n₀` on), `apriori_sample` and `true_sandwich` with `ε = epsOf → 0` |
 | `ConicFarey/MoebiusTwo.lean` | `cMoeb_eq`: `∑ μ(d)/d² = 6/π²` (from `L(1,2)L(μ,2) = 1` and `ζ(2) = π²/6`); `tendsto_primitive_sector_six`: limit `(β−α)/2 · 6/π²` | the constant `6/π²` |
 
 The probability space is a finite type with the uniform measure; no measure theory is used.
 
-## Still to formalise (in order)
+## Status
 
-1. Step 2, glue: the contacts of `θ` written as chains (first block `O(H_1²)`, targets `≍ R²`).
-2. Final glue: `hunif` for the true `θ` (apply `sandwich_count` with the windows `U^±` of `Windows`, block sums from `abs_paper_blockSum_sub_le` with `errW_sqrt_le_neg` (closed windows `U^±` squeezed between half-open ones), and the targets' proportion in a thin window), then instantiate `poisson_law` (blocks of `B` ↔ dyadic indices `j`, `IsContact` ↔ `IsContactR`, sample space `sample`).
+Lemma 3.1 is formalised for the true θ, with no `sorry` (`lemma_3_1_true` in
+`Lemma31True.lean`). The model: θ = p/q is a uniformly random reduced fraction of one primitive
+class mod `M` with `n₁ < q ≤ 2n₁` (`n₁ = 2^N n⁶`) and slope in `[α, β)`; a dyadic block
+`b < N = ⌊λL⌋₊` (`L = n²`) is occupied when θ has a contact `|θ − y.2/y.1| ≤ (a/L) w(class y)/y.1²`
+with a primitive `y` of that block; then the number of occupied blocks is asymptotically
+Poisson with mean `2λam`, `m = (6/π²)(Σ_κ w(κ)/#classes) log 2`.
+
+Not formalised: the rest of the paper (threshold theorem, corollaries), and the comparison of
+this discrete model with the wording of the paper's statement.

@@ -208,3 +208,8 @@ import ConicFarey
 #print axioms ConicFarey.tendsto_rootErr
 #print axioms ConicFarey.tendsto_rootErr_sqrt
 #print axioms ConicFarey.true_sandwich
+#print axioms ConicFarey.lemma_3_1_true
+#print axioms ConicFarey.lemma_3_1_ev
+#print axioms ConicFarey.tendsto_levelErr
+#print axioms ConicFarey.tendsto_targetErr
+#print axioms ConicFarey.sample_card_ge
