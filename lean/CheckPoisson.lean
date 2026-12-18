@@ -195,3 +195,6 @@ import ConicFarey
 #print axioms ConicFarey.cand_level_sums
 #print axioms ConicFarey.root_rel
 #print axioms ConicFarey.root_level_sums
+#print axioms ConicFarey.mem_sample
+#print axioms ConicFarey.card_targets_window
+#print axioms ConicFarey.abs_targets_window_sub_le
