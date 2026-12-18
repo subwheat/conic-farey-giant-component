@@ -361,3 +361,8 @@ import ConicFarey
 #print axioms ConicFarey.FJ_frontier
 #print axioms ConicFarey.tendsto_VJ_frontier
 #print axioms ConicFarey.tendsto_symmDiff_frontier
+#print axioms ConicFarey.inter_comp_le
+#print axioms ConicFarey.inter_comp_ge
+#print axioms ConicFarey.tendsto_FJ_scale
+#print axioms ConicFarey.VD_sub_CD_le_gen
+#print axioms ConicFarey.tendsto_inter_components
