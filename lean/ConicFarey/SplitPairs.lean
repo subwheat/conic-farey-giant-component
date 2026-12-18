@@ -53,7 +53,7 @@ lemma pair_of_vw {σ S R e f g m n Nb v₁ v₂ c' d' t : ℤ} (hσ : σ = 1 ∨
     (hc' : f * Nb ^ 2 * c' = (m ^ 2 + 2 * n ^ 2) * v₁ + 2 * (-2 * m * n) * v₂)
     (hd' : f * Nb ^ 2 * d' = (-2 * m * n) * v₁ + (m ^ 2 + 2 * n ^ 2) * v₂)
     (hk0 : S * |Nb| * |t| = g * |m ^ 2 - 2 * n ^ 2|) (hg0 : g ≠ 0)
-    (hm : Odd m) (hmn : IsCoprime m n) (hn0 : n ≠ 0)
+    (hm : Odd m) (hmn5 : ¬ ((5 : ℤ) ∣ m ∧ (5 : ℤ) ∣ n)) (hn0 : n ≠ 0)
     (h5 : σ * S % 5 = 1 ∨ σ * S % 5 = 4 → (5 : ℤ) ∣ m * n) :
     ∃ c₁ d₁ c₂ d₂ u₂ : ℤ, IsDeparture σ S c₁ d₁ |Nb| ∧ IsDeparture σ S c₂ d₂ u₂ ∧
       (c₁, d₁) ≠ (c₂, d₂) ∧ S ∣ c₁ - R * d₁ ∧ c₁ * |Nb| ≡ e [ZMOD 4] ∧
@@ -206,7 +206,7 @@ lemma pair_of_vw {σ S R e f g m n Nb v₁ v₂ c' d' t : ℤ} (hσ : σ = 1 ∨
       rintro ⟨h1, h2⟩
       have d1 : (5 : ℤ) ∣ m := by exact_mod_cast (ZMod.intCast_zmod_eq_zero_iff_dvd m 5).1 h1
       have d2 : (5 : ℤ) ∣ n := by exact_mod_cast (ZMod.intCast_zmod_eq_zero_iff_dvd n 5).1 h2
-      exact hp5.not_isUnit (hmn.isUnit_of_dvd' d1 d2))
+      exact hmn5 ⟨d1, d2⟩)
     (by
       intro hsq
       rw [hn5, hN5] at hsq
@@ -267,7 +267,7 @@ theorem pair_of_split {σ S R e f g m n : ℤ} (hσ : σ = 1 ∨ σ = -1) (hS : 
   subst hσσ
   have hdep := hdep'
   obtain ⟨v₁, v₂, c', d', t, hv1, ev0, copv, posv0, orv, -, ew0, hto, copw, posw0, hdot0, hcr0,
-    hc', hd', hk0⟩ := pair_BU_alg hσ hdep hor hR hfg hf hgf hm' hn' hm hmn hfm hB hU hB'
+    hc', hd', hk0, -⟩ := pair_BU_alg hσ hdep hor hR hfg hf hgf hm' hn' hm hmn hfm hB hU hB'
   have bitv : v₁ * |Nb| ≡ e [ZMOD 4] := by
     have h1 : v₁ * |Nb| ≡ Q * c [ZMOD 4] :=
       Int.modEq_iff_dvd.2 ⟨b₁ * b₂ * d * |Nb|, by rw [hv1, hQ]; ring⟩
@@ -278,7 +278,8 @@ theorem pair_of_split {σ S R e f g m n : ℤ} (hσ : σ = 1 ∨ σ = -1) (hS : 
   have h5N : ¬ (5 : ℤ) ∣ Nb := fun h => h5S ((hB 5 Nat.prime_five (by exact_mod_cast h)).trans hgS)
   obtain ⟨c₁, d₁, c₂, d₂, u₂', h1, h2, h3, h4, h5', h6, h7', h8'⟩ :=
     pair_of_vw hσ h7 hR hNo h5N h5S ev0 copv posv0 orv bitv ew0 hto copw posw0 hdot0 hcr0
-      hc' hd' hk0 hg0 hm hmn hn0 h5
+      hc' hd' hk0 hg0 hm
+      (fun h => (Int.prime_ofNat_iff.2 Nat.prime_five).not_isUnit (hmn.isUnit_of_dvd' h.1 h.2)) hn0 h5
   exact ⟨c₁, d₁, |Nb|, c₂, d₂, u₂', h1, h2, h3, h4, h5', h6, h7', h8'⟩
 
 /-- **`K_min(X, Y) ≤ 5S` for every pair of labels** `(e, R)`, `(e', R')` of a squarefree trace `S`

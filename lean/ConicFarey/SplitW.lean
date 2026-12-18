@@ -208,7 +208,8 @@ lemma pair_BU_alg {σ S R c d f g b₁ b₂ u₁ u₂ m n : ℤ} (hσ : σ = 1 �
       σ * (v₂ * c' - d' * v₁) = 2 * g * m * n ∧
       f * (b₁ ^ 2 - 2 * b₂ ^ 2) ^ 2 * c' = (m ^ 2 + 2 * n ^ 2) * v₁ + 2 * (-2 * m * n) * v₂ ∧
       f * (b₁ ^ 2 - 2 * b₂ ^ 2) ^ 2 * d' = (-2 * m * n) * v₁ + (m ^ 2 + 2 * n ^ 2) * v₂ ∧
-      S * |b₁ ^ 2 - 2 * b₂ ^ 2| * |t| = g * |m ^ 2 - 2 * n ^ 2| := by
+      S * |b₁ ^ 2 - 2 * b₂ ^ 2| * |t| = g * |m ^ 2 - 2 * n ^ 2| ∧
+      (∀ p : ℕ, p.Prime → (p : ℤ) ∣ g → ¬ (p : ℤ) ∣ c' + d' * R) := by
   have hσ2 : σ * σ = 1 := by rcases hσ with rfl | rfl <;> norm_num
   have hf0 : f ≠ 0 := hf.ne'
   have hfS : f ∣ S := hfg ▸ dvd_mul_left f g
@@ -312,7 +313,7 @@ lemma pair_BU_alg {σ S R c d f g b₁ b₂ u₁ u₂ m n : ℤ} (hσ : σ = 1 �
     linear_combination (2 * g * f * m * n) * hσ2
   refine ⟨(b₁ ^ 2 + 2 * b₂ ^ 2) * c + 2 * (-2 * b₁ * b₂) * d,
     (-2 * b₁ * b₂) * c + (b₁ ^ 2 + 2 * b₂ ^ 2) * d, c', d', t, rfl, ?_, ?_, ?_, ?_, hNBodd,
-    ?_, hodd_t, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+    ?_, hodd_t, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · -- norm of `v`
     have e : ((b₁ ^ 2 + 2 * b₂ ^ 2) * c + 2 * (-2 * b₁ * b₂) * d) ^ 2 -
         2 * ((-2 * b₁ * b₂) * c + (b₁ ^ 2 + 2 * b₂ ^ 2) * d) ^ 2 =
@@ -477,5 +478,30 @@ lemma pair_BU_alg {σ S R c d f g b₁ b₂ u₁ u₂ m n : ℤ} (hσ : σ = 1 �
       hm, hn']
     ring
   · rw [hNW, ht, hfg, abs_mul, abs_mul, abs_of_pos hf]; ring
+  · -- `w` keeps the orientation of `Z` at the primes of `g`
+    intro p hp hpg h
+    have hpZ : Prime (p : ℤ) := Nat.prime_iff_prime_int.mp hp
+    have hpS : (p : ℤ) ∣ S := hpg.trans hgS
+    have hp2 : ¬ (p : ℤ) ∣ 2 := fun h2 => hpZ.not_isUnit (hSodd.isUnit_of_dvd' hpS h2)
+    have hkey : (p : ℤ) ∣ (c + d * R) * (u₁ + u₂ * R) ^ 2 := by
+      have e : (c + d * R) * (u₁ + u₂ * R) ^ 2 = f * (c' + d' * R) +
+          (R ^ 2 - 2) * (d * (2 * u₁ * u₂) + (c + d * R) * u₂ ^ 2) := by
+        linear_combination hc' + R * hd'
+      rw [e]
+      exact dvd_add (Dvd.dvd.mul_left h f) (Dvd.dvd.mul_right (hpS.trans hR) _)
+    rcases hpZ.dvd_or_dvd hkey with h1 | h1
+    · have h2c : (p : ℤ) ∣ 2 * c := by
+        have := dvd_add h1 (hpS.trans hor)
+        rwa [show c + d * R + (c - R * d) = 2 * c by ring] at this
+      have hpc := (hpZ.dvd_or_dvd h2c).resolve_left hp2
+      have hpdR : (p : ℤ) ∣ d * R := by
+        have := dvd_sub h1 hpc
+        rwa [show c + d * R - c = d * R by ring] at this
+      have hpR : ¬ (p : ℤ) ∣ R := fun hR' => hp2 (by
+        have := dvd_sub (dvd_pow hR' two_ne_zero) (hpS.trans hR)
+        rwa [show R ^ 2 - (R ^ 2 - 2) = 2 by ring] at this)
+      have hpd := (hpZ.dvd_or_dvd hpdR).resolve_right hpR
+      exact hpZ.not_isUnit (hdep.cop.isUnit_of_dvd' hpc hpd)
+    · exact hU p hp hpg (hpZ.dvd_of_dvd_pow h1)
 
 end ConicFarey

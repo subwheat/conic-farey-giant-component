@@ -420,3 +420,6 @@ import ConicFarey
 #print axioms ConicFarey.pair_of_vw
 #print axioms ConicFarey.pair_of_split
 #print axioms ConicFarey.Kmin_le_five_all
+#print axioms ConicFarey.exists_avoiding_norm
+#print axioms ConicFarey.pair_of_split_gcd
+#print axioms ConicFarey.classes_sufficiency
