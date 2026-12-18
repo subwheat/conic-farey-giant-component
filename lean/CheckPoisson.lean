@@ -216,3 +216,12 @@ import ConicFarey
 #print axioms ConicFarey.card_blocks_eq_ncard
 #print axioms ConicFarey.contactSet_eq_contacts
 #print axioms ConicFarey.ncard_contactSet_mono
+#print axioms ConicFarey.tendsto_NaOf_div
+#print axioms ConicFarey.tendsto_gaOf_div
+#print axioms ConicFarey.tendsto_levelErr_sc
+#print axioms ConicFarey.tendsto_targetErr_paper
+#print axioms ConicFarey.tendsto_rootTargetErr_paper
+#print axioms ConicFarey.sample_card_ge'
+#print axioms ConicFarey.ev_Y_L
+#print axioms ConicFarey.ev_height
+#print axioms ConicFarey.ev_ratio
