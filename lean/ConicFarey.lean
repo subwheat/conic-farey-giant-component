@@ -62,3 +62,4 @@ import ConicFarey.ConcreteWindows
 import ConicFarey.UniformWindow
 import ConicFarey.RootLevel
 import ConicFarey.TargetWindow
+import ConicFarey.TargetBase

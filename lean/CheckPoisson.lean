@@ -198,3 +198,6 @@ import ConicFarey
 #print axioms ConicFarey.mem_sample
 #print axioms ConicFarey.card_targets_window
 #print axioms ConicFarey.abs_targets_window_sub_le
+#print axioms ConicFarey.cand_base
+#print axioms ConicFarey.sample_rel_le
+#print axioms ConicFarey.sample_root_rel
