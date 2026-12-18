@@ -26,7 +26,7 @@ pdf:
 	cd paper && pdflatex -interaction=nonstopmode main.tex > /dev/null && pdflatex -interaction=nonstopmode main.tex > /dev/null
 
 sums:
-	find . -type f ! -path './.git/*' ! -name SHA256SUMS ! -path './paper/main.aux' ! -path './paper/main.log' ! -path './paper/main.out' ! -path './paper/main.toc' | sort | xargs sha256sum > SHA256SUMS
+	find . -type f ! -path './.git/*' ! -path './lean/.lake/*' ! -name SHA256SUMS ! -path './paper/main.aux' ! -path './paper/main.log' ! -path './paper/main.out' ! -path './paper/main.toc' | sort | xargs sha256sum > SHA256SUMS
 
 clean:
 	rm -f paper/*.aux paper/*.log paper/*.out paper/*.toc
