@@ -118,6 +118,7 @@ Build: `cd lean && lake build && lake env lean CheckPoisson.lean` (axioms: `prop
 | `ConicFarey/PairSquare.lean` | §6, brick Q26: **the elementary part of Theorem 6.1**. `trace_mod_eight` (`σS ≡ 7 mod 8`), `square_form` (rational parametrisation of `a² − 2b² = k²`), **`pair_square`**: for two departures of the same trace, `σ(cc' − 2dd') = q(m² + 2n²)`, `σ(dc' − d'c) = 2qmn`, `Suu' = q|m² − 2n²|` with `q > 0`, `m` odd, `gcd(m, n) = 1` (that is `σZZ̄' = q(m + n√2)²`); `K1_pair` (`K₁ = q|mn|`, condition (1)), `pair_mod_four` (`m² > 2n²` iff `cu ≡ c'u' mod 4`, condition (2)), `pair_five` (`σS ≡ ±1 mod 5` ⇒ `5 ∣ mn`, condition (5)), **`equal_labels_lower`**: two distinct departures with equal labels have `S ∣ q` and `K₁ ≥ 3S`, and `K₁ ≥ 5S` if `σS ≡ ±1 mod 5` |
 | `ConicFarey/KminExamples.lean` | §6, brick Q27: **the bounds of Corollary 6.2 are attained**. `Kmin_seven`: `(13, 9, 1)` and `(251, 177, 7)` (trace `(1, 7)`, same label) have `K₁ = 21 = 3S`, and every departure with that label has `K₁ ≥ 21`; `Kmin_thirtyone`: `(191, 135, 1)` and `(2457, 1735, 23)` (trace `(1, 31)`, same label) have `K₁ = 155 = 5S`, and every departure with that label has `K₁ ≥ 155` |
 | `ConicFarey/TracePrime.lean` | §6, brick Q28: **`trace_prime_mod_eight`**: every prime factor of a trace is `≡ ±1 mod 8` (`2` is a square modulo `p`; Mathlib's `ZMod.exists_sq_eq_two_iff`) |
+| `ConicFarey/TraceExists.lean` | §6, brick Q29: **which `S` are traces**. `exists_norm_neg_prime` (a prime `p ≡ ±1 mod 8` is `2y² − x²`, by pigeonhole on `x ≡ ρy mod p`), `exists_norm_of_primes`, `zmod5_phase` (one of three consecutive steps of `P = 3 + 2√2` satisfies the condition at `5`), **`trace_exists`**: a squarefree `S > 0` with all prime factors `≡ ±1 mod 8` carries a departure of depth `u = 1`; **`trace_iff`**: a squarefree `S > 0` is a trace iff all its prime factors are `≡ ±1 mod 8` (last sentence of Corollary 6.2) |
 | `ConicFarey/MoebiusTwo.lean` | `cMoeb_eq`: `∑ μ(d)/d² = 6/π²` (from `L(1,2)L(μ,2) = 1` and `ζ(2) = π²/6`); `tendsto_primitive_sector_six`: limit `(β−α)/2 · 6/π²` | the constant `6/π²` |
 
 The probability space is a finite type with the uniform measure; no measure theory is used.
@@ -215,9 +216,12 @@ arithmetic of `ℤ[√2]`), and conditions (1), (2), (5) of Theorem 6.1 follow (
 `pair_mod_four`, `pair_five`). For equal labels this gives the lower bounds of Corollary 6.2:
 `K_min(X, X) ≥ 3S`, and `≥ 5S` when `S ≡ ±1 mod 5` (`equal_labels_lower`); both bounds are attained,
 for `S = 7` (`K_min = 21`) and `S = 31` (`K_min = 155`) (`KminExamples.lean`). Every prime factor of a
-trace is `≡ ±1 mod 8` (`trace_prime_mod_eight`).
+trace is `≡ ±1 mod 8` (`trace_prime_mod_eight`), and conversely every squarefree `S > 0` whose prime
+factors are `≡ ±1 mod 8` carries a departure of depth `u = 1` (`trace_exists`): a squarefree `S` is a
+trace iff its prime factors are `≡ ±1 mod 8` (`trace_iff`, last sentence of Corollary 6.2), proved by
+pigeonhole and descent, without the arithmetic of `ℤ[√2]`.
 
 Not formalised: the error term `O(√X log X)` of Theorem 1.1; in §6, the parts that use the arithmetic
 of `ℤ[√2]` (unique factorisation, primes above `p`, totally positive units): `q = g r²` with conditions
-(3) and (4), the sufficiency half of Theorem 6.1, the upper bounds `K_min ≤ 5S` and the existence of
-every label in Corollary 6.2.
+(3) and (4), the sufficiency half of Theorem 6.1, the general upper bound `K_min ≤ 5S` and the
+existence of every label in Corollary 6.2.

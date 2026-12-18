@@ -104,3 +104,4 @@ import ConicFarey.Frontier30Loc
 import ConicFarey.PairSquare
 import ConicFarey.KminExamples
 import ConicFarey.TracePrime
+import ConicFarey.TraceExists

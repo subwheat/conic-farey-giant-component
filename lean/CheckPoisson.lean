@@ -382,3 +382,7 @@ import ConicFarey
 #print axioms ConicFarey.Kmin_seven
 #print axioms ConicFarey.Kmin_thirtyone
 #print axioms ConicFarey.trace_prime_mod_eight
+#print axioms ConicFarey.exists_norm_neg_prime
+#print axioms ConicFarey.exists_norm_of_primes
+#print axioms ConicFarey.trace_exists
+#print axioms ConicFarey.trace_iff

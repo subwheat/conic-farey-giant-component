@@ -14,7 +14,7 @@ namespace ConicFarey
 /-- Every prime factor of a trace is `≡ ±1 mod 8` (`2` is a square modulo `p`). -/
 theorem trace_prime_mod_eight {σ S c d u : ℤ} (h : IsDeparture σ S c d u)
     {p : ℕ} (hp : p.Prime) (hpS : (p : ℤ) ∣ S) : p % 8 = 1 ∨ p % 8 = 7 := by
-  haveI := Fact.mk hp
+  have := Fact.mk hp
   have hp2 : p ≠ 2 := by
     rintro rfl
     exact (Int.not_even_iff_odd.2 (trace_odd h).1)
