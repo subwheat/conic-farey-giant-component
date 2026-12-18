@@ -110,6 +110,7 @@ Build: `cd lean && lake build && lake env lean CheckPoisson.lean` (axioms: `prop
 | `ConicFarey/DegreeLaw.lean` | §4, brick Q18: **Theorem 4.2 (degree law) and Theorem 4.3 without hypothesis**. The grid boxes (`θ`-strips `[θᵢ, θᵢ + h)`, admitted classes `κ`, slices `k/n ≤ q² C_max/(w(κ) X) < (k + 1)/n`): `boxT_law` (law of a box, from `box_isolated_abs`), `boxT_disjoint` (the boxes are disjoint), `strip_lower_plus`/`strip_lower_minus` (sum over a strip), `integral_Theta_le_inner` (the ends of `Θ`); `box_mixture`: eventually `V/X ≥ ν_S F_σ(ν_S λ) − δ` and `(N_S − V)/X ≥ ν_S(1 − F_σ(ν_S λ)) − δ`; **`degreeLawV`**: `V(⌊λX/log X⌋)/N_S(X) → F_σ(ν_S λ)`; **`tendsto_threshold`**: `K_r(X) log X/X → F_σ⁻¹(r)/ν_S`, **`tendsto_threshold_N`**: `N_S(X) K_r(X) log X/X² → F_σ⁻¹(r)` |
 | `ConicFarey/FPlus.lean` | §5, brick Q19: **the analytic identities of §5** (`σ = +`). The angle `φ = arcsin(√2τ)`: `xPhi` (`x = (1 − sin φ/√2)/2`), `Bfun_xPhi` (`B = cos φ`), `integral_comp_xPhi` (`f₊(x) dx = (2/π) dφ`); `Fplus_eq`, **`Fplus_eq_HS`**: `F₊(ν_S λ) = H_S(λ) = 1 − (2/π)∫₀^{π/2} E₂(β_S λ/cos φ) dφ`, `β_S = 8√2 ν_S/π`; **`integral_sin_two_mul`** (`∫₀^{π/2} g(sin 2φ) = ∫₀^{π/2} g(cos φ)`) and **`HD_eq`** (`H_D(μ) = H_S(μ/√2)`, the factor `√2` of Corollary 5.1); `D_eq` (`D = 2K₁(τ + τ′)`); `two_sin_le_one_iff` (`2 sin φ ≤ 1 ⟺ φ ≤ π/6`); **`frontier_integral`** (`(2/π)[∫₀^{π/6} P + ∫_{π/6}^{π/2} P(|2φ − π/2|)] = (r + 3B_r)/2`), **`frontier_lt`** (`B_r < r/3`), `frontier_symmDiff_pos` (`2(r − I_r) > 0`) |
 | `ConicFarey/DGraph.lean` | §5, brick Q20: **the graph `G^D_μ`** (`Dist`: `D(x, x′) = |d²c′² − d′²c²|/(cc′)`, `graphD`, `degD`, `VDcount`). `Dist_eq_K1` (`D = 2K₁(τ + τ′)`), `tau_sub_tau` (`|τ − τ′| = 2K₁/(cc′)`), the vertex sandwich `K1_le_of_Dist_le`/`Dist_le_of_K1_le` (at a vertex of large `c`, a `D`-edge is a `K₁`-edge of threshold `≈ μ/(4τ)` and conversely), `tauOf_lt` (`τ(θ)` increasing for `σ = +`), `tau_param` (`d/c = τ(p/q)`), `c_param_ge`; the limit function `FD` (`F_D(μ) = ∫_{I₊} f₊(1 − E₂(2ν_S μ f₊(x)/(4(1 − 2x))))`), `nu_mul_FD`/`nu_mul_one_sub_FD` (as integrals over `Θ` with `λ(θ) = μ/(4τ(θ))`), **`FD_eq_HD`**, **`FD_eq_HS`** (`F_D(μ) = H_S(μ/√2)`) |
+| `ConicFarey/DegreeLawD.lean` | §5, brick Q21: **the degree law of `G^D_μ` (Corollary 5.1, degree part)**. `lamHi`/`lamLo` (the `K₁`-thresholds `μ/(2(2τ(θᵢ) − h))` and `μ/(2(2τ(θᵢ + h) + h))` of a strip), `boxD_law` (law of a grid box for `G^D_μ`, from `boxT_law` at the two thresholds and the vertex sandwich), `boxD_mixture` (the sum over the grid), **`degreeLawVD`**: `V_D(μX/log X)/N_S(X) → F_D(μ)`, **`tendsto_VD_HS`**: `V_D(μX/log X)/N_S(X) → H_S(μ/√2)` |
 | `ConicFarey/MoebiusTwo.lean` | `cMoeb_eq`: `∑ μ(d)/d² = 6/π²` (from `L(1,2)L(μ,2) = 1` and `ζ(2) = π²/6`); `tendsto_primitive_sector_six`: limit `(β−α)/2 · 6/π²` | the constant `6/π²` |
 
 The probability space is a finite type with the uniform measure; no measure theory is used.
@@ -174,5 +175,10 @@ disjoint, their sum is a Riemann sum (`riemann_param`, `ysum_lower`, `ysum_upper
 (`Fplus_eq_HS`), the `sin 2φ` form of the `D`-graph limit equals `H_S(μ/√2)` (`HD_eq`), the integral
 `(r + 3B_r)/2` of the `30°` frontier (`frontier_integral`) and `B_r < r/3` (`frontier_lt`).
 
-Not formalised: the error term `O(√X log X)` of Theorem 1.1; in §5, the graph statements of
-Corollaries 5.1 and 5.2 (the degree law of the `D`-graph and the two components); §6 (classes).
+**§5, Corollary 5.1, degree part** (`tendsto_VD_HS` in `DegreeLawD.lean`): for `σ = +` and
+`μ > 0`, `V_D(μX/log X)/N_S(X) → H_S(μ/√2)`, with `V_D` the number of non-isolated departures of the
+graph `G^D_μ` (edges `D = |d²c′² − d′²c²|/(cc′) ≤ μX/log X`).
+
+Not formalised: the error term `O(√X log X)` of Theorem 1.1; in §5, the component and threshold
+parts of Corollary 5.1 (`C_D ≥ V_D − o(N_S)`, `Q_D(r) ~ √2 K_r`) and the graph part of
+Corollary 5.2; §6 (classes).

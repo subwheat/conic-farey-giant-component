@@ -96,3 +96,4 @@ import ConicFarey.Riemann
 import ConicFarey.DegreeLaw
 import ConicFarey.FPlus
 import ConicFarey.DGraph
+import ConicFarey.DegreeLawD

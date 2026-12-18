@@ -342,3 +342,7 @@ import ConicFarey
 #print axioms ConicFarey.nu_mul_one_sub_FD
 #print axioms ConicFarey.FD_eq_HD
 #print axioms ConicFarey.FD_eq_HS
+#print axioms ConicFarey.boxD_law
+#print axioms ConicFarey.boxD_mixture
+#print axioms ConicFarey.degreeLawVD
+#print axioms ConicFarey.tendsto_VD_HS
