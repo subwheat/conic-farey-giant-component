@@ -400,3 +400,7 @@ import ConicFarey
 #print axioms ConicFarey.card_labels
 #print axioms ConicFarey.label_of_departure
 #print axioms ConicFarey.labels_occur
+#print axioms ConicFarey.same_root_lower
+#print axioms ConicFarey.same_bit_lower
+#print axioms ConicFarey.opposite_lower
+#print axioms ConicFarey.Kmin_matrix_seven
