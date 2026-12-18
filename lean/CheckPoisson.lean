@@ -321,3 +321,13 @@ import ConicFarey
 #print axioms ConicFarey.degreeLawV
 #print axioms ConicFarey.tendsto_threshold
 #print axioms ConicFarey.tendsto_threshold_N
+#print axioms ConicFarey.integral_comp_xPhi
+#print axioms ConicFarey.Fplus_eq
+#print axioms ConicFarey.Fplus_eq_HS
+#print axioms ConicFarey.HS_eq_integral_Pfront
+#print axioms ConicFarey.integral_sin_two_mul
+#print axioms ConicFarey.HD_eq
+#print axioms ConicFarey.D_eq
+#print axioms ConicFarey.frontier_integral
+#print axioms ConicFarey.frontier_lt
+#print axioms ConicFarey.frontier_symmDiff_pos

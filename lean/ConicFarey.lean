@@ -94,3 +94,4 @@ import ConicFarey.BoxCount
 import ConicFarey.DegreeIdent
 import ConicFarey.Riemann
 import ConicFarey.DegreeLaw
+import ConicFarey.FPlus
