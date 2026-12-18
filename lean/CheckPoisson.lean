@@ -257,3 +257,7 @@ import ConicFarey
 #print axioms ConicFarey.Theta_C0_lower
 #print axioms ConicFarey.Theta_ordConnected
 #print axioms ConicFarey.C0_lipschitz
+#print axioms ConicFarey.tendsto_departures
+#print axioms ConicFarey.card_departures_eq
+#print axioms ConicFarey.mem_classRegion
+#print axioms ConicFarey.card_conicRegion_le_classRegion

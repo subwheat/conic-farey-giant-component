@@ -93,6 +93,7 @@ Build: `cd lean && lake build && lake env lean CheckPoisson.lean` (axioms: `prop
 | `ConicFarey/AdmitClass.lean` | §2, brick Q3: **admission depends only on the class modulo `M`** (end of Proposition 2.2, `20Δ ∣ M`): `hOf_congr` (`h` depends on `(q, p) mod 2Δ`, since `h ∣ 2Δ`), `c_congr`, `d_congr` (`c = C/h`, `d = D/h` mod `10`), `admit_arith_congr` (`c, d` odd and `5 ∤ c(c − d)(c + d)` are class conditions) |
 | `ConicFarey/ConicRegion.lean` | §2, brick Q4: **Lemma 2.3 for a region bounded by a conic arc** (`tendsto_conicRegion`): for `g` continuous on `[α, β]`, `g ≥ m > 0`, `|g s − g t| ≤ K|s − t|`, the primitive points of a class mod `M` with `α ≤ p/q < β` and `q² g(p/q) ≤ T` (`conicRegion`) number `~ (6/π²)/(2#classes) · T ∫_α^β dθ/g(θ)`. Proof: `J` angular pieces, `g` between `g(tᵢ) ± Kh` on a piece (`piece_bounds`), the region between two unions of sectors `q ≤ √(T/g)` (`conicRegion_sandwich`, `tendsto_primClassSector_sqrt`), the integral between the two Riemann sums, gap `O(K(β − α)²/(J m²))` |
 | `ConicFarey/ThetaInterval.lean` | §2, brick Q5: **the interval `Θ`** (Proposition 2.2). `C₀`, `D₀` with `C = q²C₀(p/q)`, `D = q²D₀(p/q)` (`Cof_eq_C0`, `Dof_eq_D0`); `Θ = {2θ² < 1, 0 < D₀ < C₀}` (`Theta`). `cross_real` (`D₀(θ)C₀(θ') − D₀(θ')C₀(θ) = 2Δ(1 − 2θθ')(θ − θ')`: `D₀/C₀` is monotone, no derivative needed), `Theta_ordConnected`, `Theta_eq_Ioo` (`Θ = (θ₁, θ₂) ⊆ [−1, 1]`, `θ₁ < 0 < θ₂`), `Theta_C0_lower` (`C₀ ≥ m > 0` on `[θ₁, θ₂]`), `C0_lipschitz` |
+| `ConicFarey/Counting.lean` | §2, brick Q6: **the counting theorem (Theorem 1.1, Proposition 2.4), main term**. `departures σ S X` (departures of trace `(σ, S)` with `c ≤ X`), `classWeight` (`w(κ) = h` on admitted classes mod `M = 20|Δ|`, else `0`), `Wstar` (`W* = (6/π²)/#classes · ∑ w(κ)`). `mem_classRegion` and `card_departures_eq` (via the bijection of brick Q2, class by class: primitive vectors of class `κ` with `θ ∈ Θ`, `q²C₀(θ) ≤ w(κ)X`), `card_conicRegion_le_classRegion` (the endpoint `θ₁` carries at most one primitive vector), `tendsto_departures`: `N_S(X)/X → W*/2 · ∫_Θ dθ/C₀` |
 | `ConicFarey/MoebiusTwo.lean` | `cMoeb_eq`: `∑ μ(d)/d² = 6/π²` (from `L(1,2)L(μ,2) = 1` and `ζ(2) = π²/6`); `tendsto_primitive_sector_six`: limit `(β−α)/2 · 6/π²` | the constant `6/π²` |
 
 The probability space is a finite type with the uniform measure; no measure theory is used.
@@ -118,4 +119,10 @@ The intermediate forms are kept: `lemma_3_1_paper` (`J = [α, β)`, `0 < w₀ �
 The earlier model (`lemma_3_1_true` in `Lemma31True.lean`: `n₁ < q ≤ 2n₁`, `n₁ = 2^N n⁶`,
 `L = n²`, blocks `b < ⌊λL⌋₊`, mean `2λam`) is kept; the exact form is proved with the same bricks.
 
-Not formalised: the rest of the paper (threshold theorem, corollaries).
+**§2 (parametrisation and counting)** is formalised up to the main term of Theorem 1.1:
+Proposition 2.2 (`param_bijOn`, admission by class `admit_arith_congr`, the interval `Θ`
+`Theta_eq_Ioo`), Lemma 2.3 for conic arcs (`tendsto_conicRegion`, limit form), and
+`tendsto_departures`: `N_S(X)/X → W*/2 · ∫_Θ dθ/C₀(θ)`. Not yet formalised there: the error term
+`O(√X log X)`, the Jacobian `∫_Θ dθ/C₀ = J_σ/√|Δ|` and the joint law of `(x, c/X)`.
+
+Not formalised: §4 (one component, degree law, threshold), §5 (corollaries), §6 (classes).
