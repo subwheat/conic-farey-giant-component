@@ -115,3 +115,4 @@ import ConicFarey.LabelPairs
 import ConicFarey.SplitW
 import ConicFarey.SplitPairs
 import ConicFarey.GcdPairs
+import ConicFarey.Necessity

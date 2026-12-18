@@ -129,6 +129,7 @@ Build: `cd lean && lake build && lake env lean CheckPoisson.lean` (axioms: `prop
 | `ConicFarey/SplitW.lean` | §6, brick Q37: **the factor `W₁` of the proof of Theorem 6.1**, without unique factorisation. `exists_oriented_prime` (an element of norm `−p` vanishing under `√2 ↦ R` modulo `p` and not under `√2 ↦ −R`); **`split_W`**: a primitive `W = x + y√2` factors as `W = B·U`, every prime of `Nm B` divides `g`, `U` does not vanish under `√2 ↦ R` modulo the primes of `g`, `B` does not vanish under `√2 ↦ −R` modulo the primes of `S` (descent on `|Nm W|`); **`pair_BU_alg`**: for a departure `Z` of depth 1, `v = ZB̄²` and `w = ZU²/f` are primitive, totally positive, of norms `σS·Nm(B)²` and `σSt²`, with `σvw̄ = g(m + n√2)²` and `S·|Nm B|·|t| = g·|m² − 2n²|`, with no condition `gcd(m − Rn, g) = 1` |
 | `ConicFarey/SplitPairs.lean` | §6, brick Q38: **sufficiency of Theorem 6.1 (case `q = g`) and `K_min(X, Y) ≤ 5S` for all labels**. `pair_of_vw` (the pair `ZB̄²`, `ZU²/f` becomes two departures, of depths `|Nm B|` and `|t|`, after a common even power of `P`); **`pair_of_split`**: for `m` odd, `gcd(m, n) = 1`, `n ≠ 0`, `f ∣ m − Rn` and `5 ∣ mn` when needed, two distinct departures, the first with label `(e, R)`, with `σZZ̄' = g(m + n√2)²` and `Suu' = g|m² − 2n²|` (no condition `gcd(m − Rn, g) = 1`); **`Kmin_le_five_all`**: for every squarefree trace `S` and every pair of labels `(e, R)`, `(e', R')`, two distinct departures with these labels and `K₁ ≤ 5S` (`g = gcd(S, R' − R)`, `f = S/g`; Corollary 6.2) |
 | `ConicFarey/GcdPairs.lean` | §6, brick Q39: **sufficiency half of Theorem 6.1 in full**. `exists_root_two`, `exists_avoiding_norm` (an element `Π` of norm `±r`, `r` with prime factors `≡ ±1 mod 8`, avoiding a chosen root at each prime of `r`), `isCoprime_mul'` (a product stays primitive when the factors avoid a common root at the primes of the norm); **`pair_of_split_gcd`**: the pair `ZB̄²Π²`, `ZU²Π²/f` for `m = r m₀`, `n = r n₀` (the primes of `r` moved into `W₁`, on the side that `W` avoids); **`classes_sufficiency`**: for two labels `(e, R)`, `(e', R')`, `g = gcd(S, R' − R)`, `f = S/g`, and `m, n` satisfying conditions (2)–(5) of Theorem 6.1, two distinct departures with these labels, `K₁ = g|mn|`, `σ(cc' − 2dd') = g(m² + 2n²)` and `Suu' = g|m² − 2n²|` |
+| `ConicFarey/Necessity.lean` | §6, brick Q40: **necessity half of Theorem 6.1, `q = g r²`**. `sq_of_three` (if `q y` and `q y'` are squares and no prime divides `q`, `y`, `y'`, then `q` is a square), `nec_contra` (evaluation at a square root of `2` modulo `p`); **`classes_necessity`**: for two departures of a squarefree trace, `σZZ̄' = g(rm + rn√2)²` with `g = gcd(S, q)` (the primes where the orientations agree, `pair_local`), `gcd(m, n) = 1`, `r > 0` prime to `f = S/g` with prime factors `≡ ±1 mod 8` (condition (4)), and `Suu' = g|(rm)² − 2(rn)²|`; without unique factorisation in `ℤ[√2]` |
 | `ConicFarey/MoebiusTwo.lean` | `cMoeb_eq`: `∑ μ(d)/d² = 6/π²` (from `L(1,2)L(μ,2) = 1` and `ζ(2) = π²/6`); `tendsto_primitive_sector_six`: limit `(β−α)/2 · 6/π²` | the constant `6/π²` |
 
 The probability space is a finite type with the uniform measure; no measure theory is used.
@@ -234,7 +235,8 @@ pigeonhole and descent, without the arithmetic of `ℤ[√2]`. Every label occur
 label `K_min(X, X) = 5S` if `S ≡ ±1 mod 5`, `3S` otherwise (`Kmin_equal_labels`). At the primes,
 Theorem 6.1 holds as stated: at `p ∣ S`, `p ∣ q` iff the orientations agree, and otherwise
 `m ≡ ρ_p n mod p` (condition (3)); the prime factors of `q` outside `S` are `≡ ±1 mod 8`
-(`pair_local`, `pair_prime_outside`). There are exactly `2^{1+ω(S)}` labels and every label occurs
+(`pair_local`, `pair_prime_outside`), and `q = g r²` with `r` prime to `f` (`classes_necessity`), so
+`σZZ̄' = g(rm + rn√2)²` exactly as in the paper: the necessity half of Theorem 6.1 is complete. There are exactly `2^{1+ω(S)}` labels and every label occurs
 (`card_labels`, `labels_occur`). For `S = 7` the whole matrix of `K_min` between the four labels
 is proved, lower bounds and attained values (`Kmin_matrix_seven`). `K_min(X, X) = 5S` holds for
 infinitely many traces `S` (`Kmin_five_infinitely_often`). The sufficiency half of Theorem 6.1 is
@@ -248,7 +250,6 @@ the primes of `r = gcd(m, n)` by an element of norm `±r` (`exists_avoiding_norm
 `max_{X,Y} K_min(X, Y) = 5S` for infinitely many `S` (`Kmin_max_infinitely_often`). For the same root and different bits, `K_min(X, Y) = 5S` if
 `S ≡ ±1 mod 5` and `S` otherwise (`Kmin_same_root`).
 
-Not formalised: the error term `O(√X log X)` of Theorem 1.1; in §6, the part of the necessity half
-of Theorem 6.1 that uses unique factorisation in `ℤ[√2]`: that `q/g` is a square (`q = g r²`, which
-puts the pair in the form `g(m + n√2)²` of the paper) and the part of condition (4) on the prime
-factors of `r`. Neither is needed for Corollary 6.2.
+Not formalised: the error terms of §2 (Lemma 2.3 is formalised in limit form, so Proposition 2.4 and
+Theorem 1.1 are formalised without the `O(√X log X)`). Everything else that §§2–6 of the paper prove
+is formalised (in §6: Theorem 6.1, both halves, and Corollary 6.2 in full).

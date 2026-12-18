@@ -423,3 +423,5 @@ import ConicFarey
 #print axioms ConicFarey.exists_avoiding_norm
 #print axioms ConicFarey.pair_of_split_gcd
 #print axioms ConicFarey.classes_sufficiency
+#print axioms ConicFarey.sq_of_three
+#print axioms ConicFarey.classes_necessity
