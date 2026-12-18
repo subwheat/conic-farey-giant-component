@@ -269,3 +269,9 @@ import ConicFarey
 #print axioms ConicFarey.Theta_ends_neg
 #print axioms ConicFarey.Wstar_pos
 #print axioms ConicFarey.nuS_pos
+#print axioms ConicFarey.one_component
+#print axioms ConicFarey.cc_le_K1_sq
+#print axioms ConicFarey.K1_base_lt
+#print axioms ConicFarey.anchor_step
+#print axioms ConicFarey.paramSet_bijOn
+#print axioms ConicFarey.tendsto_weighted_conicRegion

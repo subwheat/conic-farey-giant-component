@@ -81,3 +81,4 @@ import ConicFarey.ConicRegion
 import ConicFarey.ThetaInterval
 import ConicFarey.Counting
 import ConicFarey.Jacobian
+import ConicFarey.OneComponent

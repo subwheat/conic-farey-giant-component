@@ -95,6 +95,7 @@ Build: `cd lean && lake build && lake env lean CheckPoisson.lean` (axioms: `prop
 | `ConicFarey/ThetaInterval.lean` | §2, brick Q5: **the interval `Θ`** (Proposition 2.2). `C₀`, `D₀` with `C = q²C₀(p/q)`, `D = q²D₀(p/q)` (`Cof_eq_C0`, `Dof_eq_D0`); `Θ = {2θ² < 1, 0 < D₀ < C₀}` (`Theta`). `cross_real` (`D₀(θ)C₀(θ') − D₀(θ')C₀(θ) = 2Δ(1 − 2θθ')(θ − θ')`: `D₀/C₀` is monotone, no derivative needed), `Theta_ordConnected`, `Theta_eq_Ioo` (`Θ = (θ₁, θ₂) ⊆ [−1, 1]`, `θ₁ < 0 < θ₂`), `Theta_C0_lower` (`C₀ ≥ m > 0` on `[θ₁, θ₂]`), `C0_lipschitz` |
 | `ConicFarey/Counting.lean` | §2, brick Q6: **the counting theorem (Theorem 1.1, Proposition 2.4), main term**. `departures σ S X` (departures of trace `(σ, S)` with `c ≤ X`), `classWeight` (`w(κ) = h` on admitted classes mod `M = 20|Δ|`, else `0`), `Wstar` (`W* = (6/π²)/#classes · ∑ w(κ)`). `mem_classRegion` and `card_departures_eq` (via the bijection of brick Q2, class by class: primitive vectors of class `κ` with `θ ∈ Θ`, `q²C₀(θ) ≤ w(κ)X`), `card_conicRegion_le_classRegion` (the endpoint `θ₁` carries at most one primitive vector), `tendsto_departures`: `N_S(X)/X → W*/2 · ∫_Θ dθ/C₀` |
 | `ConicFarey/Jacobian.lean` | §2, brick Q7: **the Jacobian (2.4) and the constant `ν_S`**. `τ = D₀/C₀` (`tauOf`), `hasDerivAt_tau` (`τ' = 2Δ(1 − 2θ²)/C₀²`), `one_sub_two_tau_sq` (`1 − 2τ² = Δ(1 − 2θ²)²/C₀²`); ends of `Θ`: `Theta_ends_pos` (`Δ > 0`: `τ(θ₁) = 0`, `τ(θ₂) = 1/√2`), `Theta_ends_neg` (`Δ < 0`: `τ(θ₁) = 1`, `τ(θ₂) = 1/√2`); `integral_Theta_pos` (`∫_Θ dθ/C₀ = π/(4√2√Δ)`, antiderivative `arcsin(√2τ)/(2√2√Δ)`), `integral_Theta_neg` (`= log(1 + √2)/(2√2√|Δ|)`, antiderivative `−arcosh(√2τ)/(2√2√|Δ|)`), `integral_Theta_eq` (`= J_σ/√|Δ|`); `Wstar_pos`, `nuS_pos`; **`tendsto_departures_nu`: `N_S(X)/X → ν_S = W* J_σ/(2√|Δ|) > 0`** |
+| `ConicFarey/OneComponent.lean` | §4, brick Q8: **one component (Proposition 4.1)**. `K1` (`K₁ = |dc' − d'c|/2 = |ac' − a'c|`); `cc_le_K1_sq` (from (4.1): if `x = param(q, p)` has `2θ² ≤ 1 − κ`, then `c c' ≤ (8|Δ|(2c₀ + 4d₀)/κ)² K₁(x, x')²` for every other departure `x'`); `K1_base_lt` (`K₁(x₀, x') < c₀c'/2`); `anchor_step`; `tendsto_weighted_conicRegion` (class counts on a sub-arc of `Θ`); **`one_component`**: for `K = o(X)` and `ε > 0`, for large `X` a set of at least `(1 − ε)N_S(X)` departures every neighbour of which in `G_K` is adjacent to `x₀` (good set: `θ` in a compact sub-arc of `Θ`, `c ≥ εX/2`) |
 | `ConicFarey/MoebiusTwo.lean` | `cMoeb_eq`: `∑ μ(d)/d² = 6/π²` (from `L(1,2)L(μ,2) = 1` and `ζ(2) = π²/6`); `tendsto_primitive_sector_six`: limit `(β−α)/2 · 6/π²` | the constant `6/π²` |
 
 The probability space is a finite type with the uniform measure; no measure theory is used.
@@ -127,4 +128,8 @@ Proposition 2.2 (`param_bijOn`, admission by class `admit_arith_congr`, the inte
 `J₋ = log(1 + √2)/(2√2)` (the Jacobian (2.4) integrated over `Θ`: `integral_Theta_eq`). Not yet
 formalised there: the error term `O(√X log X)` and the joint law of `(x, c/X)`.
 
-Not formalised: §4 (one component, degree law, threshold), §5 (corollaries), §6 (classes).
+**§4, Proposition 4.1 (one component)** is formalised (`one_component`, with the base departure
+as the anchor `x₀`).
+
+Not formalised: the degree law and the threshold (Theorems 4.2, 4.3), §5 (corollaries), §6
+(classes).

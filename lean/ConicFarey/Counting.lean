@@ -265,6 +265,75 @@ lemma modulus_pos {c₀ d₀ : ℤ} (hΔ : c₀ ^ 2 - 2 * d₀ ^ 2 ≠ 0) : 0 < 
   have := Int.natAbs_pos.2 hΔ
   omega
 
+/-- The admitted vectors with `c ≤ X`, all classes together. -/
+noncomputable def paramSet (c₀ d₀ : ℤ) (X : ℝ) : Finset (ℕ × ℤ) :=
+  (primClasses (modulus c₀ d₀)).biUnion fun κ => classRegion c₀ d₀ (modulus c₀ d₀) κ X
+
+lemma mem_paramSet {c₀ d₀ : ℤ} (hd : 0 < d₀) (hdc : d₀ < c₀) (hΔ : c₀ ^ 2 - 2 * d₀ ^ 2 ≠ 0)
+    {m : ℝ} (hm : 0 < m)
+    (hg : ∀ θ ∈ Set.Icc (sInf (Theta c₀ d₀)) (sSup (Theta c₀ d₀)), m ≤ C0 c₀ d₀ θ)
+    {X : ℝ} (hX : 1 ≤ m * X) (x : ℕ × ℤ) :
+    x ∈ paramSet c₀ d₀ X ↔
+      Admitted c₀ d₀ ((x.1 : ℤ), x.2) ∧ ((Cof c₀ d₀ x.1 x.2 / hOf c₀ d₀ x.1 x.2 : ℤ) : ℝ) ≤ X := by
+  set M := modulus c₀ d₀ with hMdef
+  have hM := modulus_dvd c₀ d₀
+  have hMpos := modulus_pos hΔ
+  have hmem := fun κ x => mem_classRegion hd hdc hΔ hM hm hg hX κ x
+  rw [paramSet, mem_biUnion]
+  constructor
+  · rintro ⟨κ, -, hx⟩
+    obtain ⟨hadm, -, hX'⟩ := (hmem κ x).1 hx
+    exact ⟨hadm, hX'⟩
+  · rintro ⟨hadm, hX'⟩
+    refine ⟨residues M x, residues_mem hMpos (coprime_iff_gcd.1 hadm.2.1), ?_⟩
+    rw [hmem]
+    refine ⟨hadm, ⟨?_, ?_⟩, hX'⟩
+    · simp only [residues]
+      rw [Int.natCast_emod]
+      exact (Int.mod_modEq _ _).symm
+    · simp only [residues]
+      have h0' : 0 ≤ x.2 % (M : ℤ) := Int.emod_nonneg _ (by exact_mod_cast hMpos.ne')
+      rw [Int.toNat_of_nonneg h0']
+      exact (Int.mod_modEq _ _).symm
+
+/-- **Proposition 2.2 with heights**: `(q, p) ↦ param(q, p)` is a bijection from `paramSet X`
+onto the departures with `c ≤ X`. -/
+theorem paramSet_bijOn {σ S c₀ d₀ u₀ : ℤ} (hσ : σ = 1 ∨ σ = -1) (hS : Squarefree S)
+    (hS0 : 0 < S) (h0 : IsDeparture σ S c₀ d₀ u₀) {m : ℝ} (hm : 0 < m)
+    (hg : ∀ θ ∈ Set.Icc (sInf (Theta c₀ d₀)) (sSup (Theta c₀ d₀)), m ≤ C0 c₀ d₀ θ)
+    {X : ℝ} (hX : 1 ≤ m * X) :
+    Set.BijOn (fun x : ℕ × ℤ => param c₀ d₀ u₀ ((x.1 : ℤ), x.2)) (paramSet c₀ d₀ X)
+      (departures σ S X) := by
+  have hmem := mem_paramSet h0.pos_d h0.lt_c (h0.delta_ne_zero hσ hS0) hm hg hX
+  have hbij := param_bijOn hσ hS hS0 h0
+  refine ⟨?_, ?_, ?_⟩
+  · intro x hx
+    obtain ⟨hadm, hX'⟩ := (hmem x).1 hx
+    rw [mem_coe, mem_departures hσ hS0]
+    exact ⟨hbij.mapsTo hadm, hX'⟩
+  · intro x hx y hy hxy
+    have := hbij.injOn ((hmem x).1 hx).1 ((hmem y).1 hy).1 hxy
+    simp only [Prod.mk.injEq, Nat.cast_inj] at this
+    exact Prod.ext this.1 this.2
+  · intro y hy
+    rw [mem_coe, mem_departures hσ hS0] at hy
+    obtain ⟨v, hv, rfl⟩ := hbij.surjOn hy.1
+    have hq : 0 < v.1 := hv.1
+    have e : ((v.1.toNat : ℕ) : ℤ) = v.1 := Int.toNat_of_nonneg hq.le
+    refine ⟨(v.1.toNat, v.2), ?_, ?_⟩
+    · rw [mem_coe, hmem]
+      simp only [e]
+      exact ⟨hv, hy.2⟩
+    · simp only [e]
+
+lemma card_departures_eq_paramSet {σ S c₀ d₀ u₀ : ℤ} (hσ : σ = 1 ∨ σ = -1) (hS : Squarefree S)
+    (hS0 : 0 < S) (h0 : IsDeparture σ S c₀ d₀ u₀) {m : ℝ} (hm : 0 < m)
+    (hg : ∀ θ ∈ Set.Icc (sInf (Theta c₀ d₀)) (sSup (Theta c₀ d₀)), m ≤ C0 c₀ d₀ θ)
+    {X : ℝ} (hX : 1 ≤ m * X) :
+    (departures σ S X).card = (paramSet c₀ d₀ X).card := by
+  have h := paramSet_bijOn hσ hS hS0 h0 hm hg hX
+  exact (card_nbij _ h.mapsTo h.injOn h.surjOn).symm
+
 /-- **Proposition 2.2 + classes**: the departures with `c ≤ X` are counted class by class. -/
 theorem card_departures_eq {σ S c₀ d₀ u₀ : ℤ} (hσ : σ = 1 ∨ σ = -1) (hS : Squarefree S)
     (hS0 : 0 < S) (h0 : IsDeparture σ S c₀ d₀ u₀) {m : ℝ} (hm : 0 < m)
@@ -278,55 +347,19 @@ theorem card_departures_eq {σ S c₀ d₀ u₀ : ℤ} (hσ : σ = 1 ∨ σ = -1
   have hΔ := h0.delta_ne_zero hσ hS0
   set M := modulus c₀ d₀ with hMdef
   have hM := modulus_dvd c₀ d₀
-  have hMpos := modulus_pos hΔ
-  have hbij := param_bijOn hσ hS hS0 h0
   have hmem := fun κ x => mem_classRegion hd hdc hΔ hM hm hg hX κ x
-  rw [← card_biUnion]
-  swap
-  · intro κ hκ κ' hκ' hne
-    rw [Function.onFun, Finset.disjoint_left]
-    intro x hx hx'
-    apply hne
-    obtain ⟨-, hc, -⟩ := (hmem κ x).1 hx
-    obtain ⟨-, hc', -⟩ := (hmem κ' x).1 hx'
-    simp only [mem_coe, primClasses, mem_filter, mem_product, mem_range] at hκ hκ'
-    have e1 : (κ.1 : ℤ) ≡ κ'.1 [ZMOD M] := hc.1.symm.trans hc'.1
-    have e2 : (κ.2 : ℤ) ≡ κ'.2 [ZMOD M] := hc.2.symm.trans hc'.2
-    rw [Int.natCast_modEq_iff] at e1 e2
-    exact Prod.ext (e1.eq_of_lt_of_lt hκ.1.1 hκ'.1.1) (e2.eq_of_lt_of_lt hκ.1.2 hκ'.1.2)
-  symm
-  apply card_nbij (fun x : ℕ × ℤ => param c₀ d₀ u₀ ((x.1 : ℤ), x.2))
-  · intro x hx
-    obtain ⟨κ, -, hx⟩ := mem_biUnion.1 hx
-    obtain ⟨hadm, -, hX'⟩ := (hmem κ x).1 hx
-    rw [mem_coe, mem_departures hσ hS0]
-    exact ⟨hbij.mapsTo hadm, hX'⟩
-  · intro x hx y hy hxy
-    obtain ⟨κ, -, hx⟩ := mem_biUnion.1 hx
-    obtain ⟨κ', -, hy⟩ := mem_biUnion.1 hy
-    have := hbij.injOn ((hmem κ x).1 hx).1 ((hmem κ' y).1 hy).1 hxy
-    simp only [Prod.mk.injEq, Nat.cast_inj] at this
-    exact Prod.ext this.1 this.2
-  · intro y hy
-    rw [mem_coe, mem_departures hσ hS0] at hy
-    obtain ⟨v, hv, rfl⟩ := hbij.surjOn hy.1
-    have hq : 0 < v.1 := hv.1
-    have e : ((v.1.toNat : ℕ) : ℤ) = v.1 := Int.toNat_of_nonneg hq.le
-    have hcop : IsCoprime ((v.1.toNat : ℕ) : ℤ) v.2 := by rw [e]; exact hv.2.1
-    refine ⟨(v.1.toNat, v.2), ?_, ?_⟩
-    · rw [mem_coe, mem_biUnion]
-      refine ⟨residues M (v.1.toNat, v.2), residues_mem hMpos (coprime_iff_gcd.1 hcop), ?_⟩
-      rw [hmem]
-      simp only [e]
-      refine ⟨hv, ⟨?_, ?_⟩, hy.2⟩
-      · simp only [residues]
-        rw [Int.natCast_emod, e]
-        exact (Int.mod_modEq _ _).symm
-      · simp only [residues]
-        have h0' : 0 ≤ v.2 % (M : ℤ) := Int.emod_nonneg _ (by exact_mod_cast hMpos.ne')
-        rw [Int.toNat_of_nonneg h0']
-        exact (Int.mod_modEq _ _).symm
-    · simp only [e]
+  rw [card_departures_eq_paramSet hσ hS hS0 h0 hm hg hX, paramSet, card_biUnion]
+  intro κ hκ κ' hκ' hne
+  rw [Function.onFun, Finset.disjoint_left]
+  intro x hx hx'
+  apply hne
+  obtain ⟨-, hc, -⟩ := (hmem κ x).1 hx
+  obtain ⟨-, hc', -⟩ := (hmem κ' x).1 hx'
+  simp only [mem_coe, primClasses, mem_filter, mem_product, mem_range] at hκ hκ'
+  have e1 : (κ.1 : ℤ) ≡ κ'.1 [ZMOD M] := hc.1.symm.trans hc'.1
+  have e2 : (κ.2 : ℤ) ≡ κ'.2 [ZMOD M] := hc.2.symm.trans hc'.2
+  rw [Int.natCast_modEq_iff] at e1 e2
+  exact Prod.ext (e1.eq_of_lt_of_lt hκ.1.1 hκ'.1.1) (e2.eq_of_lt_of_lt hκ.1.2 hκ'.1.2)
 
 /-- The endpoint `θ₁` carries at most one primitive vector. -/
 lemma card_conicRegion_le_classRegion (c₀ d₀ : ℤ) (M : ℕ) (κ : ℕ × ℕ) (X : ℝ) :
