@@ -201,3 +201,5 @@ import ConicFarey
 #print axioms ConicFarey.cand_base
 #print axioms ConicFarey.sample_rel_le
 #print axioms ConicFarey.sample_root_rel
+#print axioms ConicFarey.chain_data
+#print axioms ConicFarey.chain_of_contacts
