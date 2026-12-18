@@ -6,8 +6,9 @@ import ConicFarey.Fsigma
 
 `K_r(X) = min{K : C(K) ≥ r N_S(X)}` (`Kthr`).  The paper proves Theorem 4.3 from Theorem 4.2
 (`V(K)/N_S(X) → F_σ(ν_S λ)` for `K = ⌊λX/log X⌋`), Proposition 4.1 and the properties of `F_σ`.
-**Theorem 4.2 is not formalised**: its conclusion is the hypothesis `DegreeLawV` below, and the
-rest of the argument is formalised.
+Here the conclusion of Theorem 4.2 is the hypothesis `DegreeLawV`; it is proved in
+`DegreeLaw.lean` (`degreeLawV`), where Theorem 4.3 is stated without hypothesis
+(`tendsto_threshold`, `tendsto_threshold_N`).
 
 * `Ccount_mono`: `C(K)` is non-decreasing in `K`;
 * `tendsto_C_of_degreeLaw`: `C(⌊λX/log X⌋)/N_S(X) → F_σ(ν_S λ)` (from `DegreeLawV` and
