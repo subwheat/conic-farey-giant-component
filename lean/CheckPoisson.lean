@@ -352,3 +352,12 @@ import ConicFarey
 #print axioms ConicFarey.tendsto_CD_HS
 #print axioms ConicFarey.tendsto_QD
 #print axioms ConicFarey.tendsto_QD_div_Kthr
+#print axioms ConicFarey.boxD_imp
+#print axioms ConicFarey.boxJ_law
+#print axioms ConicFarey.nu_mul_FJ
+#print axioms ConicFarey.boxJ_mixture
+#print axioms ConicFarey.tendsto_VJ
+#print axioms ConicFarey.FJ_eq_phi
+#print axioms ConicFarey.FJ_frontier
+#print axioms ConicFarey.tendsto_VJ_frontier
+#print axioms ConicFarey.tendsto_symmDiff_frontier

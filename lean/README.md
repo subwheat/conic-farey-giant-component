@@ -112,6 +112,7 @@ Build: `cd lean && lake build && lake env lean CheckPoisson.lean` (axioms: `prop
 | `ConicFarey/DGraph.lean` | §5, brick Q20: **the graph `G^D_μ`** (`Dist`: `D(x, x′) = |d²c′² − d′²c²|/(cc′)`, `graphD`, `degD`, `VDcount`). `Dist_eq_K1` (`D = 2K₁(τ + τ′)`), `tau_sub_tau` (`|τ − τ′| = 2K₁/(cc′)`), the vertex sandwich `K1_le_of_Dist_le`/`Dist_le_of_K1_le` (at a vertex of large `c`, a `D`-edge is a `K₁`-edge of threshold `≈ μ/(4τ)` and conversely), `tauOf_lt` (`τ(θ)` increasing for `σ = +`), `tau_param` (`d/c = τ(p/q)`), `c_param_ge`; the limit function `FD` (`F_D(μ) = ∫_{I₊} f₊(1 − E₂(2ν_S μ f₊(x)/(4(1 − 2x))))`), `nu_mul_FD`/`nu_mul_one_sub_FD` (as integrals over `Θ` with `λ(θ) = μ/(4τ(θ))`), **`FD_eq_HD`**, **`FD_eq_HS`** (`F_D(μ) = H_S(μ/√2)`) |
 | `ConicFarey/DegreeLawD.lean` | §5, brick Q21: **the degree law of `G^D_μ` (Corollary 5.1, degree part)**. `lamHi`/`lamLo` (the `K₁`-thresholds `μ/(2(2τ(θᵢ) − h))` and `μ/(2(2τ(θᵢ + h) + h))` of a strip), `boxD_law` (law of a grid box for `G^D_μ`, from `boxT_law` at the two thresholds and the vertex sandwich), `boxD_mixture` (the sum over the grid), **`degreeLawVD`**: `V_D(μX/log X)/N_S(X) → F_D(μ)`, **`tendsto_VD_HS`**: `V_D(μX/log X)/N_S(X) → H_S(μ/√2)` |
 | `ConicFarey/CorollarySqrt2.lean` | §5, brick Q22: **Corollary 5.1 (the factor `√2`), components and threshold**. `one_component_strong` (Proposition 4.1 in the form used in §5: most departures have `τ ≥ t₀`, `c ≥ ηX`, `cc′ ≤ A₀K₁²`), `CDcount` (largest component of `G^D_μ`), `VD_sub_CD_le`, `tendsto_VD_sub_CD` (`(V_D − C_D)/N_S → 0`), **`tendsto_CD_HS`**: `C_D(μX/log X)/N_S(X) → H_S(μ/√2)`, `QD` (threshold `Q_D(r)`), `tendsto_QD` (`Q_D(r) log X/X → √2 F₊⁻¹(r)/ν_S`), **`tendsto_QD_div_Kthr`**: `Q_D(r)/K_r(X) → √2` |
+| `ConicFarey/Frontier30.lean` | §5, brick Q23: **Corollary 5.2, vertex part (the `30°` frontier)**. `VJcount` (departures active both in `G_K` and in `G^D_μ`), `boxD_imp` (on a grid box: `K₁`-isolation at `λ₊` ⇒ `D`-isolation ⇒ `K₁`-isolation at `λ₋`), `boxJ_law` (both tests are the single test at `min(λ, λ±)`), `boxJ_mixture`, `tendsto_VJ` (`V_J/N_S → F_J(λ, μ)`), `FJ_eq_phi` (`F_J` in the angle `φ`), **`FJ_frontier`**: `F_J(λ, √2λ) = (r + 3B)/2`, **`tendsto_VJ_frontier`**, **`tendsto_symmDiff_frontier`**: the symmetric difference of the two active sets has density `2(r − I) > 0` |
 | `ConicFarey/MoebiusTwo.lean` | `cMoeb_eq`: `∑ μ(d)/d² = 6/π²` (from `L(1,2)L(μ,2) = 1` and `ζ(2) = π²/6`); `tendsto_primitive_sector_six`: limit `(β−α)/2 · 6/π²` | the constant `6/π²` |
 
 The probability space is a finite type with the uniform measure; no measure theory is used.
@@ -185,5 +186,12 @@ graph `G^D_μ` (edges `D = |d²c′² − d′²c²|/(cc′) ≤ μX/log X`).
 `Q_D(r) = inf{μ : C_D(μ) ≥ rN_S}` satisfies `Q_D(r)/K_r(X) → √2` for `0 < r < 1`
 (`tendsto_QD_div_Kthr`).
 
-Not formalised: the error term `O(√X log X)` of Theorem 1.1; in §5, the graph part of
-Corollary 5.2; §6 (classes).
+**§5, Corollary 5.2, vertex part** (`Frontier30.lean`): for `σ = +` and `λ > 0`, the departures
+active (non-isolated) both in `G_K`, `K = ⌊λX/log X⌋`, and in `G^D_μ`, `μ = √2λX/log X`, have density
+`I = (r + 3B)/2` (`tendsto_VJ_frontier`), with `r = H_S(λ)`, `A = β_Sλ`, `P(ϑ) = 1 − E₂(A/cos ϑ)` and
+`B = (2/π)∫₀^{π/6} P`; the symmetric difference of the two active sets has density `2(r − I) > 0`
+(`tendsto_symmDiff_frontier`).
+
+Not formalised: the error term `O(√X log X)` of Theorem 1.1; in §5, the passage of Corollary 5.2
+from active vertices to the largest components at the thresholds `K_r`, `Q_D(r)`, and the
+localisation in `φ` of the exceptions; §6 (classes).

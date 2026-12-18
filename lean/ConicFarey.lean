@@ -85,7 +85,7 @@ import ConicFarey.OneComponent
 import ConicFarey.Components
 import ConicFarey.SubArc
 import ConicFarey.XCoord
-import ConicFarey.JointLaw
+import ConicFarey.Frontier30
 import ConicFarey.Fsigma
 import ConicFarey.Threshold
 import ConicFarey.NeighbourContacts
@@ -98,3 +98,4 @@ import ConicFarey.FPlus
 import ConicFarey.DGraph
 import ConicFarey.DegreeLawD
 import ConicFarey.CorollarySqrt2
+import ConicFarey.Frontier30
