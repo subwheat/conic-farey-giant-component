@@ -425,3 +425,5 @@ import ConicFarey
 #print axioms ConicFarey.classes_sufficiency
 #print axioms ConicFarey.sq_of_three
 #print axioms ConicFarey.classes_necessity
+#print axioms ConicFarey.classes_necessity_labels
+#print axioms ConicFarey.classes_iff

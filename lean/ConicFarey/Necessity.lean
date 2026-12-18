@@ -253,4 +253,205 @@ theorem classes_necessity {σ S c d u c' d' u' : ℤ} (hσ : σ = 1 ∨ σ = -1)
       abs_of_pos (pow_pos hr0 2)]
     ring
 
+/-- Two departures with `dc' = d'c` are equal. -/
+lemma eq_of_cross_zero {σ S c d u c' d' u' : ℤ} (h : IsDeparture σ S c d u)
+    (h' : IsDeparture σ S c' d' u') (h0 : d * c' - d' * c = 0) : (c, d) = (c', d') := by
+  have e : d * c' = d' * c := by linarith
+  have hc : c ∣ c' := h.cop.dvd_of_dvd_mul_left ⟨d', by rw [mul_comm c d']; exact e⟩
+  have hc' : c' ∣ c := h'.cop.dvd_of_dvd_mul_left ⟨d, by rw [mul_comm c' d]; linarith⟩
+  have hc0 := h.pos_d.trans h.lt_c
+  have hc0' := h'.pos_d.trans h'.lt_c
+  have hcc : c = c' := Int.dvd_antisymm hc0.le hc0'.le hc hc'
+  subst hcc
+  have : d = d' := mul_right_cancel₀ hc0.ne' (by linarith)
+  rw [this]
+
+/-- **Necessity half of Theorem 6.1 with labels**: two distinct departures with labels `(e, R)` and
+`(e', R')` satisfy conditions (1)–(5) with `g = gcd(S, R' − R)`, `m = r m₀`, `n = r n₀`. -/
+theorem classes_necessity_labels {σ S c d u c' d' u' R R' e e' : ℤ} (hσ : σ = 1 ∨ σ = -1)
+    (hS : 0 < S) (hsq : Squarefree S) (h : IsDeparture σ S c d u) (h' : IsDeparture σ S c' d' u')
+    (hne : (c, d) ≠ (c', d')) (hR : S ∣ R ^ 2 - 2) (hor : S ∣ c - R * d) (hor' : S ∣ c' - R' * d')
+    (hb : c * u ≡ e [ZMOD 4]) (hb' : c' * u' ≡ e' [ZMOD 4]) :
+    ∃ g f m₀ n₀ r : ℤ, g = ((S.gcd (R' - R) : ℕ) : ℤ) ∧ S = g * f ∧ 0 < r ∧ Odd (r * m₀) ∧
+      IsCoprime m₀ n₀ ∧ n₀ ≠ 0 ∧
+      K1 (c, d, u) (c', d', u') = ((g * |(r * m₀) * (r * n₀)| : ℤ) : ℝ) ∧
+      (2 * (r * n₀) ^ 2 < (r * m₀) ^ 2 ↔ e ≡ e' [ZMOD 4]) ∧
+      f ∣ r * m₀ - R * (r * n₀) ∧
+      IsCoprime r f ∧ (∀ p : ℕ, p.Prime → (p : ℤ) ∣ r → p % 8 = 1 ∨ p % 8 = 7) ∧
+      (S % 5 = 1 ∨ S % 5 = 4 → (5 : ℤ) ∣ (r * m₀) * (r * n₀)) ∧
+      σ * (c * c' - 2 * d * d') = g * ((r * m₀) ^ 2 + 2 * (r * n₀) ^ 2) ∧
+      S * u * u' = g * |(r * m₀) ^ 2 - 2 * (r * n₀) ^ 2| := by
+  obtain ⟨q, m, n, g₀, f₀, r, hq, hm, hmn, hg₀, hfg₀, hr0, hqr, hrf, hr8, hdot, hcr, hk⟩ :=
+    classes_necessity hσ hS hsq h h'
+  have h7 := trace_mod_eight h
+  have hSodd : Odd S := by
+    rcases hσ with rfl | rfl
+    · exact Int.odd_iff.2 (by omega)
+    · exact Int.odd_iff.2 (by omega)
+  have hg₀0 : 0 < g₀ := by
+    rw [hg₀]; exact_mod_cast Int.gcd_pos_of_ne_zero_left q hS.ne'
+  have hdot' : σ * (c * c' - 2 * d * d') = (g₀ * r ^ 2) * (m ^ 2 + 2 * n ^ 2) := by
+    rw [hdot]; ring
+  have hcr' : σ * (d * c' - d' * c) = 2 * (g₀ * r ^ 2) * m * n := by rw [hcr]; ring
+  have hq' : q = g₀ * r ^ 2 := hqr
+  -- local behaviour at the primes of `S`
+  have loc : ∀ p : ℕ, p.Prime → (p : ℤ) ∣ S →
+      ((p : ℤ) ∣ R' - R ↔ (p : ℤ) ∣ q) ∧ (¬ (p : ℤ) ∣ q → (p : ℤ) ∣ m - R * n) := by
+    intro p hp hpS
+    have hpZ : Prime (p : ℤ) := Nat.prime_iff_prime_int.mp hp
+    have hp2 : ¬ (p : ℤ) ∣ 2 := fun h2 => hpZ.not_isUnit
+      (hSodd.isCoprime_two.isUnit_of_dvd' hpS h2)
+    have hl := pair_local (q := q) hσ h h' hpZ hp2 hpS (hpS.trans hR) (hpS.trans hor) hm hmn
+      (by rw [hq']; exact hdot') (by rw [hq']; exact hcr')
+    have hd' : ¬ (p : ℤ) ∣ d' := by
+      intro hd
+      have hc2 : (p : ℤ) ∣ c' ^ 2 := by
+        have : c' ^ 2 = 2 * d' ^ 2 + σ * S * u' ^ 2 := by linear_combination h'.trace
+        rw [this]
+        exact dvd_add (Dvd.dvd.mul_left (dvd_pow hd two_ne_zero) _)
+          (Dvd.dvd.mul_right (Dvd.dvd.mul_left hpS _) _)
+      exact hpZ.not_isUnit (h'.cop.isUnit_of_dvd' (hpZ.dvd_of_dvd_pow hc2) hd)
+    have hprod : (p : ℤ) ∣ (c' - R * d') * (c' + R * d') := by
+      have e1 : (c' - R * d') * (c' + R * d') = σ * S * u' ^ 2 - d' ^ 2 * (R ^ 2 - 2) := by
+        rw [← h'.trace]; ring
+      rw [e1]
+      exact dvd_sub (Dvd.dvd.mul_right (Dvd.dvd.mul_left hpS _) _)
+        (Dvd.dvd.mul_left (hpS.trans hR) _)
+    have hR'R : (p : ℤ) ∣ R' - R ↔ (p : ℤ) ∣ c' - R * d' := by
+      constructor
+      · intro hRR
+        have e1 : c' - R * d' = (c' - R' * d') + (R' - R) * d' := by ring
+        rw [e1]; exact dvd_add (hpS.trans hor') (Dvd.dvd.mul_right hRR _)
+      · intro hc
+        have e1 : (R' - R) * d' = (c' - R * d') - (c' - R' * d') := by ring
+        have : (p : ℤ) ∣ (R' - R) * d' := by rw [e1]; exact dvd_sub hc (hpS.trans hor')
+        exact (hpZ.dvd_or_dvd this).resolve_right hd'
+    refine ⟨⟨fun hRR => hl.1 (hR'R.1 hRR), fun hpq => ?_⟩, fun hpq => ?_⟩
+    · rcases hpZ.dvd_or_dvd hprod with hh | hh
+      · exact hR'R.2 hh
+      · exact absurd hpq (hl.2 hh).1
+    · rcases hpZ.dvd_or_dvd hprod with hh | hh
+      · exact absurd (hl.1 hh) hpq
+      · exact (hl.2 hh).2
+  -- `g₀ = gcd(S, R' − R)`
+  have hgg : g₀ = ((S.gcd (R' - R) : ℕ) : ℤ) := by
+    have hG0 : 0 < S.gcd (R' - R) := Int.gcd_pos_of_ne_zero_left (R' - R) hS.ne'
+    have hsqg : ∀ x : ℤ, 0 < x → x ∣ S → ∃ N : ℕ, x = N ∧ Squarefree N := by
+      intro x hx hxS
+      refine ⟨x.toNat, (Int.toNat_of_nonneg hx.le).symm, Int.squarefree_natCast.1 ?_⟩
+      rw [Int.toNat_of_nonneg hx.le]; exact hsq.squarefree_of_dvd hxS
+    have hg₀S : g₀ ∣ S := hg₀ ▸ Int.gcd_dvd_left S q
+    obtain ⟨N₁, hN₁, hsq₁⟩ := hsqg g₀ hg₀0 hg₀S
+    obtain ⟨N₂, hN₂, hsq₂⟩ := hsqg _ (by exact_mod_cast hG0) (Int.gcd_dvd_left S (R' - R))
+    apply Int.dvd_antisymm hg₀0.le (by positivity)
+    · rw [hN₁]
+      apply dvd_of_forall_prime N₁ hsq₁
+      intro p hp hpN
+      have hpg : (p : ℤ) ∣ g₀ := by rw [hN₁]; exact_mod_cast hpN
+      have hpS : (p : ℤ) ∣ S := hpg.trans hg₀S
+      have hpq : (p : ℤ) ∣ q := hpg.trans (hg₀ ▸ Int.gcd_dvd_right S q)
+      have := Int.dvd_gcd (a := S) (b := R' - R) (c := p) hpS ((loc p hp hpS).1.2 hpq)
+      exact_mod_cast this
+    · rw [hN₂]
+      apply dvd_of_forall_prime N₂ hsq₂
+      intro p hp hpN
+      have hpG : (p : ℤ) ∣ ((S.gcd (R' - R) : ℕ) : ℤ) := by rw [hN₂]; exact_mod_cast hpN
+      have hpS : (p : ℤ) ∣ S := hpG.trans (Int.gcd_dvd_left _ _)
+      have hpR : (p : ℤ) ∣ R' - R := hpG.trans (Int.gcd_dvd_right _ _)
+      have := Int.dvd_gcd (a := S) (b := q) (c := p) hpS ((loc p hp hpS).1.1 hpR)
+      rw [hg₀]; exact_mod_cast this
+  have hn0 : n ≠ 0 := by
+    rintro rfl
+    apply hne
+    apply eq_of_cross_zero h h'
+    have : σ * (d * c' - d' * c) = 0 := by rw [hcr]; ring
+    rcases hσ with rfl | rfl <;> linarith
+  refine ⟨g₀, f₀, m, n, r, hgg, hfg₀, hr0, (Int.odd_mul.2 ⟨?_, hm⟩), hmn, hn0, ?_, ?_, ?_, hrf, hr8,
+    ?_, hdot, hk⟩
+  · -- `r` is odd: `q` is odd
+    have hqo : Odd q := by
+      have hσo : Odd σ := by rcases hσ with rfl | rfl <;> decide
+      have : Odd (σ * (c * c' - 2 * d * d')) :=
+        hσo.mul ((h.odd_c.mul h'.odd_c).sub_even ((even_two_mul d).mul_right d'))
+      rw [hdot', ← hq'] at this
+      exact (Int.odd_mul.1 this).1
+    rw [hq'] at hqo
+    exact (Int.odd_pow' two_ne_zero).1 (Int.odd_mul.1 hqo).2
+  · rw [K1_pair hσ hg₀0 hcr]
+  · have hc2 := pair_mod_four hσ h h' (q := g₀) (m := r * m) (n := r * n) (Int.odd_mul.2 ⟨?_, hm⟩) hdot hk
+    · constructor
+      · intro hlt
+        exact ((hb.symm.trans (hc2.1 hlt)).trans hb')
+      · intro hee
+        exact hc2.2 ((hb.trans hee).trans hb'.symm)
+    · have hqo : Odd q := by
+        have hσo : Odd σ := by rcases hσ with rfl | rfl <;> decide
+        have : Odd (σ * (c * c' - 2 * d * d')) :=
+          hσo.mul ((h.odd_c.mul h'.odd_c).sub_even ((even_two_mul d).mul_right d'))
+        rw [hdot', ← hq'] at this
+        exact (Int.odd_mul.1 this).1
+      rw [hq'] at hqo
+      exact (Int.odd_pow' two_ne_zero).1 (Int.odd_mul.1 hqo).2
+  · -- condition (3)
+    have hf0 : 0 < f₀ := by rw [hfg₀] at hS; exact pos_of_mul_pos_right hS hg₀0.le
+    obtain ⟨F, hF⟩ : ∃ F : ℕ, f₀ = F := ⟨f₀.toNat, (Int.toNat_of_nonneg hf0.le).symm⟩
+    have hfS : f₀ ∣ S := hfg₀ ▸ dvd_mul_left f₀ g₀
+    rw [hF]
+    apply dvd_of_forall_prime F
+      (Int.squarefree_natCast.1 (by rw [← hF]; exact hsq.squarefree_of_dvd hfS))
+    intro p hp hpF
+    have hpZ : Prime (p : ℤ) := Nat.prime_iff_prime_int.mp hp
+    have hpf : (p : ℤ) ∣ f₀ := by rw [hF]; exact_mod_cast hpF
+    have hpS : (p : ℤ) ∣ S := hpf.trans hfS
+    have hpq : ¬ (p : ℤ) ∣ q := by
+      intro hpq
+      have hpg : (p : ℤ) ∣ g₀ := by
+        have := Int.dvd_gcd (a := S) (b := q) (c := p) hpS hpq
+        rw [hg₀]; exact_mod_cast this
+      have : (p : ℤ) * p ∣ S := hfg₀ ▸ mul_dvd_mul hpg hpf
+      exact hpZ.not_isUnit (hsq _ this)
+    have := (loc p hp hpS).2 hpq
+    rw [show r * m - R * (r * n) = r * (m - R * n) by ring]
+    exact Dvd.dvd.mul_left this _
+  · -- condition (5)
+    intro h5
+    have h5' : σ * S % 5 = 1 ∨ σ * S % 5 = 4 := by rcases hσ with rfl | rfl <;> omega
+    have := pair_five hσ h h' h5' hdot' hcr'
+    rw [show r * m * (r * n) = r ^ 2 * (m * n) by ring]
+    exact Dvd.dvd.mul_left this _
+
+/-- **Theorem 6.1 (exact criterion), as stated in the paper.** Let `S` be a squarefree trace, `(e, R)`
+and `(e', R')` two labels, `g = gcd(S, R' − R)` (the primes where the roots agree), `f = S/g`, and
+`K` real. There are two distinct departures with these labels and `K₁ = K` iff `K = g|mn|` for some
+`m = r m₀` odd, `n = r n₀ ≠ 0`, `gcd(m₀, n₀) = 1`, `r = gcd(m, n) > 0`, with (2) `m² > 2n²` iff the
+bits agree, (3) `f ∣ m − Rn`, (4) `r` prime to `f` with prime factors `≡ ±1 mod 8`, (5) `5 ∣ mn` if
+`S ≡ ±1 mod 5`. -/
+theorem classes_iff {S R R' e e' g f : ℤ} (hS : 0 < S) (hsq : Squarefree S)
+    (h8 : ∀ p : ℕ, p.Prime → (p : ℤ) ∣ S → p % 8 = 1 ∨ p % 8 = 7)
+    (hR : S ∣ R ^ 2 - 2) (hR' : S ∣ R' ^ 2 - 2) (he : Odd e) (he' : Odd e')
+    (hg : g = ((S.gcd (R' - R) : ℕ) : ℤ)) (hfg : S = g * f) (K : ℝ) :
+    (∃ σ c d u c' d' u' : ℤ, (σ = 1 ∨ σ = -1) ∧ IsDeparture σ S c d u ∧
+      IsDeparture σ S c' d' u' ∧ (c, d) ≠ (c', d') ∧ S ∣ c - R * d ∧ S ∣ c' - R' * d' ∧
+      c * u ≡ e [ZMOD 4] ∧ c' * u' ≡ e' [ZMOD 4] ∧ K1 (c, d, u) (c', d', u') = K) ↔
+    (∃ m₀ n₀ r : ℤ, 0 < r ∧ Odd (r * m₀) ∧ IsCoprime m₀ n₀ ∧ n₀ ≠ 0 ∧
+      K = ((g * |(r * m₀) * (r * n₀)| : ℤ) : ℝ) ∧
+      (2 * (r * n₀) ^ 2 < (r * m₀) ^ 2 ↔ e ≡ e' [ZMOD 4]) ∧
+      f ∣ r * m₀ - R * (r * n₀) ∧
+      IsCoprime r f ∧ (∀ p : ℕ, p.Prime → (p : ℤ) ∣ r → p % 8 = 1 ∨ p % 8 = 7) ∧
+      (S % 5 = 1 ∨ S % 5 = 4 → (5 : ℤ) ∣ (r * m₀) * (r * n₀))) := by
+  constructor
+  · rintro ⟨σ, c, d, u, c', d', u', hσ, h, h', hne, hor, hor', hb, hb', hK⟩
+    obtain ⟨g₀, f₀, m₀, n₀, r, hg₀, hfg₀, hr0, hmo, hmn, hn0, hK1, h2, h3, h4, h4', h5, -, -⟩ :=
+      classes_necessity_labels hσ hS hsq h h' hne hR hor hor' hb hb'
+    have hgg : g₀ = g := hg₀.trans hg.symm
+    subst hgg
+    have hg0 : g₀ ≠ 0 := by rintro h0; rw [h0, zero_mul] at hfg; omega
+    have hff : f₀ = f := mul_left_cancel₀ hg0 (hfg₀.symm.trans hfg)
+    subst hff
+    exact ⟨m₀, n₀, r, hr0, hmo, hmn, hn0, hK.symm.trans hK1, h2, h3, h4, h4', h5⟩
+  · rintro ⟨m₀, n₀, r, hr0, hmo, hmn, hn0, hK, h2, h3, h4, h4', h5⟩
+    obtain ⟨σ, c₁, d₁, u₁, c₂, d₂, u₂, hσ, dep1, dep2, hne, or1, or2, b1, b2, hK1, -, -⟩ :=
+      classes_sufficiency hS hsq h8 hR hR' he he' hg hfg hmo hmn hn0 hr0 h2 h3 h4 h4' h5
+    exact ⟨σ, c₁, d₁, u₁, c₂, d₂, u₂, hσ, dep1, dep2, hne, or1, or2, b1, b2, hK1.trans hK.symm⟩
+
 end ConicFarey
