@@ -100,6 +100,7 @@ Build: `cd lean && lake build && lake env lean CheckPoisson.lean` (axioms: `prop
 | `ConicFarey/SubArc.lean` | §2, brick Q10a: departures on a sub-arc `[a, b]` of `Θ̄`: `tendsto_arcSet` (`#/X → W*/2 ∫_a^b dθ/C₀`; upper bound by the class regions, lower bound by the total minus the two outer arcs) |
 | `ConicFarey/XCoord.lean` | §2, brick Q10b: the coordinate `x = (1 − τ)/2`, `B`, `f_σ`, `Ī_σ`; `∫ dx/B` by `arcsin`/`arcosh` antiderivatives (`integral_Bfun_pos/neg`, integrable through the monotone antiderivative), sub-arc integrals (`integral_arc_pos/neg`), `x(θ)` strictly monotone onto `Ī_σ`, `rect_arc` (the change of variables (2.4) on a strip) |
 | `ConicFarey/JointLaw.lean` | §2, brick Q10c: **the joint law of `(x, c/X)` (Theorem 1.1, Proposition 2.4 main term)**: `xcoord_param`, `tendsto_strip`, `tendsto_rect`, `tendsto_rect_prob` |
+| `ConicFarey/Fsigma.lean` | §1, brick Q11: **the limit function `F_σ(z) = ∫_{I_σ} f_σ (1 − E₂(2z f_σ))`, `E₂(t) = ∫₀¹ e^{−t/y} dy`: continuous and strictly increasing from 0 to 1 on `[0, ∞)`** (`Fsigma_zero`, `continuousOn_Fsigma`, `Fsigma_strictMonoOn`, `tendsto_Fsigma`), and `∫_{I_σ} f_σ = 1` (`integral_fsigma`); dominated convergence with bound `f_σ` |
 | `ConicFarey/MoebiusTwo.lean` | `cMoeb_eq`: `∑ μ(d)/d² = 6/π²` (from `L(1,2)L(μ,2) = 1` and `ζ(2) = π²/6`); `tendsto_primitive_sector_six`: limit `(β−α)/2 · 6/π²` | the constant `6/π²` |
 
 The probability space is a finite type with the uniform measure; no measure theory is used.
@@ -138,6 +139,9 @@ error term `O(√X log X)`.
 
 **§4, Proposition 4.1 and Theorem 1.2 (one component)** are formalised (`one_component`, with the
 base departure as the anchor `x₀`; `tendsto_V_sub_C`: `(V(K) − C(K))/N_S(X) → 0` for `K = o(X)`).
+
+**The function `F_σ` of Theorem 1.3** is formalised with the properties stated after Theorem 1.2:
+continuous and strictly increasing from `0` to `1` on `[0, ∞)` (`Fsigma.lean`).
 
 Not formalised: the degree law and the threshold (Theorems 4.2, 4.3), §5 (corollaries), §6
 (classes).

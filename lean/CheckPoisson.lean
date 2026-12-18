@@ -287,3 +287,8 @@ import ConicFarey
 #print axioms ConicFarey.tendsto_strip
 #print axioms ConicFarey.tendsto_rect
 #print axioms ConicFarey.tendsto_rect_prob
+#print axioms ConicFarey.integral_fsigma
+#print axioms ConicFarey.Fsigma_zero
+#print axioms ConicFarey.continuousOn_Fsigma
+#print axioms ConicFarey.Fsigma_strictMonoOn
+#print axioms ConicFarey.tendsto_Fsigma

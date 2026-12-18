@@ -104,25 +104,30 @@ lemma continuousOn_Hneg {s : Set ℝ} (hs : ∀ x ∈ s, 1 ≤ √2 * (1 - 2 * x
   exact ((continuousOn_arcosh.comp (continuous_const.mul (continuous_const.sub
     (continuous_const.mul continuous_id))).continuousOn (fun x hx => hs x hx)).neg).div_const _
 
+lemma hasDerivAt_Hpos_of_mem {x : ℝ} (h1 : xi < x) (h2 : x < 1 / 2) :
+    HasDerivAt Hpos (1 / Bfun x) x := by
+  apply hasDerivAt_Hpos
+  have e := one_sub_two_xi
+  have hs := inv_sqrt_two_sq
+  have k0 : (0 : ℝ) < 1 / √2 := by positivity
+  have k1 : 0 < 1 - 2 * x := by linarith
+  have k2 : 1 - 2 * x < 1 / √2 := by linarith
+  nlinarith [mul_pos (sub_pos.2 k2) (add_pos k0 k1)]
+
+lemma intervalIntegrable_inv_Bfun_pos {x₁ x₂ : ℝ} (hx : x₁ ≤ x₂) (h1 : xi ≤ x₁)
+    (h2 : x₂ ≤ 1 / 2) : IntervalIntegrable (fun x => 1 / Bfun x) MeasureTheory.volume x₁ x₂ := by
+  apply intervalIntegral.intervalIntegrable_deriv_of_nonneg (g := Hpos)
+  · exact continuous_Hpos.continuousOn
+  · rw [min_eq_left hx, max_eq_right hx]
+    exact fun x hx' => hasDerivAt_Hpos_of_mem (by linarith [hx'.1]) (by linarith [hx'.2])
+  · intro x _; unfold Bfun; positivity
+
 /-- `∫_{x₁}^{x₂} dx/B(x) = H₊(x₂) - H₊(x₁)` on `[ξ, 1/2]`. -/
 theorem integral_Bfun_pos {x₁ x₂ : ℝ} (hx : x₁ ≤ x₂) (h1 : xi ≤ x₁) (h2 : x₂ ≤ 1 / 2) :
-    ∫ x in x₁..x₂, 1 / Bfun x = Hpos x₂ - Hpos x₁ := by
-  have hderiv : ∀ x ∈ Ioo x₁ x₂, HasDerivAt Hpos (1 / Bfun x) x := by
-    intro x hx'
-    apply hasDerivAt_Hpos
-    have e := one_sub_two_xi
-    have hs := inv_sqrt_two_sq
-    have k0 : (0 : ℝ) < 1 / √2 := by positivity
-    have k1 : 0 < 1 - 2 * x := by linarith [hx'.2]
-    have k2 : 1 - 2 * x < 1 / √2 := by linarith [hx'.1]
-    nlinarith [mul_pos (sub_pos.2 k2) (add_pos k0 k1)]
-  have hcont : ContinuousOn Hpos (Icc x₁ x₂) := continuous_Hpos.continuousOn
-  have hint : IntervalIntegrable (fun x => 1 / Bfun x) MeasureTheory.volume x₁ x₂ := by
-    apply intervalIntegral.intervalIntegrable_deriv_of_nonneg (g := Hpos)
-    · rw [uIcc_of_le hx]; exact hcont
-    · rw [min_eq_left hx, max_eq_right hx]; exact hderiv
-    · intro x _; unfold Bfun; positivity
-  exact intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le hx hcont hderiv hint
+    ∫ x in x₁..x₂, 1 / Bfun x = Hpos x₂ - Hpos x₁ :=
+  intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le hx continuous_Hpos.continuousOn
+    (fun x hx' => hasDerivAt_Hpos_of_mem (by linarith [hx'.1]) (by linarith [hx'.2]))
+    (intervalIntegrable_inv_Bfun_pos hx h1 h2)
 
 lemma one_le_of_le_xi {x : ℝ} (hx : x ≤ xi) : 1 ≤ √2 * (1 - 2 * x) := by
   have e := one_sub_two_xi
@@ -130,24 +135,29 @@ lemma one_le_of_le_xi {x : ℝ} (hx : x ≤ xi) : 1 ≤ √2 * (1 - 2 * x) := by
   calc (1 : ℝ) = √2 * (1 / √2) := sqrt_two_mul_inv.symm
     _ ≤ √2 * (1 - 2 * x) := mul_le_mul_of_nonneg_left this (by positivity)
 
+lemma hasDerivAt_Hneg_of_lt {x : ℝ} (h : x < xi) : HasDerivAt Hneg (1 / Bfun x) x := by
+  apply hasDerivAt_Hneg
+  have e := one_sub_two_xi
+  have : 1 / √2 < 1 - 2 * x := by linarith
+  calc (1 : ℝ) = √2 * (1 / √2) := sqrt_two_mul_inv.symm
+    _ < √2 * (1 - 2 * x) := mul_lt_mul_of_pos_left this (by positivity)
+
+lemma intervalIntegrable_inv_Bfun_neg {x₁ x₂ : ℝ} (hx : x₁ ≤ x₂) (h2 : x₂ ≤ xi) :
+    IntervalIntegrable (fun x => 1 / Bfun x) MeasureTheory.volume x₁ x₂ := by
+  apply intervalIntegral.intervalIntegrable_deriv_of_nonneg (g := Hneg)
+  · rw [uIcc_of_le hx]
+    exact continuousOn_Hneg (fun x hx' => one_le_of_le_xi (hx'.2.trans h2))
+  · rw [min_eq_left hx, max_eq_right hx]
+    exact fun x hx' => hasDerivAt_Hneg_of_lt (by linarith [hx'.2])
+  · intro x _; unfold Bfun; positivity
+
 /-- `∫_{x₁}^{x₂} dx/B(x) = H₋(x₂) - H₋(x₁)` on `[0, ξ]` (indeed on `(-∞, ξ]`). -/
 theorem integral_Bfun_neg {x₁ x₂ : ℝ} (hx : x₁ ≤ x₂) (h2 : x₂ ≤ xi) :
-    ∫ x in x₁..x₂, 1 / Bfun x = Hneg x₂ - Hneg x₁ := by
-  have hderiv : ∀ x ∈ Ioo x₁ x₂, HasDerivAt Hneg (1 / Bfun x) x := by
-    intro x hx'
-    apply hasDerivAt_Hneg
-    have e := one_sub_two_xi
-    have : 1 / √2 < 1 - 2 * x := by linarith [hx'.2]
-    calc (1 : ℝ) = √2 * (1 / √2) := sqrt_two_mul_inv.symm
-      _ < √2 * (1 - 2 * x) := mul_lt_mul_of_pos_left this (by positivity)
-  have hcont : ContinuousOn Hneg (Icc x₁ x₂) :=
-    continuousOn_Hneg (fun x hx => one_le_of_le_xi (hx.2.trans h2))
-  have hint : IntervalIntegrable (fun x => 1 / Bfun x) MeasureTheory.volume x₁ x₂ := by
-    apply intervalIntegral.intervalIntegrable_deriv_of_nonneg (g := Hneg)
-    · rw [uIcc_of_le hx]; exact hcont
-    · rw [min_eq_left hx, max_eq_right hx]; exact hderiv
-    · intro x _; unfold Bfun; positivity
-  exact intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le hx hcont hderiv hint
+    ∫ x in x₁..x₂, 1 / Bfun x = Hneg x₂ - Hneg x₁ :=
+  intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le hx
+    (continuousOn_Hneg (fun x hx' => one_le_of_le_xi (hx'.2.trans h2)))
+    (fun x hx' => hasDerivAt_Hneg_of_lt (by linarith [hx'.2]))
+    (intervalIntegrable_inv_Bfun_neg hx h2)
 
 /-! ### Sub-arcs of `Θ` -/
 
