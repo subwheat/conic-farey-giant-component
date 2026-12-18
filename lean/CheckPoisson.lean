@@ -253,3 +253,7 @@ import ConicFarey
 #print axioms ConicFarey.tendsto_conicRegion
 #print axioms ConicFarey.conicRegion_sandwich
 #print axioms ConicFarey.tendsto_primClassSector_sqrt
+#print axioms ConicFarey.Theta_eq_Ioo
+#print axioms ConicFarey.Theta_C0_lower
+#print axioms ConicFarey.Theta_ordConnected
+#print axioms ConicFarey.C0_lipschitz

@@ -78,3 +78,4 @@ import ConicFarey.ParamAlgebra
 import ConicFarey.Parametrisation
 import ConicFarey.AdmitClass
 import ConicFarey.ConicRegion
+import ConicFarey.ThetaInterval
