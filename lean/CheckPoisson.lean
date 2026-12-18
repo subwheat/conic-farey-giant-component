@@ -366,3 +366,6 @@ import ConicFarey
 #print axioms ConicFarey.tendsto_FJ_scale
 #print axioms ConicFarey.VD_sub_CD_le_gen
 #print axioms ConicFarey.tendsto_inter_components
+#print axioms ConicFarey.tendsto_C_Kthr
+#print axioms ConicFarey.tendsto_CD_QD
+#print axioms ConicFarey.tendsto_symmDiff_components

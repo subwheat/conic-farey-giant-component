@@ -472,4 +472,202 @@ theorem tendsto_inter_components {S c₀ d₀ u₀ : ℤ} (hS : Squarefree S) (h
     rw [hb']
     nlinarith
 
+/-! ### The sizes of the two components and their symmetric difference -/
+
+lemma tendsto_Fsigma_scale {z : ℝ} (hz : 0 < z) :
+    Tendsto (fun t : ℝ => Fsigma 1 (t * z)) (𝓝 1) (𝓝 (Fsigma 1 z)) := by
+  have hc : ContinuousAt (Fsigma 1) z :=
+    (continuousOn_Fsigma (Or.inl rfl)).continuousAt (Ici_mem_nhds hz)
+  have h : Tendsto (fun t : ℝ => t * z) (𝓝 1) (𝓝 z) := by
+    have := (tendsto_id (x := (𝓝 (1 : ℝ)))).mul_const z
+    rwa [one_mul] at this
+  exact hc.tendsto.comp h
+
+/-- `∃ t < 1` (resp. `t > 1`) with `F₊(tz)` on the right side of a bound `≠ r`. -/
+lemma exists_scale_lt {z a : ℝ} (hz : 0 < z) (ha : a < Fsigma 1 z) :
+    ∃ t, 1 / 2 < t ∧ t < 1 ∧ a < Fsigma 1 (t * z) := by
+  have hev := (tendsto_Fsigma_scale hz).eventually (Ioi_mem_nhds ha)
+  have hev' : ∀ᶠ t in 𝓝[<] (1 : ℝ), a < Fsigma 1 (t * z) ∧ 1 / 2 < t :=
+    (hev.and (lt_mem_nhds (show (1 / 2 : ℝ) < 1 by norm_num))).filter_mono nhdsWithin_le_nhds
+  obtain ⟨t, ⟨h1, h2⟩, h3⟩ := (hev'.and self_mem_nhdsWithin).exists
+  exact ⟨t, h2, h3, h1⟩
+
+lemma exists_scale_gt {z b : ℝ} (hz : 0 < z) (hb : Fsigma 1 z < b) :
+    ∃ t, 1 < t ∧ Fsigma 1 (t * z) < b := by
+  have hev := (tendsto_Fsigma_scale hz).eventually (Iio_mem_nhds hb)
+  have hev' : ∀ᶠ t in 𝓝[>] (1 : ℝ), Fsigma 1 (t * z) < b := hev.filter_mono nhdsWithin_le_nhds
+  obtain ⟨t, h1, h3⟩ := (hev'.and self_mem_nhdsWithin).exists
+  exact ⟨t, h3, h1⟩
+
+/-- **The largest component at `K_r`**: `C(K_r(X))/N_S(X) → r` (`σ = +`). -/
+theorem tendsto_C_Kthr {S c₀ d₀ u₀ : ℤ} (hS : Squarefree S) (hS0 : 0 < S)
+    (h0 : IsDeparture 1 S c₀ d₀ u₀) {r z : ℝ} (hz : 0 < z) (hFz : Fsigma 1 z = r) :
+    Tendsto (fun X : ℝ => (Ccount 1 S X (Kthr 1 S X r) : ℝ) / (departures 1 S X).card) atTop
+      (𝓝 r) := by
+  have hσ : (1 : ℤ) = 1 ∨ (1 : ℤ) = -1 := Or.inl rfl
+  have hν := nuS_pos hσ hS0 h0
+  set lam := z / nuS 1 c₀ d₀ with hlamdef
+  have hlam : 0 < lam := div_pos hz hν
+  have hνl : ∀ t : ℝ, nuS 1 c₀ d₀ * (t * lam) = t * z := fun t => by
+    rw [hlamdef]; field_simp
+  have hN := tendsto_card_departures hσ hS hS0 h0
+  have hK := tendsto_threshold hσ hS hS0 h0 hz hFz
+  rw [← hlamdef] at hK
+  rw [tendsto_order]
+  constructor
+  · intro a ha
+    rw [← hFz] at ha
+    obtain ⟨t, ht0, ht1, hta⟩ := exists_scale_lt hz ha
+    have hC := tendsto_C_of_degreeLaw hσ hS hS0 h0 (degreeLawV hσ hS hS0 h0)
+      (lam := t * lam) (by positivity)
+    rw [hνl] at hC
+    filter_upwards [(tendsto_order.1 hC).1 a hta, (tendsto_order.1 hK).1 (t * lam)
+      (by nlinarith), hN.eventually_gt_atTop 0, eventually_gt_atTop 1] with X e1 e2 hNX hX
+    have hL := Real.log_pos hX
+    have hX0 : 0 < X := by linarith
+    have hm : ((⌊t * lam * X / Real.log X⌋₊ : ℕ) : ℝ) ≤ (Kthr 1 S X r : ℝ) := by
+      refine (Nat.floor_le (by positivity)).trans ?_
+      rw [lt_div_iff₀ hX0] at e2
+      rw [div_le_iff₀ hL]; linarith
+    have := Ccount_mono 1 S X hm
+    have h' : (Ccount 1 S X (⌊t * lam * X / Real.log X⌋₊ : ℕ) : ℝ) ≤
+        Ccount 1 S X (Kthr 1 S X r) := by exact_mod_cast this
+    exact lt_of_lt_of_le e1 (div_le_div_of_nonneg_right h' hNX.le)
+  · intro b hb
+    rw [← hFz] at hb
+    obtain ⟨t, ht1, htb⟩ := exists_scale_gt hz hb
+    have hC := tendsto_C_of_degreeLaw hσ hS hS0 h0 (degreeLawV hσ hS hS0 h0)
+      (lam := t * lam) (by positivity)
+    rw [hνl] at hC
+    filter_upwards [(tendsto_order.1 hC).2 b htb, (tendsto_order.1 hK).2 (t * lam)
+      (by nlinarith), hN.eventually_gt_atTop 0, eventually_gt_atTop 1] with X e1 e2 hNX hX
+    have hL := Real.log_pos hX
+    have hX0 : 0 < X := by linarith
+    have hm : (Kthr 1 S X r : ℝ) ≤ ((⌊t * lam * X / Real.log X⌋₊ : ℕ) : ℝ) := by
+      have : (Kthr 1 S X r : ℝ) ≤ t * lam * X / Real.log X := by
+        rw [div_lt_iff₀ hX0] at e2
+        rw [le_div_iff₀ hL]; linarith
+      exact_mod_cast Nat.le_floor this
+    have := Ccount_mono 1 S X hm
+    have h' : (Ccount 1 S X (Kthr 1 S X r) : ℝ) ≤
+        Ccount 1 S X (⌊t * lam * X / Real.log X⌋₊ : ℕ) := by exact_mod_cast this
+    exact lt_of_le_of_lt (div_le_div_of_nonneg_right h' hNX.le) e1
+
+/-- **The largest component of `G^D` at `Q_D(r)`**: `C_D(Q_D(r))/N_S(X) → r` (`σ = +`). -/
+theorem tendsto_CD_QD {S c₀ d₀ u₀ : ℤ} (hS : Squarefree S) (hS0 : 0 < S)
+    (h0 : IsDeparture 1 S c₀ d₀ u₀) {r z : ℝ} (hz : 0 < z) (hFz : Fsigma 1 z = r) :
+    Tendsto (fun X : ℝ => (CDcount 1 S X (QD S X r) : ℝ) / (departures 1 S X).card) atTop
+      (𝓝 r) := by
+  have hσ : (1 : ℤ) = 1 ∨ (1 : ℤ) = -1 := Or.inl rfl
+  have hν := nuS_pos hσ hS0 h0
+  have hs2 : (0 : ℝ) < √2 := by positivity
+  set lam := z / nuS 1 c₀ d₀ with hlamdef
+  have hlam : 0 < lam := div_pos hz hν
+  have hH : ∀ t : ℝ, 0 < t → HS c₀ d₀ (t * (√2 * lam) / √2) = Fsigma 1 (t * z) := fun t ht => by
+    rw [show t * (√2 * lam) / √2 = t * lam by field_simp,
+      ← Fplus_eq_HS c₀ d₀ (lam := t * lam) (by positivity)]
+    congr 1
+    rw [hlamdef]; field_simp
+  have hN := tendsto_card_departures hσ hS hS0 h0
+  have hQ := tendsto_QD hS hS0 h0 hz hFz
+  have hQ' : √2 * z / nuS 1 c₀ d₀ = √2 * lam := by rw [hlamdef]; ring
+  rw [hQ'] at hQ
+  rw [tendsto_order]
+  constructor
+  · intro a ha
+    rw [← hFz] at ha
+    obtain ⟨t, ht0, ht1, hta⟩ := exists_scale_lt hz ha
+    have hC := tendsto_CD_HS hS hS0 h0 (μ := t * (√2 * lam)) (by positivity)
+    rw [hH t (by linarith)] at hC
+    filter_upwards [(tendsto_order.1 hC).1 a hta, (tendsto_order.1 hQ).1 (t * (√2 * lam))
+      (by nlinarith [mul_pos hs2 hlam]), hN.eventually_gt_atTop 0, eventually_gt_atTop 1]
+      with X e1 e2 hNX hX
+    have hL := Real.log_pos hX
+    have hX0 : 0 < X := by linarith
+    have hm : t * (√2 * lam) * X / Real.log X ≤ QD S X r := by
+      rw [lt_div_iff₀ hX0] at e2
+      rw [div_le_iff₀ hL]; linarith
+    have := CDcount_mono 1 S X hm
+    have h' : (CDcount 1 S X (t * (√2 * lam) * X / Real.log X) : ℝ) ≤
+        CDcount 1 S X (QD S X r) := by exact_mod_cast this
+    exact lt_of_lt_of_le e1 (div_le_div_of_nonneg_right h' hNX.le)
+  · intro b hb
+    rw [← hFz] at hb
+    obtain ⟨t, ht1, htb⟩ := exists_scale_gt hz hb
+    have hC := tendsto_CD_HS hS hS0 h0 (μ := t * (√2 * lam)) (by positivity)
+    rw [hH t (by linarith)] at hC
+    filter_upwards [(tendsto_order.1 hC).2 b htb, (tendsto_order.1 hQ).2 (t * (√2 * lam))
+      (by nlinarith [mul_pos hs2 hlam]), hN.eventually_gt_atTop 0, eventually_gt_atTop 1]
+      with X e1 e2 hNX hX
+    have hL := Real.log_pos hX
+    have hX0 : 0 < X := by linarith
+    have hm : QD S X r ≤ t * (√2 * lam) * X / Real.log X := by
+      rw [div_lt_iff₀ hX0] at e2
+      rw [le_div_iff₀ hL]; linarith
+    have := CDcount_mono 1 S X hm
+    have h' : (CDcount 1 S X (QD S X r) : ℝ) ≤
+        CDcount 1 S X (t * (√2 * lam) * X / Real.log X) := by exact_mod_cast this
+    exact lt_of_le_of_lt (div_le_div_of_nonneg_right h' hNX.le) e1
+
+open Classical in
+/-- **Corollary 5.2, the two components differ**: for any largest components `C₁` (at `K_r`)
+and `C_D` (at `Q_D(r)`), `|C₁ Δ C_D|/N_S(X) = (|C₁ \ C_D| + |C_D \ C₁|)/N_S(X) → 2(r - I_r) > 0`. -/
+theorem tendsto_symmDiff_components {S c₀ d₀ u₀ : ℤ} (hS : Squarefree S) (hS0 : 0 < S)
+    (h0 : IsDeparture 1 S c₀ d₀ u₀) {r z : ℝ} (hz : 0 < z) (hFz : Fsigma 1 z = r)
+    {x₁ x₂ : ℝ → ℤ × ℤ × ℤ}
+    (h₁ : ∀ᶠ X in atTop, ((departures 1 S X).filter fun y =>
+      (graphK 1 S X (Kthr 1 S X r)).Reachable (x₁ X) y).card = Ccount 1 S X (Kthr 1 S X r))
+    (h₂ : ∀ᶠ X in atTop, ((departures 1 S X).filter fun y =>
+      (graphD 1 S X (QD S X r)).Reachable (x₂ X) y).card = CDcount 1 S X (QD S X r)) :
+    Tendsto (fun X : ℝ => ((((departures 1 S X).filter fun y =>
+        (graphK 1 S X (Kthr 1 S X r)).Reachable (x₁ X) y) \
+        ((departures 1 S X).filter fun y =>
+          (graphD 1 S X (QD S X r)).Reachable (x₂ X) y)).card +
+        (((departures 1 S X).filter fun y =>
+          (graphD 1 S X (QD S X r)).Reachable (x₂ X) y) \
+        ((departures 1 S X).filter fun y =>
+          (graphK 1 S X (Kthr 1 S X r)).Reachable (x₁ X) y)).card : ℝ) /
+        (departures 1 S X).card) atTop
+      (𝓝 (2 * (r - (r + 3 * (2 / π * ∫ ϑ in (0 : ℝ)..π / 6,
+        Pfront (betaS c₀ d₀ * (z / nuS 1 c₀ d₀)) ϑ)) / 2))) ∧
+    0 < 2 * (r - (r + 3 * (2 / π * ∫ ϑ in (0 : ℝ)..π / 6,
+        Pfront (betaS c₀ d₀ * (z / nuS 1 c₀ d₀)) ϑ)) / 2) := by
+  have hσ : (1 : ℤ) = 1 ∨ (1 : ℤ) = -1 := Or.inl rfl
+  have hν := nuS_pos hσ hS0 h0
+  have hpi := Real.pi_pos
+  have hβ : 0 < betaS c₀ d₀ := by unfold betaS; positivity
+  have hlam : 0 < z / nuS 1 c₀ d₀ := div_pos hz hν
+  have hr : r = HS c₀ d₀ (z / nuS 1 c₀ d₀) := by
+    rw [← hFz, ← Fplus_eq_HS c₀ d₀ (lam := z / nuS 1 c₀ d₀) (by positivity)]
+    congr 1
+    field_simp
+  refine ⟨?_, ?_⟩
+  · have hC1 := tendsto_C_Kthr hS hS0 h0 hz hFz
+    have hC2 := tendsto_CD_QD hS hS0 h0 hz hFz
+    have hI := tendsto_inter_components hS hS0 h0 hz hFz h₁ h₂
+    have h := (hC1.add hC2).sub (hI.const_mul 2)
+    have e : r + r - 2 * ((r + 3 * (2 / π * ∫ ϑ in (0 : ℝ)..π / 6,
+        Pfront (betaS c₀ d₀ * (z / nuS 1 c₀ d₀)) ϑ)) / 2) =
+        2 * (r - (r + 3 * (2 / π * ∫ ϑ in (0 : ℝ)..π / 6,
+          Pfront (betaS c₀ d₀ * (z / nuS 1 c₀ d₀)) ϑ)) / 2) := by ring
+    rw [e] at h
+    refine h.congr' ?_
+    filter_upwards [h₁, h₂] with X e1 e2
+    set A := (departures 1 S X).filter fun y => (graphK 1 S X (Kthr 1 S X r)).Reachable (x₁ X) y
+    set B := (departures 1 S X).filter fun y => (graphD 1 S X (QD S X r)).Reachable (x₂ X) y
+    have k1 := Finset.card_sdiff_add_card_inter A B
+    have k2 := Finset.card_sdiff_add_card_inter B A
+    rw [Finset.inter_comm B A] at k2
+    have k1' : ((A \ B).card : ℝ) + (A ∩ B).card = A.card := by exact_mod_cast k1
+    have k2' : ((B \ A).card : ℝ) + (A ∩ B).card = B.card := by exact_mod_cast k2
+    rw [← e1, ← e2]
+    have hAB : ((A \ B).card : ℝ) + (B \ A).card = A.card + B.card - 2 * (A ∩ B).card := by
+      linarith
+    rw [hAB]
+    ring
+  · rw [hr]
+    have := frontier_symmDiff_pos (mul_pos hβ hlam)
+    rw [HS_eq_integral_Pfront c₀ d₀ (mul_pos hβ hlam).le]
+    exact this
+
 end ConicFarey
