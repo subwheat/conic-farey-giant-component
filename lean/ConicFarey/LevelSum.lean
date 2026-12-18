@@ -22,16 +22,22 @@ variable {Q P Q₀ P₀ : ℤ}
 /-- The successor window of `x` is the closed window of Step 4. -/
 lemma succWin_eq_closed (cand : ℕ → Finset (ℤ × ℤ)) (s rad : ℤ × ℤ → ℝ) {i : ℕ} {x : ℤ × ℤ}
     {H : ℤ} {u v : ℝ} (hcand : cand (i + 1) = candBlock H u v)
-    (hs : ∀ y, s y = (y.2 : ℝ) / y.1) (hsx : s x = (P : ℝ) / Q) (c : ℝ) :
+    (hs : ∀ y ∈ candBlock H u v, s y = (y.2 : ℝ) / y.1) (hsx : s x = (P : ℝ) / Q) (c : ℝ) :
     succWin cand s rad c i x =
       (candBlock H u v).filter (fun y => |(y.2 : ℝ) / y.1 - (P : ℝ) / Q| ≤ c * rad x) := by
   ext y
-  rw [mem_succWin, mem_filter, hcand, hs y, hsx]
+  rw [mem_succWin, mem_filter, hcand, hsx]
+  constructor
+  · rintro ⟨hy, h⟩
+    exact ⟨hy, by rwa [hs y hy] at h⟩
+  · rintro ⟨hy, h⟩
+    exact ⟨hy, by rwa [hs y hy]⟩
 
 /-- **Brick 4b-ii-a: `hsumP` and `hsumM` at one parent.** -/
 theorem level_sums (h : Q * P₀ - P * Q₀ = 1) (hQ : 0 < Q) (hQ₀ : 0 ≤ Q₀)
     (cand : ℕ → Finset (ℤ × ℤ)) (s rad : ℤ × ℤ → ℝ) {i : ℕ} {x : ℤ × ℤ} {H : ℤ} (hH : 1 ≤ H)
-    {u v : ℝ} (hcand : cand (i + 1) = candBlock H u v) (hs : ∀ y, s y = (y.2 : ℝ) / y.1)
+    {u v : ℝ} (hcand : cand (i + 1) = candBlock H u v)
+    (hs : ∀ y ∈ candBlock H u v, s y = (y.2 : ℝ) / y.1)
     (hsx : s x = (P : ℝ) / Q) {M : ℕ} (hM : 0 < M) (w : ℕ × ℕ → ℝ) (hw : ∀ κ, 0 ≤ w κ)
     {a ν : ℝ} (ha : 0 ≤ a) (hν : 0 ≤ ν)
     (hrad : ∀ y ∈ candBlock H u v, rad y = a * w (resN M y) / ((y.1 : ℤ) : ℝ) ^ 2)

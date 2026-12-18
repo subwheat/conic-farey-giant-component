@@ -116,7 +116,8 @@ The parent `x = (q, p)` is any primitive point (a candidate); its basis comes fr
 radii), with `A ≤ 1/32` and `e₀ ≤ 2(1-η) A s²`, `2(1+η)² A s² ≤ e₁`. -/
 theorem cand_level_sums (cand : ℕ → Finset (ℤ × ℤ)) (s rad : ℤ × ℤ → ℝ) {i : ℕ}
     {x : ℤ × ℤ} (hQ : 0 < x.1) (hg : Int.gcd x.1 x.2 = 1) {H : ℤ} (hH : 1 ≤ H) {u v : ℝ}
-    (hcand : cand (i + 1) = candBlock H u v) (hs : ∀ y, s y = (y.2 : ℝ) / y.1) {M : ℕ}
+    (hcand : cand (i + 1) = candBlock H u v) (hs : ∀ y ∈ candBlock H u v, s y = (y.2 : ℝ) / y.1)
+    (hsx : s x = (x.2 : ℝ) / x.1) {M : ℕ}
     (hM : 0 < M) (w : ℕ × ℕ → ℝ) (hw : ∀ κ, 0 ≤ w κ) {a ν : ℝ} (ha : 0 ≤ a) (hν : 0 ≤ ν)
     (hrad : ∀ y ∈ candBlock H u v, rad y = a * w (resN M y) / ((y.1 : ℤ) : ℝ) ^ 2)
     {η : ℝ} (hη : 0 < η) (hη1 : η < 1) (hr : 0 < rad x)
@@ -210,7 +211,7 @@ theorem cand_level_sums (cand : ℕ → Finset (ℤ × ℤ)) (s rad : ℤ × ℤ
   have hM₂ := key ((1 - η) * r) ((1 + η) * ((1 - η) * r)) ((1 - η) * (2 + η)) (by ring) hf4 hf4'
     (by positivity) (by positivity)
   exact level_sums (P := x.2) (Q := x.1) (Q₀ := Q₀) (P₀ := P₀) hb hQ hQ₀ cand s rad
-    (i := i) (x := x) hH hcand hs (hs x) hM w hw ha hν hrad hη hη1 hr hu hv hRP hRM hXP hXM hJ
+    (i := i) (x := x) hH hcand hs hsx hM w hw ha hν hrad hη hη1 hr hu hv hRP hRM hXP hXM hJ
     hs1 hC hP₁ hP₂ hM₁ hM₂
 
 end ConicFarey

@@ -207,3 +207,4 @@ import ConicFarey
 #print axioms ConicFarey.apriori_sample
 #print axioms ConicFarey.tendsto_rootErr
 #print axioms ConicFarey.tendsto_rootErr_sqrt
+#print axioms ConicFarey.true_sandwich
