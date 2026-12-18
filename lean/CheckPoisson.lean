@@ -414,3 +414,6 @@ import ConicFarey
 #print axioms ConicFarey.same_root_lower_five
 #print axioms ConicFarey.Kmin_same_root
 #print axioms ConicFarey.pair_of_mn_unbounded
+#print axioms ConicFarey.exists_oriented_prime
+#print axioms ConicFarey.split_W
+#print axioms ConicFarey.pair_BU_alg
