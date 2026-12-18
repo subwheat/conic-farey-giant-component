@@ -235,3 +235,8 @@ import ConicFarey
 #print axioms ConicFarey.hasSum_choose_poisson
 #print axioms ConicFarey.Z_compare
 #print axioms ConicFarey.resN_mem_primClasses
+#print axioms ConicFarey.weighted_poisson_law
+#print axioms ConicFarey.Zpaper_mono_a
+#print axioms ConicFarey.targetsJ_eventually_eq
+#print axioms ConicFarey.eventually_no_slope
+#print axioms ConicFarey.mem_targetsJ
