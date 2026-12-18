@@ -304,3 +304,5 @@ import ConicFarey
 #print axioms ConicFarey.contact_nbr
 #print axioms ConicFarey.deg_sandwich_of
 #print axioms ConicFarey.deg_sandwich
+#print axioms ConicFarey.box_target_facts
+#print axioms ConicFarey.box_isolated
