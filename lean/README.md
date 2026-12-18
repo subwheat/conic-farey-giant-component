@@ -104,6 +104,7 @@ Build: `cd lean && lake build && lake env lean CheckPoisson.lean` (axioms: `prop
 | `ConicFarey/Threshold.lean` | §4, brick Q12: **Theorem 4.3 (threshold) from the conclusion of Theorem 4.2**. `Kthr` (`K_r(X) = min{K : C(K) ≥ rN_S(X)}`), `DegreeLawV` (the hypothesis: `V(⌊λX/log X⌋)/N_S → F_σ(ν_S λ)`, Theorem 4.2, **not formalised**), `Ccount_mono`, `tendsto_C_of_degreeLaw`, `exists_Fsigma_eq` (`F_σ⁻¹(r)`), `tendsto_threshold_of_degreeLaw` (`K_r log X/X → F_σ⁻¹(r)/ν_S`), `tendsto_threshold_N_of_degreeLaw` (`N_S K_r log X/X² → F_σ⁻¹(r)`) |
 | `ConicFarey/NeighbourContacts.lean` | §4, brick Q13: **Theorem 4.2, first step: the neighbours of a departure are its weighted contacts**. `classWeight_resN` (the weight of the class of an admitted vector is its `h`), `arith_of_classWeight_pos` (a primitive vector of a class of positive weight passes the arithmetic test), `K1_param_mul` (`K₁(param t, param s) h h' = |Δ| \|qQ − 2pP\| \|pQ − qP\|`, from (4.1)), `nbr_contact` / `contact_nbr` (the two deterministic inclusions), `deg_sandwich_of`, `deg_sandwich`: for `θ` in a compact sub-interval of `Θ`, `q ≥ b√X`, `c ≤ X`, uniformly for `X` large, `Z_{(1−ε)A(t)}(t) ≤ deg_{G_K}(param t) ≤ Z_{(1+ε)A(t)}(t)` with `K = ⌊λX/log X⌋`, `A(t) = λhX/(\|Δ\| q²(1 − 2θ²))`, `Z` the `Z` of Lemma 3.1 with `R = √X` |
 | `ConicFarey/BoxLaw.lean` | §4, brick Q14: **Theorem 4.2 on a box**. `box_target_facts` (the targets of Lemma 3.1 in an admitted class, inside `c ≤ X`, are departures of weight `w₀`), `box_isolated`: for a box (class `κ₀`, `b√X ≤ q < b'√X`, `θ ∈ J`) inside `c ≤ X` and constants `a₋ ≤ (1 − ε)λw₀/(\|Δ\| b'²(1 − 2θ²))`, `(1 + ε)λw₀/(\|Δ\| b²(1 − 2θ²)) ≤ a₊`, the proportion of isolated departures of the box in `G_K`, `K = ⌊λX/log X⌋`, is eventually between `e^{−a₊W*} − ε'` and `e^{−a₋W*} + ε'` (from `deg_sandwich`, the monotonicity of `Z` in `a` and Lemma 3.1 at `j = 0`) |
+| `ConicFarey/BoxCount.lean` | §4, brick Q15: **size of a box**. `tendsto_card_paperTargets`, `tendsto_card_targetsJ`: the number of targets of a box (class `κ₀`, `b√X ≤ q < b'√X`, `θ ∈ J ⊂ [α, β]`) divided by `X` tends to `vol = (β − α)/2 · (6/π²)/#classes · (b'² − b²)`; `box_isolated_abs`: eventually the number of isolated departures of the box divided by `X` is between `vol·e^{−a₊W*} − δ` and `vol·e^{−a₋W*} + δ` |
 | `ConicFarey/MoebiusTwo.lean` | `cMoeb_eq`: `∑ μ(d)/d² = 6/π²` (from `L(1,2)L(μ,2) = 1` and `ζ(2) = π²/6`); `tendsto_primitive_sector_six`: limit `(β−α)/2 · 6/π²` | the constant `6/π²` |
 
 The probability space is a finite type with the uniform measure; no measure theory is used.
@@ -158,6 +159,8 @@ sense of Lemma 3.1 (weights of the classes, `R = √X`), with `a` between `(1 �
 `(1 + ε)A(t)`, `A(t) = λhX/(|Δ| q²(1 − 2θ²)) = λ/(y √|Δ| B(x))`, uniformly for `X` large.
 **Second step**: on a box of targets of Lemma 3.1 inside `c ≤ X`, the proportion of isolated
 departures is asymptotically between `e^{−a₊W*}` and `e^{−a₋W*}` (`box_isolated` in `BoxLaw.lean`).
+The box holds `vol·X + o(X)` departures, so its isolated departures number between
+`vol·e^{−a₊W*}X − δX` and `vol·e^{−a₋W*}X + δX` (`box_isolated_abs` in `BoxCount.lean`).
 
 Not formalised: the end of Theorem 4.2 (the mixture over boxes, weighted by Proposition 2.4, and
 the limits `ε → 0`, boxes → 0, `η, δ → 0`, giving `V/N_S → F_σ(ν_S λ)`), the error term

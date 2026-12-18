@@ -306,3 +306,6 @@ import ConicFarey
 #print axioms ConicFarey.deg_sandwich
 #print axioms ConicFarey.box_target_facts
 #print axioms ConicFarey.box_isolated
+#print axioms ConicFarey.tendsto_card_paperTargets
+#print axioms ConicFarey.tendsto_card_targetsJ
+#print axioms ConicFarey.box_isolated_abs

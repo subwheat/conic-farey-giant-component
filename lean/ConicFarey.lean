@@ -90,3 +90,4 @@ import ConicFarey.Fsigma
 import ConicFarey.Threshold
 import ConicFarey.NeighbourContacts
 import ConicFarey.BoxLaw
+import ConicFarey.BoxCount
