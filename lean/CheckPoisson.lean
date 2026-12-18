@@ -372,3 +372,13 @@ import ConicFarey
 #print axioms ConicFarey.eventually_large_c
 #print axioms ConicFarey.tendsto_localise_D
 #print axioms ConicFarey.tendsto_localise_K
+#print axioms ConicFarey.trace_mod_eight
+#print axioms ConicFarey.square_form
+#print axioms ConicFarey.pair_square
+#print axioms ConicFarey.K1_pair
+#print axioms ConicFarey.pair_mod_four
+#print axioms ConicFarey.pair_five
+#print axioms ConicFarey.equal_labels_lower
+#print axioms ConicFarey.Kmin_seven
+#print axioms ConicFarey.Kmin_thirtyone
+#print axioms ConicFarey.trace_prime_mod_eight

@@ -101,3 +101,6 @@ import ConicFarey.CorollarySqrt2
 import ConicFarey.Frontier30
 import ConicFarey.Frontier30Comp
 import ConicFarey.Frontier30Loc
+import ConicFarey.PairSquare
+import ConicFarey.KminExamples
+import ConicFarey.TracePrime
