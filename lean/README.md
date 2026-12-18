@@ -107,6 +107,7 @@ Build: `cd lean && lake build && lake env lean CheckPoisson.lean` (axioms: `prop
 | `ConicFarey/BoxCount.lean` | §4, brick Q15: **size of a box**. `tendsto_card_paperTargets`, `tendsto_card_targetsJ`: the number of targets of a box (class `κ₀`, `b√X ≤ q < b'√X`, `θ ∈ J ⊂ [α, β]`) divided by `X` tends to `vol = (β − α)/2 · (6/π²)/#classes · (b'² − b²)`; `box_isolated_abs`: eventually the number of isolated departures of the box divided by `X` is between `vol·e^{−a₊W*} − δ` and `vol·e^{−a₋W*} + δ` |
 | `ConicFarey/DegreeIdent.lean` | §4, brick Q16: **`F_σ` as an integral over `Θ`**. `integral_comp_xOf`: the substitution `x = x(θ)` (`x' = -Δ(1 - 2θ²)/C₀²`, monotone), for any integrand; `nu_mul_Fsigma`: `ν_S F_σ(ν_S λ) = W*/2 ∫_Θ (1 - E₂(β(θ)))/C₀(θ) dθ` and `nu_mul_one_sub_Fsigma`: `ν_S (1 - F_σ(ν_S λ)) = W*/2 ∫_Θ E₂(β(θ))/C₀(θ) dθ`, with `β(θ) = λW*C₀(θ)/(\|Δ\|(1 - 2θ²)) = 2ν_S λ f_σ(x(θ))` |
 | `ConicFarey/Riemann.lean` | §4, brick Q17: **Riemann sums for the mixture**. `riemann_param`: for `f` continuous on `[α, β] × [0, s₀]`, `∑_{i<m} h f(α + ih, h) → ∫_α^β f(θ, 0) dθ`, `h = (β − α)/m` (uniform continuity); `ysum_lower`: `(1/n) ∑_{k=1}^{n−1} e^{−c n/k} ≥ E₂(c) − 1/n`; `ysum_upper`: `(1/n) ∑_{k=1}^{n−1} (1 − e^{−c n/(k+1)}) ≥ 1 − E₂(c) − 2/n` |
+| `ConicFarey/DegreeLaw.lean` | §4, brick Q18: **Theorem 4.2 (degree law) and Theorem 4.3 without hypothesis**. The grid boxes (`θ`-strips `[θᵢ, θᵢ + h)`, admitted classes `κ`, slices `k/n ≤ q² C_max/(w(κ) X) < (k + 1)/n`): `boxT_law` (law of a box, from `box_isolated_abs`), `boxT_disjoint` (the boxes are disjoint), `strip_lower_plus`/`strip_lower_minus` (sum over a strip), `integral_Theta_le_inner` (the ends of `Θ`); `box_mixture`: eventually `V/X ≥ ν_S F_σ(ν_S λ) − δ` and `(N_S − V)/X ≥ ν_S(1 − F_σ(ν_S λ)) − δ`; **`degreeLawV`**: `V(⌊λX/log X⌋)/N_S(X) → F_σ(ν_S λ)`; **`tendsto_threshold`**: `K_r(X) log X/X → F_σ⁻¹(r)/ν_S`, **`tendsto_threshold_N`**: `N_S(X) K_r(X) log X/X² → F_σ⁻¹(r)` |
 | `ConicFarey/MoebiusTwo.lean` | `cMoeb_eq`: `∑ μ(d)/d² = 6/π²` (from `L(1,2)L(μ,2) = 1` and `ζ(2) = π²/6`); `tendsto_primitive_sector_six`: limit `(β−α)/2 · 6/π²` | the constant `6/π²` |
 
 The probability space is a finite type with the uniform measure; no measure theory is used.
@@ -149,21 +150,23 @@ base departure as the anchor `x₀`; `tendsto_V_sub_C`: `(V(K) − C(K))/N_S(X) 
 **The function `F_σ` of Theorem 1.3** is formalised with the properties stated after Theorem 1.2:
 continuous and strictly increasing from `0` to `1` on `[0, ∞)` (`Fsigma.lean`).
 
-**Theorem 4.3 (threshold)** is formalised *conditionally on the conclusion of Theorem 4.2*
-(`DegreeLawV`: `V(⌊λX/log X⌋)/N_S(X) → F_σ(ν_S λ)`), exactly as the paper derives it: with
-Theorem 1.2 and the properties of `F_σ`, `C(⌊λX/log X⌋)/N_S → F_σ(ν_S λ)`,
-`K_r(X) log X/X → F_σ⁻¹(r)/ν_S` and `N_S(X) K_r(X) log X/X² → F_σ⁻¹(r)` (`Threshold.lean`).
+**Theorem 4.2 (degree law) is formalised** (`degreeLawV` in `DegreeLaw.lean`):
+`V(⌊λX/log X⌋)/N_S(X) → F_σ(ν_S λ)` for every `λ > 0`, `V` the number of non-isolated departures.
+The proof follows the paper: the neighbours of a departure are its contacts in the sense of
+Lemma 3.1 with `a ≈ A(t) = λhX/(|Δ| q²(1 − 2θ²))` (`deg_sandwich` in `NeighbourContacts.lean`); on
+a box of targets the proportion of isolated departures is between `e^{−a₊W*}` and `e^{−a₋W*}`
+(`box_isolated` in `BoxLaw.lean`, from Lemma 3.1 at `j = 0`), and the box holds `vol·X + o(X)`
+departures (`box_isolated_abs` in `BoxCount.lean`); the boxes of a grid in `(θ, class, c/X)` are
+disjoint, their sum is a Riemann sum (`riemann_param`, `ysum_lower`, `ysum_upper` in
+`Riemann.lean`), and the limit is identified with `F_σ` by the substitution `x = x(θ)`:
+`ν_S F_σ(ν_S λ) = W*/2 ∫_Θ (1 − E₂(β(θ)))/C₀(θ) dθ`, `β(θ) = λW*C₀(θ)/(|Δ|(1 − 2θ²))`
+(`nu_mul_Fsigma` in `DegreeIdent.lean`).
 
-**Theorem 4.2 (degree law), first step** is formalised (`deg_sandwich` in
-`NeighbourContacts.lean`): for a departure `param(q, p)` with `θ = p/q` in a compact sub-interval of
-`Θ`, `q ≥ b√X` and `c ≤ X`, its neighbours in `G_K`, `K = ⌊λX/log X⌋`, are its contacts in the
-sense of Lemma 3.1 (weights of the classes, `R = √X`), with `a` between `(1 − ε)A(t)` and
-`(1 + ε)A(t)`, `A(t) = λhX/(|Δ| q²(1 − 2θ²)) = λ/(y √|Δ| B(x))`, uniformly for `X` large.
-**Second step**: on a box of targets of Lemma 3.1 inside `c ≤ X`, the proportion of isolated
-departures is asymptotically between `e^{−a₊W*}` and `e^{−a₋W*}` (`box_isolated` in `BoxLaw.lean`).
-The box holds `vol·X + o(X)` departures, so its isolated departures number between
-`vol·e^{−a₊W*}X − δX` and `vol·e^{−a₋W*}X + δX` (`box_isolated_abs` in `BoxCount.lean`).
+**Theorem 4.3 (threshold) is formalised without hypothesis** (`tendsto_threshold`,
+`tendsto_threshold_N` in `DegreeLaw.lean`): for `0 < r < 1` and `z = F_σ⁻¹(r)`,
+`K_r(X) log X/X → z/ν_S` and `N_S(X) K_r(X) log X/X² → z`. The derivation from Theorem 4.2
+(`tendsto_threshold_of_degreeLaw` in `Threshold.lean`, with Theorem 1.2 and the properties of
+`F_σ`) is kept as it was.
 
-Not formalised: the end of Theorem 4.2 (the mixture over boxes, weighted by Proposition 2.4, and
-the limits `ε → 0`, boxes → 0, `η, δ → 0`, giving `V/N_S → F_σ(ν_S λ)`), the error term
-`O(√X log X)`, §5 (corollaries), §6 (classes).
+Not formalised: the error term `O(√X log X)` of Theorem 1.1, §5 (corollaries √2 and 30°), §6
+(classes).

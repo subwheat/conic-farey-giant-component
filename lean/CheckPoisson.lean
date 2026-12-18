@@ -315,3 +315,9 @@ import ConicFarey
 #print axioms ConicFarey.riemann_param
 #print axioms ConicFarey.ysum_lower
 #print axioms ConicFarey.ysum_upper
+#print axioms ConicFarey.boxT_law
+#print axioms ConicFarey.boxT_disjoint
+#print axioms ConicFarey.box_mixture
+#print axioms ConicFarey.degreeLawV
+#print axioms ConicFarey.tendsto_threshold
+#print axioms ConicFarey.tendsto_threshold_N

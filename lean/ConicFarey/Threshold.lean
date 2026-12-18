@@ -26,8 +26,8 @@ namespace ConicFarey
 noncomputable def Kthr (σ S : ℤ) (X r : ℝ) : ℕ :=
   sInf {K : ℕ | r * (departures σ S X).card ≤ Ccount σ S X K}
 
-/-- **The conclusion of Theorem 4.2 used in Theorem 4.3** (not formalised here, taken as a
-hypothesis): `V(⌊λX/log X⌋)/N_S(X) → F_σ(ν_S λ)` for every `λ > 0`. -/
+/-- **The conclusion of Theorem 4.2 used in Theorem 4.3** (taken as a hypothesis in this file, proved
+in `DegreeLaw.lean` as `degreeLawV`): `V(⌊λX/log X⌋)/N_S(X) → F_σ(ν_S λ)` for every `λ > 0`. -/
 def DegreeLawV (σ S c₀ d₀ : ℤ) : Prop :=
   ∀ lam : ℝ, 0 < lam → Tendsto (fun X : ℝ =>
     (Vcount σ S X (⌊lam * X / Real.log X⌋₊ : ℕ) : ℝ) / (departures σ S X).card) atTop
