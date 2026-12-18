@@ -97,3 +97,4 @@ import ConicFarey.DegreeLaw
 import ConicFarey.FPlus
 import ConicFarey.DGraph
 import ConicFarey.DegreeLawD
+import ConicFarey.CorollarySqrt2

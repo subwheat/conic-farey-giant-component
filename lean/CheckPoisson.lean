@@ -346,3 +346,9 @@ import ConicFarey
 #print axioms ConicFarey.boxD_mixture
 #print axioms ConicFarey.degreeLawVD
 #print axioms ConicFarey.tendsto_VD_HS
+#print axioms ConicFarey.one_component_strong
+#print axioms ConicFarey.VD_sub_CD_le
+#print axioms ConicFarey.tendsto_VD_sub_CD
+#print axioms ConicFarey.tendsto_CD_HS
+#print axioms ConicFarey.tendsto_QD
+#print axioms ConicFarey.tendsto_QD_div_Kthr
