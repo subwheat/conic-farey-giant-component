@@ -437,14 +437,17 @@ theorem upper_same_root {S R e e' : ℤ} (hS : 0 < S) (hsq : Squarefree S)
     (hR : S ∣ R ^ 2 - 2) (he : Odd e) (he' : Odd e') (hee : ¬ e ≡ e' [ZMOD 4]) :
     ∃ σ c₁ d₁ u₁ c₂ d₂ u₂ : ℤ, (σ = 1 ∨ σ = -1) ∧ IsDeparture σ S c₁ d₁ u₁ ∧
       IsDeparture σ S c₂ d₂ u₂ ∧ (c₁, d₁) ≠ (c₂, d₂) ∧ S ∣ c₁ - R * d₁ ∧ S ∣ c₂ - R * d₂ ∧
-      c₁ * u₁ ≡ e [ZMOD 4] ∧ c₂ * u₂ ≡ e' [ZMOD 4] ∧ K1 (c₁, d₁, u₁) (c₂, d₂, u₂) ≤ 5 * S := by
+      c₁ * u₁ ≡ e [ZMOD 4] ∧ c₂ * u₂ ≡ e' [ZMOD 4] ∧
+      K1 (c₁, d₁, u₁) (c₂, d₂, u₂) = (((if σ * S % 5 = 1 ∨ σ * S % 5 = 4 then 5 else 1) * S : ℤ) : ℝ) := by
   obtain ⟨σ, c, d, hσ, hdep, hor, hbit⟩ := label_exists hS hsq h8 hR he
   -- the choice of `(m, n)`
   have hchoice : ∃ m n : ℤ, (m = 1 ∨ m = -1) ∧ (n = 1 ∨ n = 5) ∧ IsCoprime (m - R * n) S ∧
-      (σ * S % 5 = 1 ∨ σ * S % 5 = 4 → (5 : ℤ) ∣ m * n) := by
+      (σ * S % 5 = 1 ∨ σ * S % 5 = 4 → (5 : ℤ) ∣ m * n) ∧
+      |m * n| = if σ * S % 5 = 1 ∨ σ * S % 5 = 4 then 5 else 1 := by
     by_cases hsq5 : σ * S % 5 = 1 ∨ σ * S % 5 = 4
     · by_cases h7 : (7 : ℤ) ∣ 1 - 5 * R
-      · refine ⟨-1, 5, Or.inr rfl, Or.inr rfl, ?_, fun _ => ⟨-1, by ring⟩⟩
+      · refine ⟨-1, 5, Or.inr rfl, Or.inr rfl, ?_, fun _ => ⟨-1, by ring⟩,
+          by simp only [hsq5, ↓reduceIte]; norm_num⟩
         apply isCoprime_of_nat_prime
         intro ℓ hℓ h1 h2
         have h49 : (ℓ : ℤ) ∣ 49 := by
@@ -459,7 +462,8 @@ theorem upper_same_root {S R e e' : ℤ} (hS : 0 < S) (hsq : Squarefree S)
           have := dvd_sub h7 (show ((7 : ℕ) : ℤ) ∣ -1 - R * 5 from h1)
           rwa [show 1 - 5 * R - (-1 - R * 5) = 2 by ring] at this
         norm_num at this
-      · refine ⟨1, 5, Or.inl rfl, Or.inr rfl, ?_, fun _ => ⟨1, by ring⟩⟩
+      · refine ⟨1, 5, Or.inl rfl, Or.inr rfl, ?_, fun _ => ⟨1, by ring⟩,
+          by simp only [hsq5, ↓reduceIte]; norm_num⟩
         apply isCoprime_of_nat_prime
         intro ℓ hℓ h1 h2
         have h49 : (ℓ : ℤ) ∣ 49 := by
@@ -471,7 +475,8 @@ theorem upper_same_root {S R e e' : ℤ} (hS : 0 < S) (hsq : Squarefree S)
           exact (Nat.prime_dvd_prime_iff_eq hℓ (by decide)).1 (hℓ.dvd_of_dvd_pow this)
         subst hℓ7
         exact h7 (by rw [show 1 - 5 * R = 1 - R * 5 by ring]; exact_mod_cast h1)
-    · refine ⟨1, 1, Or.inl rfl, Or.inl rfl, ?_, fun h => absurd h hsq5⟩
+    · refine ⟨1, 1, Or.inl rfl, Or.inl rfl, ?_, fun h => absurd h hsq5,
+        by simp only [hsq5, ↓reduceIte]; norm_num⟩
       apply isCoprime_of_nat_prime
       intro ℓ hℓ h1 h2
       have h11 : (ℓ : ℤ) ∣ 1 := by
@@ -480,7 +485,7 @@ theorem upper_same_root {S R e e' : ℤ} (hS : 0 < S) (hsq : Squarefree S)
         exact dvd_sub (dvd_neg.2 (Dvd.dvd.mul_right h1 _)) (h2.trans hR)
       have : ℓ ∣ 1 := by exact_mod_cast h11
       exact hℓ.one_lt.ne' (Nat.dvd_one.1 this)
-  obtain ⟨m, n, hm1, hn1, hcop, h5⟩ := hchoice
+  obtain ⟨m, n, hm1, hn1, hcop, h5, habs⟩ := hchoice
   have hm : Odd m := by rcases hm1 with rfl | rfl <;> decide
   have hmn : IsCoprime m n := by
     rcases hm1 with rfl | rfl
@@ -506,11 +511,7 @@ theorem upper_same_root {S R e e' : ℤ} (hS : 0 < S) (hsq : Squarefree S)
       rcases hm1 with rfl | rfl <;> rcases hn1 with rfl | rfl <;> norm_num
     have := (pair_mod_four hσ dep1 dep2 hm hdot hk).not.1 hgt
     exact bits_of (odd_u dep2) he he' (fun h => this ((by simpa using bit1 : c₁ * 1 ≡ e [ZMOD 4]).trans h.symm)) hee
-  · rw [K1_pair hσ hS hcr]
-    have : |m * n| ≤ 5 := by
-      rcases hm1 with rfl | rfl <;> rcases hn1 with rfl | rfl <;> norm_num
-    have : S * |m * n| ≤ 5 * S := by nlinarith
-    exact_mod_cast this
+  · rw [K1_pair hσ hS hcr, habs, mul_comm]
 
 /-- **Opposite roots** (`f = S`, `g = 1`): `K_min(X, Y) ≤ 5S`. -/
 theorem upper_opposite_root {S R e e' : ℤ} (hS : 1 < S) (hsq : Squarefree S)
@@ -690,7 +691,10 @@ theorem Kmin_le_five {S R R' e e' : ℤ} (hS : 1 < S) (hsq : Squarefree S)
       split_ifs <;> push_cast <;> linarith
     · obtain ⟨σ, c₁, d₁, u₁, c₂, d₂, u₂, hσ, dep1, dep2, hne, or1, or2, b1, b2, hK⟩ :=
         upper_same_root hS0 hsq h8 hR he he' hee
-      exact ⟨σ, c₁, d₁, u₁, c₂, d₂, u₂, hσ, dep1, dep2, hne, or1, conv _ _ or2, b1, b2, hK⟩
+      refine ⟨σ, c₁, d₁, u₁, c₂, d₂, u₂, hσ, dep1, dep2, hne, or1, conv _ _ or2, b1, b2, ?_⟩
+      rw [hK]
+      have hS0R : (0 : ℝ) < S := by exact_mod_cast hS0
+      split_ifs <;> push_cast <;> linarith
   · obtain ⟨σ, c₁, d₁, u₁, c₂, d₂, u₂, hσ, dep1, dep2, hne, or1, or2, b1, b2, hK⟩ :=
       upper_opposite_root hS hsq h8 hR he he'
     refine ⟨σ, c₁, d₁, u₁, c₂, d₂, u₂, hσ, dep1, dep2, hne, or1, ?_, b1, b2, hK⟩
@@ -743,5 +747,75 @@ theorem Kmin_max_infinitely_often (N : ℕ) :
     subst this
     left; omega
   exact Kmin_le_five_prime (Nat.prime_iff_prime_int.mp hS) (by exact_mod_cast hS.pos) h8 hR hR' he he'
+
+/-- Same root (`S ∣ cd' − c'd`): `K₁ ≥ S`, and `K₁ ≥ 5S` when `σS ≡ ±1 mod 5`. -/
+theorem same_root_lower_five {σ S c d u c' d' u' : ℤ} (hσ : σ = 1 ∨ σ = -1) (hS : 0 < S)
+    (h : IsDeparture σ S c d u) (h' : IsDeparture σ S c' d' u')
+    (hne : (c, d) ≠ (c', d')) (hρ : S ∣ c * d' - c' * d) :
+    ((((if σ * S % 5 = 1 ∨ σ * S % 5 = 4 then 5 else 1) * S : ℤ)) : ℝ) ≤
+      K1 (c, d, u) (c', d', u') := by
+  obtain ⟨q, m, n, hq, hm, hmn, ha, hb, hk⟩ := pair_square hσ hS h h'
+  rw [K1_pair hσ hq hb]
+  have hn0 := pair_n_ne_zero hσ h h' hne hb
+  have hm0 : m ≠ 0 := by rintro rfl; exact (Int.not_odd_iff_even.2 ⟨0, by norm_num⟩) hm
+  have hSq' : S ≤ q := by
+    -- `S ∣ q`, as in `same_root_lower`
+    have hcS : IsCoprime c S := by
+      have h4 : IsCoprime c (2 * d ^ 2) :=
+        h.odd_c.isCoprime_two.mul_right (h.cop.pow_right (n := 2))
+      have h5 : IsCoprime c (-(2 * d ^ 2)) := h4.neg_right
+      have := isCoprime_add_mul h5 (z := c)
+      rw [show -(2 * d ^ 2) + c * c = c ^ 2 - 2 * d ^ 2 by ring, h.trace] at this
+      exact (this.of_mul_right_left).of_mul_right_right
+    have hSA : S ∣ σ * (c * c' - 2 * d * d') := by
+      apply Dvd.dvd.mul_left
+      apply hcS.symm.dvd_of_dvd_mul_left
+      have e : c * (c * c' - 2 * d * d') = σ * S * u ^ 2 * c' - 2 * d * (c * d' - c' * d) := by
+        rw [← h.trace]; ring
+      rw [e]
+      exact dvd_sub (Dvd.dvd.mul_right (Dvd.dvd.mul_right (dvd_mul_left S σ) _) _)
+        (Dvd.dvd.mul_left hρ _)
+    have hSB : S ∣ σ * (d * c' - d' * c) := by
+      apply Dvd.dvd.mul_left
+      rw [show d * c' - d' * c = -(c * d' - c' * d) by ring]
+      exact hρ.neg_right
+    have hSq : S ∣ q := by
+      obtain ⟨α, β, hab⟩ := isCoprime_sum_prod hm hmn
+      rw [ha] at hSA
+      rw [hb] at hSB
+      have : q = α * (q * (m ^ 2 + 2 * n ^ 2)) + β * (2 * q * m * n) := by
+        linear_combination -q * hab
+      rw [this]
+      exact dvd_add (Dvd.dvd.mul_left hSA _) (Dvd.dvd.mul_left hSB _)
+    exact Int.le_of_dvd hq hSq
+  have hmn1 : 1 ≤ |m * n| := Int.one_le_abs (mul_ne_zero hm0 hn0)
+  split_ifs with h5
+  · have h5d := pair_five hσ h h' h5 ha hb
+    have : (5 : ℤ) ≤ |m * n| := Int.le_of_dvd (abs_pos.2 (mul_ne_zero hm0 hn0)) ((dvd_abs _ _).2 h5d)
+    have : 5 * S ≤ q * |m * n| := by nlinarith
+    exact_mod_cast this
+  · have : 1 * S ≤ q * |m * n| := by nlinarith
+    exact_mod_cast this
+
+/-- **Same root, different bits**: `K_min(X, Y) = 5S` if `σS ≡ ±1 mod 5`, `S` otherwise. -/
+theorem Kmin_same_root {S R e e' : ℤ} (hS : 0 < S) (hsq : Squarefree S)
+    (h8 : ∀ p : ℕ, p.Prime → (p : ℤ) ∣ S → p % 8 = 1 ∨ p % 8 = 7)
+    (hR : S ∣ R ^ 2 - 2) (he : Odd e) (he' : Odd e') (hee : ¬ e ≡ e' [ZMOD 4]) :
+    ∃ σ : ℤ, (σ = 1 ∨ σ = -1) ∧
+      (∃ c₁ d₁ u₁ c₂ d₂ u₂ : ℤ, IsDeparture σ S c₁ d₁ u₁ ∧ IsDeparture σ S c₂ d₂ u₂ ∧
+        (c₁, d₁) ≠ (c₂, d₂) ∧ S ∣ c₁ - R * d₁ ∧ S ∣ c₂ - R * d₂ ∧ c₁ * u₁ ≡ e [ZMOD 4] ∧
+        c₂ * u₂ ≡ e' [ZMOD 4] ∧ K1 (c₁, d₁, u₁) (c₂, d₂, u₂) =
+          (((if σ * S % 5 = 1 ∨ σ * S % 5 = 4 then 5 else 1) * S : ℤ) : ℝ)) ∧
+      (∀ c₁ d₁ u₁ c₂ d₂ u₂ : ℤ, IsDeparture σ S c₁ d₁ u₁ → IsDeparture σ S c₂ d₂ u₂ →
+        (c₁, d₁) ≠ (c₂, d₂) → S ∣ c₁ - R * d₁ → S ∣ c₂ - R * d₂ →
+        (((if σ * S % 5 = 1 ∨ σ * S % 5 = 4 then 5 else 1) * S : ℤ) : ℝ) ≤
+          K1 (c₁, d₁, u₁) (c₂, d₂, u₂)) := by
+  obtain ⟨σ, c₁, d₁, u₁, c₂, d₂, u₂, hσ, dep1, dep2, hne, or1, or2, b1, b2, hK⟩ :=
+    upper_same_root hS hsq h8 hR he he' hee
+  refine ⟨σ, hσ, ⟨c₁, d₁, u₁, c₂, d₂, u₂, dep1, dep2, hne, or1, or2, b1, b2, hK⟩, ?_⟩
+  intro x₁ y₁ v₁ x₂ y₂ v₂ h1 h2 hne' o1 o2
+  apply same_root_lower_five hσ hS h1 h2 hne'
+  have e1 : x₁ * y₂ - x₂ * y₁ = (x₁ - R * y₁) * y₂ - (x₂ - R * y₂) * y₁ := by ring
+  rw [e1]; exact dvd_sub (Dvd.dvd.mul_right o1 _) (Dvd.dvd.mul_right o2 _)
 
 end ConicFarey
