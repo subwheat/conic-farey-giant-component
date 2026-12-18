@@ -72,3 +72,4 @@ import ConicFarey.Lemma31True
 import ConicFarey.AllContacts
 import ConicFarey.PaperParams
 import ConicFarey.Lemma31Paper
+import ConicFarey.Lemma31Nonneg

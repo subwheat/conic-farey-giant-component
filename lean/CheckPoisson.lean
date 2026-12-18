@@ -230,3 +230,8 @@ import ConicFarey
 #print axioms ConicFarey.moments_ev
 #print axioms ConicFarey.mem_paperTargets
 #print axioms ConicFarey.spread_restrict
+#print axioms ConicFarey.lemma_3_1_paper_nonneg
+#print axioms ConicFarey.lemma_3_1_paper_nonneg_core
+#print axioms ConicFarey.hasSum_choose_poisson
+#print axioms ConicFarey.Z_compare
+#print axioms ConicFarey.resN_mem_primClasses
