@@ -193,3 +193,5 @@ import ConicFarey
 #print axioms ConicFarey.herr_window
 #print axioms ConicFarey.eta_facts
 #print axioms ConicFarey.cand_level_sums
+#print axioms ConicFarey.root_rel
+#print axioms ConicFarey.root_level_sums
