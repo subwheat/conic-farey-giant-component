@@ -393,3 +393,6 @@ import ConicFarey
 #print axioms ConicFarey.pair_of_W
 #print axioms ConicFarey.equal_labels_upper
 #print axioms ConicFarey.Kmin_equal_labels
+#print axioms ConicFarey.mod_eight_of_dvd_norm
+#print axioms ConicFarey.pair_local
+#print axioms ConicFarey.pair_prime_outside
