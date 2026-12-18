@@ -428,3 +428,4 @@ import ConicFarey
 #print axioms ConicFarey.classes_necessity_labels
 #print axioms ConicFarey.classes_iff
 #print axioms ConicFarey.classes_unbounded
+#print axioms ConicFarey.Kmin_le_five_every

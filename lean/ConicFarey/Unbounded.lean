@@ -3,6 +3,8 @@ import ConicFarey.Necessity
 /-!
 # Theorem 6.1, last sentence: infinitely many pairs, of unbounded heights
 
+Also `Kmin_le_five_every`: Corollary 6.2's `K_min(X, Y) ≤ 5S` for every trace, `S = 1` included.
+
 Multiplication by `P⁶ = 19601 + 13860√2` (`P = 3 + 2√2`, norm `1`) maps a departure to a departure
 of the same trace, depth, label and bit (`P⁶ ≡ 1` modulo `4` in the first coordinate, modulo `5`,
 and it preserves the vanishing at `√2 ↦ R` modulo `S`), keeps `K₁`, `cc' − 2dd'` and `Suu'` of a
@@ -123,5 +125,29 @@ theorem classes_unbounded {S R R' e e' g f m₀ n₀ r : ℤ} (hS : 0 < S) (hsq 
     · have := c6_gt h₂.pos_d h₂.lt_c
       push_cast
       omega
+
+/-- **Corollary 6.2, `K_min(X, Y) ≤ 5S` for every trace**, including `S = 1` (`Kmin_le_five_all`
+asks `1 < S`; for `S = 1` all labels share the root, and `Kmin_equal_labels`, `Kmin_same_root`
+give `3`, `5` or `1`). -/
+theorem Kmin_le_five_every {S R R' e e' : ℤ} (hS : 0 < S) (hsq : Squarefree S)
+    (h8 : ∀ p : ℕ, p.Prime → (p : ℤ) ∣ S → p % 8 = 1 ∨ p % 8 = 7)
+    (hR : S ∣ R ^ 2 - 2) (hR' : S ∣ R' ^ 2 - 2) (he : Odd e) (he' : Odd e') :
+    ∃ σ c₁ d₁ u₁ c₂ d₂ u₂ : ℤ, (σ = 1 ∨ σ = -1) ∧ IsDeparture σ S c₁ d₁ u₁ ∧
+      IsDeparture σ S c₂ d₂ u₂ ∧ (c₁, d₁) ≠ (c₂, d₂) ∧ S ∣ c₁ - R * d₁ ∧ S ∣ c₂ - R' * d₂ ∧
+      c₁ * u₁ ≡ e [ZMOD 4] ∧ c₂ * u₂ ≡ e' [ZMOD 4] ∧ K1 (c₁, d₁, u₁) (c₂, d₂, u₂) ≤ 5 * S := by
+  rcases lt_or_eq_of_le (show (1 : ℤ) ≤ S by omega) with h1 | h1
+  · exact Kmin_le_five_all h1 hsq h8 hR hR' he he'
+  · subst h1
+    by_cases hee : e ≡ e' [ZMOD 4]
+    · obtain ⟨σ, hσ, ⟨c₁, d₁, u₁, c₂, d₂, u₂, h₁, h₂, hne, o₁, -, b₁, b₂, hK⟩, -⟩ :=
+        Kmin_equal_labels hS hsq h8 hR he
+      refine ⟨σ, c₁, d₁, u₁, c₂, d₂, u₂, hσ, h₁, h₂, hne, o₁, one_dvd _, b₁, b₂.trans hee, ?_⟩
+      rw [hK]
+      split_ifs <;> norm_num
+    · obtain ⟨σ, hσ, ⟨c₁, d₁, u₁, c₂, d₂, u₂, h₁, h₂, hne, o₁, -, b₁, b₂, hK⟩, -⟩ :=
+        Kmin_same_root hS hsq h8 hR he he' hee
+      refine ⟨σ, c₁, d₁, u₁, c₂, d₂, u₂, hσ, h₁, h₂, hne, o₁, one_dvd _, b₁, b₂, ?_⟩
+      rw [hK]
+      split_ifs <;> norm_num
 
 end ConicFarey
