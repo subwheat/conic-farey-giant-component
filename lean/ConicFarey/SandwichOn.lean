@@ -134,16 +134,16 @@ lemma mem_succOn {D : ℕ → Set α} {succ : ℕ → α → Finset α} {i : ℕ
   · exact ⟨fun hy => ⟨h, hy⟩, fun hy => hy.2⟩
   · simp [h]
 
-/-- **`hlow` for `θ` with the decrease of radii asked only on the reached windows.** -/
+/-- **`hlow` for `θ` with the decrease of radii asked only on the windows `D` actually used.** -/
 theorem theta_hlow_on (cand : ℕ → Finset α) (s rad : α → ℝ) (θ : β → ℝ) {η : ℝ} (r : α)
-    (k : ℕ) (t : β) (E : Prop) [Decidable E]
-    (hdec : ∀ j x y, x ∈ reach cand r j → y ∈ cand (j + 1) → |s y - s x| ≤ (1 - η) * rad x →
+    (k : ℕ) (t : β) (E : Prop) [Decidable E] (D : ℕ → Set α)
+    (hdec : ∀ j x y, x ∈ D j → y ∈ cand (j + 1) → |s y - s x| ≤ (1 - η) * rad x →
       rad y ≤ η * rad x)
     (huniq : ∀ j y y', y ∈ cand (j + 1) → y' ∈ cand (j + 1) → |θ t - s y| ≤ rad y →
       |θ t - s y'| ≤ rad y' → y = y')
     (hE : ∀ f : ℕ → α, f 0 = r → (∀ i ≤ k, |θ t - s (f i)| ≤ rad (f i)) →
       (∀ i < k, f (i + 1) ∈ cand (i + 1)) → E) :
-    phi (succOn (reach cand r) (succWin cand s rad (1 - η))) (InW θ s rad) k 0 r t ≤
+    phi (succOn D (succWin cand s rad (1 - η))) (InW θ s rad) k 0 r t ≤
       if E then 1 else 0 := by
   apply phi_le_indicator _ _ t E
   · intro j x y hy hyin
@@ -158,7 +158,14 @@ theorem theta_hlow_on (cand : ℕ → Finset α) (s rad : α → ℝ) (θ : β �
     exact hE f hf0 hin
       (fun i hi => ((mem_succWin _ _ _ _ _ _ _).1 (mem_succOn.1 (hsucc i hi)).2).1)
 
-/-- **Brick 4c-i: the sandwich for `θ` on the reached windows**, normalised (`e' = 0`). -/
+/-- The reached windows that lie inside `[lo, hi]` (the domain of the `U⁻` side). -/
+def innerReach (cand : ℕ → Finset α) (r : α) (s rad : α → ℝ) (lo hi : ℝ) (i : ℕ) : Set α :=
+  {x | x ∈ reach cand r i ∧ lo ≤ s x - rad x ∧ s x + rad x ≤ hi}
+
+/-- **Brick 4c-i: the sandwich for `θ` on the reached windows**, normalised (`e' = 0`).
+Brick 4d-iii-c: the lower bounds are asked only on the reached windows inside `[lo, hi]`
+(`innerReach`); this domain is closed under the `U⁻` step since a `U⁻` successor `y` of `x`
+has `|s y - s x| ≤ (1 - η) rad x` and `rad y ≤ η rad x`. -/
 theorem theta_sandwich_on (S : Finset β) (E : β → Prop) [DecidablePred E]
     (cand : ℕ → Finset α) (s rad : α → ℝ) (θ : β → ℝ) (w : α → ℝ) (r : α) {k : ℕ}
     {η ε ρ Bk : ℝ} (hε : 0 ≤ ε) (hε1 : ε ≤ 1) (hρ : 0 ≤ ρ) (hS : 0 < S.card)
@@ -173,11 +180,12 @@ theorem theta_sandwich_on (S : Finset β) (E : β → Prop) [DecidablePred E]
       (∀ i < k, f (i + 1) ∈ cand (i + 1)) → E t)
     (hbaseP : ∀ x ∈ reach cand r k,
       ((S.filter (fun t => InW θ s rad k x t)).card : ℝ) ≤ (1 + ε) * w x)
-    (hbaseM : ∀ x ∈ reach cand r k,
+    {lo hi : ℝ} (hJr : lo ≤ s r - rad r ∧ s r + rad r ≤ hi)
+    (hbaseM : ∀ x ∈ innerReach cand r s rad lo hi k,
       (1 - ε) * w x ≤ ((S.filter (fun t => InW θ s rad k x t)).card : ℝ))
     (hsumP : ∀ i < k, ∀ x ∈ reach cand r i,
       ∑ y ∈ succWin cand s rad (1 + η) i x, w y ≤ (1 + ε) * ρ * w x)
-    (hsumM : ∀ i < k, ∀ x ∈ reach cand r i,
+    (hsumM : ∀ i < k, ∀ x ∈ innerReach cand r s rad lo hi i,
       (1 - ε) * ρ * w x ≤ ∑ y ∈ succWin cand s rad (1 - η) i x, w y)
     (hnorm : ρ ^ k * w r / S.card = Bk) :
     |((S.filter E).card : ℝ) / S.card - Bk| ≤ ((1 + ε) ^ (k + 1) - 1) * Bk := by
@@ -187,13 +195,21 @@ theorem theta_sandwich_on (S : Finset β) (E : β → Prop) [DecidablePred E]
     intro c i _ x _ y hy
     simp only [hDdef, reach, Nat.add_one_ne_zero, ite_false, Finset.mem_coe]
     exact ((mem_succWin _ _ _ _ _ _ _).1 hy).1
-  have hDM : ∀ i < k, ∀ x ∈ D i,
-      ∀ y ∈ succOn D (succWin cand s rad (1 - η)) i x, y ∈ D (i + 1) :=
-    fun i hi x hx y hy => hDs _ i hi x hx y (mem_succOn.1 hy).2
+  set DM : ℕ → Set α := innerReach cand r s rad lo hi with hDMdef
+  have hrM : r ∈ DM 0 := ⟨hr0, hJr.1, hJr.2⟩
+  have hDM : ∀ i < k, ∀ x ∈ DM i,
+      ∀ y ∈ succOn DM (succWin cand s rad (1 - η)) i x, y ∈ DM (i + 1) := by
+    intro i hi x hx y hy
+    obtain ⟨hx', hy'⟩ := mem_succOn.1 hy
+    have hy1 := (mem_succWin _ _ _ _ _ _ _).1 hy'
+    have hd := hdec i x y hx'.1 hy1.1 hy1.2
+    have hab := abs_le.1 hy1.2
+    obtain ⟨-, hlo, hhi⟩ := hx'
+    exact ⟨hDs _ i hi x hx.1 y hy', by linarith, by linarith⟩
   have hwr : 0 ≤ w r := hw 0 (Nat.zero_le _) r hr0
   have h := sandwich_count_on S E (succWin cand s rad (1 + η))
-    (succOn D (succWin cand s rad (1 - η)))
-    (InW θ s rad) (InW θ s rad) w r D D hε hε1 hρ hr0 hr0 (hDs _) hDM hw hwr ?_ ?_
+    (succOn DM (succWin cand s rad (1 - η)))
+    (InW θ s rad) (InW θ s rad) w r D DM hε hε1 hρ hr0 hrM (hDs _) hDM hw hwr ?_ ?_
     hbaseP hbaseM hsumP (fun i hi x hx => by rw [succOn_of_mem hx]; exact hsumM i hi x hx)
   · have hSR : (0 : ℝ) < S.card := by exact_mod_cast hS
     have hBk : 0 ≤ Bk := by rw [← hnorm]; positivity
@@ -206,6 +222,7 @@ theorem theta_sandwich_on (S : Finset β) (E : β → Prop) [DecidablePred E]
     obtain ⟨f, hf0, hin, hcand, hd⟩ := hchain t ht hEt
     exact theta_hup cand s rad θ r k t f hf0 hin hcand hd
   · intro t ht
-    exact theta_hlow_on cand s rad θ r k t (E t) hdec (huniq t ht) (hE t ht)
+    exact theta_hlow_on cand s rad θ r k t (E t) DM (fun j x y hx => hdec j x y hx.1)
+      (huniq t ht) (hE t ht)
 
 end ConicFarey

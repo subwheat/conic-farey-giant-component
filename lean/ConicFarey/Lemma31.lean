@@ -10,7 +10,8 @@ and a rate `ρ`, with
 * a chain of windows around `θ_t` for every target with the event `E` (`hchain`),
 * nesting and one contact per block (`hdec`, `huniq`, `hE`),
 * the base counts and the level sums with error `ε` on the windows actually reached
-  (as given by `base_counts` and `level_sums`), and
+  (as given by `base_counts` and `level_sums`), the lower ones only on the windows inside
+  `[lo, hi]` (`innerReach`; the root `J` is one of them), and
 * the exact normalisation `ρ^k w r/#S = Bk` (`root_norm`).
 `SandwichData.rel` turns it into the relative bound of Step 5.
 
@@ -29,7 +30,8 @@ variable {α β : Type*}
 /-- **What Steps 1–5 give for one spread set of `k` blocks.** -/
 def SandwichData (α : Type*) (S : Finset β) (E : β → Prop) (θ : β → ℝ) (k : ℕ) (ε Bk : ℝ) :
     Prop :=
-  ∃ (cand : ℕ → Finset α) (s rad w : α → ℝ) (r : α) (η ρ : ℝ), 0 ≤ ρ ∧
+  ∃ (cand : ℕ → Finset α) (s rad w : α → ℝ) (r : α) (η ρ lo hi : ℝ), 0 ≤ ρ ∧
+    (lo ≤ s r - rad r ∧ s r + rad r ≤ hi) ∧
     (∀ i ≤ k, ∀ x ∈ reach cand r i, 0 ≤ w x) ∧
     (∀ t ∈ S, E t → ∃ f : ℕ → α, f 0 = r ∧ (∀ i ≤ k, |θ t - s (f i)| ≤ rad (f i)) ∧
       (∀ i < k, f (i + 1) ∈ cand (i + 1)) ∧ (∀ i < k, rad (f (i + 1)) ≤ η * rad (f i))) ∧
@@ -40,10 +42,11 @@ def SandwichData (α : Type*) (S : Finset β) (E : β → Prop) (θ : β → ℝ
     (∀ t ∈ S, ∀ f : ℕ → α, f 0 = r → (∀ i ≤ k, |θ t - s (f i)| ≤ rad (f i)) →
       (∀ i < k, f (i + 1) ∈ cand (i + 1)) → E t) ∧
     (∀ x ∈ reach cand r k, ((S.filter (fun t => InW θ s rad k x t)).card : ℝ) ≤ (1 + ε) * w x) ∧
-    (∀ x ∈ reach cand r k, (1 - ε) * w x ≤ ((S.filter (fun t => InW θ s rad k x t)).card : ℝ)) ∧
+    (∀ x ∈ innerReach cand r s rad lo hi k,
+      (1 - ε) * w x ≤ ((S.filter (fun t => InW θ s rad k x t)).card : ℝ)) ∧
     (∀ i < k, ∀ x ∈ reach cand r i,
       ∑ y ∈ succWin cand s rad (1 + η) i x, w y ≤ (1 + ε) * ρ * w x) ∧
-    (∀ i < k, ∀ x ∈ reach cand r i,
+    (∀ i < k, ∀ x ∈ innerReach cand r s rad lo hi i,
       (1 - ε) * ρ * w x ≤ ∑ y ∈ succWin cand s rad (1 - η) i x, w y) ∧
     ρ ^ k * w r / S.card = Bk
 
@@ -52,8 +55,9 @@ theorem SandwichData.rel {S : Finset β} {E : β → Prop} [DecidablePred E] {θ
     {ε Bk : ℝ} (h : SandwichData α S E θ k ε Bk) (hε : 0 ≤ ε) (hε1 : ε ≤ 1)
     (hS : 0 < S.card) :
     |((S.filter E).card : ℝ) / S.card - Bk| ≤ ((1 + ε) ^ (k + 1) - 1) * Bk := by
-  obtain ⟨cand, s, rad, w, r, η, ρ, hρ, hw, hchain, hdec, huniq, hE, hbP, hbM, hsP, hsM, hn⟩ := h
-  exact theta_sandwich_on S E cand s rad θ w r hε hε1 hρ hS hw hchain hdec huniq hE hbP hbM
+  obtain ⟨cand, s, rad, w, r, η, ρ, lo, hi, hρ, hJr, hw, hchain, hdec, huniq, hE, hbP, hbM, hsP,
+    hsM, hn⟩ := h
+  exact theta_sandwich_on S E cand s rad θ w r hε hε1 hρ hS hw hchain hdec huniq hE hbP hJr hbM
     hsP hsM hn
 
 /-- **Lemma 3.1 (weighted Poisson law), assembled.** -/
