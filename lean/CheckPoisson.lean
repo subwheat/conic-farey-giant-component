@@ -203,3 +203,7 @@ import ConicFarey
 #print axioms ConicFarey.sample_root_rel
 #print axioms ConicFarey.chain_data
 #print axioms ConicFarey.chain_of_contacts
+#print axioms ConicFarey.apriori_weighted
+#print axioms ConicFarey.apriori_sample
+#print axioms ConicFarey.tendsto_rootErr
+#print axioms ConicFarey.tendsto_rootErr_sqrt

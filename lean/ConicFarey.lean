@@ -64,3 +64,5 @@ import ConicFarey.RootLevel
 import ConicFarey.TargetWindow
 import ConicFarey.TargetBase
 import ConicFarey.ChainBlocks
+import ConicFarey.AprioriBlocks
+import ConicFarey.RootErrLimit
