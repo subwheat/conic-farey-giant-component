@@ -1,7 +1,7 @@
 PY ?= python3
 S7X = 3000 10000 30000 100000 300000 1000000 3000000
 
-.PHONY: all data tables figures pdf check clean sums
+.PHONY: all data tables figures pdf check clean sums lean
 
 all: data tables figures pdf sums
 
@@ -25,8 +25,11 @@ figures:
 pdf:
 	cd paper && pdflatex -interaction=nonstopmode main.tex > /dev/null && pdflatex -interaction=nonstopmode main.tex > /dev/null
 
+lean:    # check every Lean proof and print the axioms used (propext, Classical.choice, Quot.sound only)
+	cd lean && lake exe cache get && lake build && lake env lean CheckPoisson.lean
+
 sums:
-	find . -type f ! -path './.git/*' ! -path './lean/.lake/*' ! -name SHA256SUMS ! -path './paper/main.aux' ! -path './paper/main.log' ! -path './paper/main.out' ! -path './paper/main.toc' | sort | xargs sha256sum > SHA256SUMS
+	find . -type f ! -path './.git/*' ! -path '*/__pycache__/*' ! -path './lean/.lake/*' ! -name SHA256SUMS ! -path './paper/main.aux' ! -path './paper/main.log' ! -path './paper/main.out' ! -path './paper/main.toc' | sort | xargs sha256sum > SHA256SUMS
 
 clean:
 	rm -f paper/*.aux paper/*.log paper/*.out paper/*.toc

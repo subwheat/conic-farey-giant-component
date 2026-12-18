@@ -2,7 +2,7 @@
 \usepackage[utf8]{inputenc}
 \usepackage[margin=26mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage{booktabs}
+\usepackage{booktabs,array}
 \usepackage{graphicx}
 \usepackage[expansion=false]{microtype}
 \usepackage{hyperref}
@@ -35,7 +35,7 @@
 
 \title{Giant-component thresholds for Farey-type graphs\\ on a conic family of rationals}
 \author{Julien Tournier\\ \small Independent Researcher, France\\ \small \texttt{julien@ecomail.fr}\\ \small ORCID: \href{https://orcid.org/0009-0004-6298-7303}{0009-0004-6298-7303}}
-\date{December 2026\\[2pt] \small Preprint draft v0.3.1 (not for circulation)}
+\date{December 2026\\[2pt] \small Preprint draft v0.4 (not for circulation)}
 
 \begin{document}
 \maketitle
@@ -59,7 +59,9 @@ We also give an exact criterion for the determinants that can occur between two 
 departures, with $2^{1+\omega(S)}$ classes and minimal determinant at most $5S$. Exact computations up
 to $X=3\cdot10^6$ (reproduced by the bundle; $10^7$ and $3\cdot10^7$ from the atlas code) are consistent
 with the limits but converge slowly; we state the second-order behaviour and a
-rank law under further logistic folds as conjectures.
+rank law under further logistic folds as conjectures. Except for the error terms of the counting
+theorem and the full law of the degree (its consequence for isolated vertices, all that the threshold
+uses, is included), the results are formalised in Lean~4 with Mathlib, without \texttt{sorry}.
 \end{abstract}
 \noindent\textbf{Keywords.} Farey graph; random geometric graph; giant component; continued
 fractions; large partial quotients; Poisson approximation; rational points on conics; $abc$ triples.
@@ -191,6 +193,19 @@ which would follow from a joint Poisson law for several folds together with an e
 of Lei Yang \cite{Ya}; we do not prove it here. The arithmetic of the \emph{second} fold (minimal
 determinants between departures of equal second trace) is left to a separate note.
 
+\subsection{Formal verification}
+The lemmas, propositions, theorems and corollaries of \S\S\ref{sec:family}--\ref{sec:classes} are
+formalised in Lean~4 \cite{MU} with Mathlib \cite{Ma}, with three exceptions: the error terms $O(\sqrt X\log X)$ of Theorem~\ref{thm:count}
+and Proposition~\ref{prop:count} (Lemma~\ref{lem:lattice} is formalised in limit form); the law of the
+degree in Theorem~\ref{thm:degree}, of which only the consequence $V(K)/N_S(X)\to F_\sigma(\nu_S\lambda)$
+is formalised, which is all that Theorem~\ref{thm:threshold} and \S\ref{sec:positive} use; and the
+real-analyticity in Proposition~\ref{prop:param}. In particular Lemma~\ref{lem:poisson},
+Theorems~\ref{thm:conn}, \ref{thm:threshold} and \ref{thm:classes} and Corollaries~\ref{cor:sqrt2},
+\ref{cor:30} and \ref{cor:classes} are formalised as stated. The formal proofs contain no \texttt{sorry}
+and use only the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound};
+a continuous integration job checks this on every change. Appendix~\ref{app:lean} lists the formal
+statements next to the paper's. The conjectures and the computations are not formalised.
+
 \subsection{Related work}
 The connectivity threshold of random geometric graphs is governed by the disappearance of the last
 isolated vertex \cite{Pe97,PY24}. The analogy with Theorem~\ref{thm:main} is only partial: here
@@ -213,7 +228,8 @@ lemma. \S\ref{sec:threshold} proves the one-component statement and the threshol
 positive traces and the fibre $S=7$. \S\ref{sec:classes} proves the class criterion.
 \S\ref{sec:conj} reports exact computations and states the conjectures. \S\ref{sec:comp} describes the
 algorithms. Appendix~\ref{app:prov} records the provenance of the results, the dependency of each
-statement and the use of AI. Code and data: \url{\repourl}.
+statement and the use of AI; Appendix~\ref{app:lean} describes the Lean formalisation. Code, data and
+Lean files: \url{\repourl}.
 
 %======================================================================
 \section{Parametrisation and counting}\label{sec:family}
@@ -921,17 +937,18 @@ $X$&$K$&$\eta$&$\tau_{\max}$&edges&$\max c'X/K^2$&all adjacent to $1/3$&$V$&$V-|
 \section{Provenance, dependencies and use of AI}\label{app:prov}
 
 \paragraph{Dependencies.}
-\begin{center}\small
-\begin{tabular}{@{}lll@{}}\toprule
-Statement&Uses&Status\\\midrule
-Prop.~\ref{prop:param}, \ref{prop:count} (family, density)&Lemma~\ref{lem:lattice}&proved\\
-Lemma~\ref{lem:poisson} (weighted Poisson)&Lemma~\ref{lem:lattice}&proved; contains the case $k=0$ of \cite{He}\\
-Prop.~\ref{prop:conn} (one component)&Prop.~\ref{prop:count}&proved, no Poisson\\
-Thm.~\ref{thm:degree}, \ref{thm:threshold} (degree, threshold)&Prop.~\ref{prop:count}, \ref{prop:conn}, Lemma~\ref{lem:poisson}&proved; marginal law only\\
-Cor.~\ref{cor:sqrt2}, \ref{cor:30} ($\sqrt2$, $30^\circ$)&Thm.~\ref{thm:degree}, Prop.~\ref{prop:conn}&proved, $\sigma=+$\\
-Thm.~\ref{thm:classes}, Cor.~\ref{cor:classes} (classes)&arithmetic of $\Z[\sqrt2]$&proved\\
-Conj.~\ref{conj:rate} (second order)&heuristic&open\\
-Conj.~\ref{conj:rank} (rank law)&joint Poisson law $+$ \cite{Ya}&open\\\bottomrule
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llll@{}}\toprule
+Statement&Uses&Status&Lean\\\midrule
+Prop.~\ref{prop:param}, \ref{prop:count} (family, density)&Lemma~\ref{lem:lattice}&proved&main terms\\
+Lemma~\ref{lem:poisson} (weighted Poisson)&Lemma~\ref{lem:lattice}&proved; contains the case $k=0$ of \cite{He}&yes\\
+Prop.~\ref{prop:conn} (one component)&Prop.~\ref{prop:count}&proved, no Poisson&yes\\
+Thm.~\ref{thm:degree} (degree)&Prop.~\ref{prop:count}, \ref{prop:conn}, Lem.~\ref{lem:poisson}&proved; marginal law only&$V(K)$ only\\
+Thm.~\ref{thm:threshold} (threshold)&Thm.~\ref{thm:degree}, Prop.~\ref{prop:conn}&proved&yes\\
+Cor.~\ref{cor:sqrt2}, \ref{cor:30} ($\sqrt2$, $30^\circ$)&Thm.~\ref{thm:degree}, Prop.~\ref{prop:conn}&proved, $\sigma=+$&yes\\
+Thm.~\ref{thm:classes}, Cor.~\ref{cor:classes} (classes)&arithmetic of $\Z[\sqrt2]$&proved&yes\\
+Conj.~\ref{conj:rate} (second order)&heuristic&open&--\\
+Conj.~\ref{conj:rank} (rank law)&joint Poisson law $+$ \cite{Ya}&open&--\\\bottomrule
 \end{tabular}\end{center}
 
 \paragraph{Provenance and use of AI.} This work grew out of an exploratory ``atlas'' of $abc$ questions
@@ -957,12 +974,95 @@ reproduced). All thresholds up to $3\cdot10^6$, the densities, the constants and
 were recomputed independently by Claude with the scripts of this bundle. Conjecture~\ref{conj:rank} and
 its numbers come from the atlas note ``La mémoire du voisin''; its constants were recomputed by an
 independent quadrature, but its proof was not certified.
+\item The Lean formalisation of Appendix~\ref{app:lean} was written by Claude between 15 and 19 December
+2026, at the author's request. Lean's kernel checks the proofs; what remains for a reader is to check
+that the formal statements say what the paper says, and Appendix~\ref{app:lean} lists them for that
+purpose.
 \item One external adversarial reading (with its own code) of version~0.1 has been made; it found no
 error in the main chain of proofs, and led to corrections of several statements (range of the
 computations, the role of Hensley's theorem, the equality case $5S$) made in this version. Two further independent checks are
 planned before any public release. A literature search was
 made with arXiv-based tools only (no MathSciNet or zbMATH).
 \end{itemize}
+
+\section{The Lean formalisation}\label{app:lean}
+
+The directory \texttt{lean/} of the repository formalises \S\S\ref{sec:family}--\ref{sec:classes} in
+Lean~4 \cite{MU} with Mathlib \cite{Ma} (Lean \texttt{v4.37.0-rc2}, Mathlib commit \texttt{f1d23bf8}).
+The command \texttt{lake build} checks every proof, and \texttt{lake env lean CheckPoisson.lean} prints
+the axioms of 431 declarations. A continuous integration job runs both on every change and
+fails if a proof uses \texttt{sorry} or an axiom other than \texttt{propext}, \texttt{Classical.choice}
+and \texttt{Quot.sound}. The file \texttt{lean/README.md} describes every Lean file.
+
+\paragraph{Conventions.} A departure is an integer triple $(c,d,u)$ with $c,d$ odd and coprime,
+$0<d<c$, $5\nmid c(c-d)(c+d)$, $u>0$ and $c^2-2d^2=\sigma Su^2$ (\texttt{IsDeparture}); $\cF_S(X)$ is
+the finite set of those with $c\le X$, for real $X$, and $K_1=|dc'-d'c|/2$. Probabilities are
+proportions in finite sets, so no measure theory is used, and limits are taken as $X\to\infty$ (or
+$R\to\infty$) through the reals. Convergence in law is stated on rectangles in
+Theorem~\ref{thm:count}, and as convergence of $\Pr(Z=j)$ for every $j$ in Lemma~\ref{lem:poisson}.
+The parametrisation is taken relative to an arbitrary fixed departure $(c_0,d_0,u_0)$, which is also
+the anchor $x_0$ of Theorem~\ref{thm:conn}. In \S\ref{sec:classes} a label is written $(e,R)$ with
+$R^2\equiv2\bmod S$ and $S\mid c-Rd$, which amounts to $\rho_p=c/d\bmod p$ by the Chinese remainder
+theorem, and $g=\gcd(S,R'-R)$.
+
+\paragraph{Statements.} Table~\ref{tab:lean} lists the main formal statements next to the paper's.
+
+\begin{table}[tbp]\centering\footnotesize
+\caption{Formal statements (files in \texttt{lean/ConicFarey/}).}\label{tab:lean}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.5\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}@{}}\toprule
+Paper&Lean&File\\\midrule
+Lemma~\ref{lem:h}&\texttt{dvd\_two\_Delta}, \texttt{dvd\_u0U}&\texttt{ParamAlgebra}\\
+Prop.~\ref{prop:param}&\texttt{param\_bijOn}, \texttt{Theta\_eq\_Ioo}, \texttt{integral\_Theta\_eq},
+\texttt{admit\_arith\_congr}&\texttt{Parametrisation}, \texttt{ThetaInterval}, \texttt{Jacobian},
+\texttt{AdmitClass}\\
+Lemma~\ref{lem:lattice}&\texttt{tendsto\_conicRegion} (limit form),
+\texttt{abs\_card\_primClassSector\_sub\_le} (sectors, error $O(n\log n)$)&\texttt{ConicRegion},
+\texttt{Uniform}\\
+Thm.~\ref{thm:count}, Prop.~\ref{prop:count}&\texttt{tendsto\_departures\_nu}, \texttt{tendsto\_rect},
+\texttt{tendsto\_rect\_prob} (main terms)&\texttt{Jacobian}, \texttt{JointLaw}\\
+Lemma~\ref{lem:poisson}&\texttt{weighted\_poisson\_law}, \texttt{Zpaper\_mono\_a}&\texttt{Lemma31Interval}\\
+$F_\sigma$ (Sect.~\ref{sec:intro})&\texttt{Fsigma\_zero}, \texttt{continuousOn\_Fsigma},
+\texttt{Fsigma\_strictMonoOn}, \texttt{tendsto\_Fsigma}&\texttt{Fsigma}\\
+Prop.~\ref{prop:conn}, Thm.~\ref{thm:conn}&\texttt{cc\_le\_K1\_sq}, \texttt{one\_component},
+\texttt{tendsto\_V\_sub\_C}&\texttt{OneComponent}, \texttt{Components}\\
+Thm.~\ref{thm:degree}&\texttt{degreeLawV} (the limit of $V(K)/N_S(X)$)&\texttt{DegreeLaw}\\
+Thm.~\ref{thm:threshold}&\texttt{tendsto\_C\_of\_degreeLaw}, \texttt{tendsto\_threshold},
+\texttt{tendsto\_threshold\_N}&\texttt{Threshold}, \texttt{DegreeLaw}\\
+Sect.~\ref{sec:positive}, identities&\texttt{Fplus\_eq\_HS}, \texttt{HD\_eq}, \texttt{frontier\_integral},
+\texttt{frontier\_lt}&\texttt{FPlus}\\
+Cor.~\ref{cor:sqrt2}&\texttt{tendsto\_VD\_HS}, \texttt{tendsto\_CD\_HS},
+\texttt{tendsto\_QD\_div\_Kthr}&\texttt{DegreeLawD}, \texttt{CorollarySqrt2}\\
+Cor.~\ref{cor:30}&\texttt{tendsto\_inter\_components}, \texttt{tendsto\_symmDiff\_components},
+\texttt{tendsto\_localise\_D}, \texttt{tendsto\_localise\_K}&\texttt{Frontier30Comp},
+\texttt{Frontier30Loc}\\
+Thm.~\ref{thm:classes}&\texttt{classes\_iff}, \texttt{classes\_necessity\_labels},
+\texttt{classes\_sufficiency}, \texttt{classes\_unbounded}&\texttt{Necessity}, \texttt{GcdPairs},
+\texttt{Unbounded}\\
+Cor.~\ref{cor:classes}, Rem.~\ref{rem:exists}&\texttt{labels\_occur}, \texttt{card\_labels},
+\texttt{Kmin\_le\_five\_every}, \texttt{Kmin\_equal\_labels}, \texttt{Kmin\_max\_infinitely\_often},
+\texttt{trace\_iff}&\texttt{LabelCount}, \texttt{Unbounded}, \texttt{EqualLabels},
+\texttt{LabelPairs}, \texttt{TraceExists}\\
+$K_{\min}$ for $S=7$, $31$&\texttt{Kmin\_matrix\_seven}, \texttt{Kmin\_thirtyone}&\texttt{KminSeven},
+\texttt{KminExamples}\\\bottomrule
+\end{tabular}\end{table}
+
+\paragraph{What is not formalised.} (i) The error terms of \S\ref{sec:family}: Lemma~\ref{lem:lattice}
+is formalised in limit form for the regions used here (a class modulo $M$, between two rays, under a
+curve $q^2g(p/q)\le T$ with $g$ positive and Lipschitz) and with error $O(n\log n)$ for sectors, so
+Theorem~\ref{thm:count} and Proposition~\ref{prop:count} are formalised without the
+$O(\sqrt X\log X)$. (ii) In Theorem~\ref{thm:degree} (and Theorem~\ref{thm:main}), the law of the
+degree: only $V(K)/N_S(X)=\Pr(\deg\ge1)\to F_\sigma(\nu_S\lambda)$ is formalised; the proof is the one
+given above, with Lemma~\ref{lem:poisson} used at $j=0$. (iii) The real-analyticity in
+Proposition~\ref{prop:param}; the monotonicity of $\theta\mapsto x$ and the Jacobian \eqref{eq:jac} are
+formalised. (iv) The remarks, the list of possible $K\le30$ for $S=7$, the equal masses of the four labels
+at the end of \S\ref{sec:classes}, the conjectures, the tables, the figures and all computations.
+
+\paragraph{Differences in the proofs.} The formal proof of Theorem~\ref{thm:classes} does not use unique
+factorisation in $\Z[\sqrt2]$: the factor $W_1$ is obtained by descent on the norm, and necessity by
+evaluation at the square roots of $2$ modulo each prime. Dirichlet's theorem in the proof of
+Corollary~\ref{cor:classes} is replaced by the infinitude of primes $\equiv1\bmod40$, which Mathlib proves
+with cyclotomic polynomials. The weighted partial summation of Step~4 of Lemma~\ref{lem:poisson} is done
+with geometric slices instead of an integral.
 
 \begin{thebibliography}{99}
 \bibitem{ABH} C. Aistleitner, B. Borda, M. Hauke, On the distribution of partial quotients of reduced
@@ -977,6 +1077,12 @@ rationals, preprint, arXiv:1707.00427.
 Quart. J. Math. Oxford (2) 23 (1972), 147--151.
 \bibitem{He} D. Hensley, The largest digit in the continued fraction expansion of a rational number,
 Pacific J. Math. 151 (1991), 237--255.
+\bibitem{Ma} The mathlib Community, The Lean mathematical library, in: Proceedings of the 9th ACM
+SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020), ACM, 2020, 367--381,
+doi:10.1145/3372885.3373824.
+\bibitem{MU} L. de Moura, S. Ullrich, The Lean~4 theorem prover and programming language, in: Automated
+Deduction -- CADE 28, Lecture Notes in Comput. Sci. 12699, Springer, 2021, 625--635,
+doi:10.1007/978-3-030-79876-5\_37.
 \bibitem{Pe97} M. D. Penrose, The longest edge of the random minimal spanning tree, Ann. Appl. Probab. 7
 (1997), 340--361.
 \bibitem{PY24} M. D. Penrose, X. Yang, Fluctuations of the connectivity threshold and largest
