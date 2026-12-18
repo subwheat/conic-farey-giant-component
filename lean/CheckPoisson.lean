@@ -275,3 +275,6 @@ import ConicFarey
 #print axioms ConicFarey.anchor_step
 #print axioms ConicFarey.paramSet_bijOn
 #print axioms ConicFarey.tendsto_weighted_conicRegion
+#print axioms ConicFarey.tendsto_V_sub_C
+#print axioms ConicFarey.V_sub_C_le
+#print axioms ConicFarey.Ccount_le
