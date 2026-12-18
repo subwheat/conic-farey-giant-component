@@ -240,3 +240,11 @@ import ConicFarey
 #print axioms ConicFarey.targetsJ_eventually_eq
 #print axioms ConicFarey.eventually_no_slope
 #print axioms ConicFarey.mem_targetsJ
+#print axioms ConicFarey.norm_CD
+#print axioms ConicFarey.cross_CD
+#print axioms ConicFarey.dvd_two_Delta
+#print axioms ConicFarey.dvd_u0U
+#print axioms ConicFarey.K1_formula
+#print axioms ConicFarey.param_bijOn
+#print axioms ConicFarey.surj_identities
+#print axioms ConicFarey.param_of_proportional

@@ -74,3 +74,5 @@ import ConicFarey.PaperParams
 import ConicFarey.Lemma31Paper
 import ConicFarey.Lemma31Nonneg
 import ConicFarey.Lemma31Interval
+import ConicFarey.ParamAlgebra
+import ConicFarey.Parametrisation
