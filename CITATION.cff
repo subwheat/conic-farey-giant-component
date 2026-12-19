@@ -1,7 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
 title: "Giant-component thresholds for Farey-type graphs on a conic family of rationals"
-version: "1.0.0"
+version: "1.0.1"
+doi: "10.5281/zenodo.25415907"
 date-released: "2026-12-19"
 authors:
   - family-names: Tournier
